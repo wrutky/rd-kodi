@@ -436,7 +436,7 @@ with patch.object(providers,'linked',return_value=comet), patch.object(gui.Dialo
     providers.configure(addon,settings_dialog)
     assert providers.configured(addon)=={'Comet':comet}
     assert prefs['provider_comet']=='linked'
-settings_dialog.select.side_effect=[0,3,1,1,-1]
+settings_dialog.select.side_effect=[0,3,1,2,-1]
 with patch.object(gui.Dialog.return_value,'input',return_value=mf+'/manifest.json'), patch.object(gui.Dialog.return_value,'yesno',return_value=True):
     providers.configure(addon,settings_dialog)
     assert providers.configured(addon)=={'MediaFusion':mf}
@@ -468,3 +468,29 @@ with patch.object(providers.xbmcaddon,'Addon') as source:
     assert not providers.linked('Comet',settings_dialog)
     assert 'no saved configuration' in settings_dialog.ok.call_args.args[1]
 print('Comet phone pairing, pending response, cancellation, invalid config and empty Kodi settings passed')
+
+# MediaFusion shares the TV flow but uses its own endpoints and optional server key.
+mf_host = comet_pair.MEDIA
+with patch.object(gui.Dialog.return_value,'yesno',return_value=True), patch.object(xbmc,'Monitor') as monitor, \
+     patch.object(gui,'DialogProgress') as progress, patch.object(comet_pair,'read') as read, \
+     patch.object(gui.Dialog.return_value,'input',return_value='server-fixture'):
+    monitor.return_value.waitForAbort.return_value=False
+    progress.return_value.iscanceled.return_value=False
+    read.side_effect=[HTTPError('',401,'auth',{},None),dict(code='eab123',expires_in=300),
+                      HTTPError('',404,'pending',{},None),dict(secret_string='profile-123')]
+    settings_dialog.select.side_effect=[1,0,0,1,-1]
+    providers.configure(addon,settings_dialog)
+    first,second,pending,success=[call.args[0] for call in read.call_args_list]
+    assert first.full_url==mf_host+'/api/v1/kodi/generate-setup-code' and first.data==b'""'
+    assert 'server-fixture' not in str(first.header_items())
+    assert 'server-fixture' in second.unredirected_hdrs.values() and 'server-fixture' not in second.headers.values()
+    assert pending==success==mf_host+'/api/v1/kodi/get-manifest/eab123'
+    assert prefs['provider_mediafusion']==mf_host+'/profile-123' and 'server-fixture' not in str(prefs)
+    assert prefs['provider_comet']==paired
+with patch.object(gui.Dialog.return_value,'yesno',return_value=True), \
+     patch.object(comet_pair,'open_url',return_value=io.BytesIO(b'{"status_code":401,"detail":"Authentication required"}')), \
+     patch.object(gui.Dialog.return_value,'input',return_value=mf+'/manifest.json'):
+    settings_dialog.select.side_effect=[1,0,0,0,-1]
+    providers.configure(addon,settings_dialog)
+    assert providers.configured(addon)['MediaFusion']==mf
+print('MediaFusion phone pairing, temporary key, pending status and manifest fallback passed')

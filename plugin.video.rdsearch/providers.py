@@ -69,16 +69,15 @@ def configure(addon, dialog):
         if index < 0:
             return
         name = NAMES[index]
-        actions = ['Use configured Kodi add-on', 'Enter private manifest URL', 'Turn off']
-        if name == 'Comet':
-            actions.insert(0, 'Pair directly with phone')
+        actions = ['Pair directly with phone', 'Use configured Kodi add-on',
+                   'Enter private manifest URL', 'Turn off']
         choice = dialog.select(name, actions)
-        if name == 'Comet' and choice == 0:
+        if choice == 0:
             from comet_pair import connect
-            connect(addon, dialog)
-            continue
-        if name == 'Comet':
-            choice -= 1
+            if connect(addon, dialog, name) != 'manifest':
+                continue
+            choice = 2
+        choice -= 1
         if choice < 0:
             continue
         key = 'provider_' + name.lower()
