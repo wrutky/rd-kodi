@@ -5,13 +5,16 @@ import dmm_bridge
 from artwork import key
 import xbmcgui
 
+from controls import library_audio
 from catalog import rpc, shelves
 from episodes import Episodes, numbers, order, SIDE_FILE
 
 
 def details(entry):
     values = ['Movie' if entry['kind'] == 'movie' else 'TV series', entry['year']]
-    values.extend(entry['genres'][:3])
+    if entry.get('audio'):
+        values.append('Kodi audio · ' + entry['audio'])
+    values.extend(entry['genres'][:1 if entry.get('audio') else 3])
     if entry.get('certificate'):
         values.append(entry['certificate'])
     if entry['rating']:
@@ -101,9 +104,9 @@ class Home(xbmcgui.WindowXMLDialog):
         self.positions = {}
         self.chosen = None
         self.all_groups = self.groups
-        self.tabs = ['Home', 'Movies', 'TV shows', 'Library', 'Search', 'Settings', 'Profiles']
+        self.tabs = ['Home', 'Movies', 'TV shows', 'Anime', 'Library', 'Search', 'Settings', 'Profiles']
         if self.kids:
-            self.tabs = ['Home', 'Movies', 'TV shows', 'Search', 'Profiles']
+            self.tabs = ['Home', 'Movies', 'TV shows', 'Anime', 'Search', 'Profiles']
         nav = self.getControl(300)
         nav.reset()
         nav.addItems([xbmcgui.ListItem(label=name) for name in self.tabs])
@@ -124,6 +127,16 @@ class Home(xbmcgui.WindowXMLDialog):
             return
         if tab in ('Movies', 'TV shows'):
             groups = filtered(groups, 'movie' if tab == 'Movies' else 'series')
+        if tab == 'Anime':
+            groups = [(h, items) for h, items in groups if h in ('Anime movies', 'Anime series')]
+            titles = [entry for _, items in groups for entry in items]
+            for heading, tags in [('Action & adventure', {'Action', 'Adventure'}),
+                                  ('Fantasy', {'Fantasy'}), ('Comedy', {'Comedy'}),
+                                  ('Drama & romance', {'Drama', 'Romance'}),
+                                  ('Science fiction', {'Sci-Fi', 'Science Fiction'})]:
+                row = [c for c in titles if tags.intersection(c['genres'])]
+                if row:
+                    groups.append((heading, row))
         if tab == 'Library':
             groups = [(h, rows) for h, rows in groups if h.startswith(('My ', 'Recently ', '4K'))]
         if tab == 'Search':
@@ -238,15 +251,19 @@ class Home(xbmcgui.WindowXMLDialog):
             try:
                 if source == 'tvshowid':
                     items = rpc('VideoLibrary.GetEpisodes', tvshowid=identifier,
-                                properties=['season', 'episode', 'title']).get('episodes', [])
+                                properties=['season', 'episode', 'title', 'streamdetails']).get('episodes', [])
                     for row in items:
                         season, number = row.get('season', -1), row.get('episode', -1)
                         if season < 0:
                             season = None
                         if number < 0 or season is None:
                             number = None
-                        episodes.add(season, number, row.get('title') or row.get('label'),
-                                     'Kodi library', dict(episodeid=row['episodeid']))
+                        audio = library_audio(row)
+                        title = row.get('title') or row.get('label') or ''
+                        if audio:
+                            title = audio + ' · ' + title
+                        source_label = 'Kodi library' + (' · ' + audio if audio else '')
+                        episodes.add(season, number, title, source_label, dict(episodeid=row['episodeid']))
                 elif source == 'approved':
                     episodes.file(filename, label, dict(identifier, approved_name=label))
                 elif source == 'downloads':

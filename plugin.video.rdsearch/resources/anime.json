@@ -1,0 +1,520 @@
+[
+  {
+    "id": "tt0245429",
+    "type": "movie",
+    "name": "Spirited Away",
+    "poster": "https://images.metahub.space/poster/small/tt0245429/img",
+    "background": "https://images.metahub.space/background/medium/tt0245429/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "releaseInfo": "2003",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/spirited_away"
+  },
+  {
+    "id": "tt0876563",
+    "type": "movie",
+    "name": "Ponyo",
+    "poster": "https://images.metahub.space/poster/small/tt0876563/img",
+    "background": "https://images.metahub.space/background/medium/tt0876563/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2009",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/ponyo"
+  },
+  {
+    "id": "tt0097814",
+    "type": "movie",
+    "name": "Kiki's Delivery Service",
+    "poster": "https://images.metahub.space/poster/small/tt0097814/img",
+    "background": "https://images.metahub.space/background/medium/tt0097814/img",
+    "genres": [
+      "Animation",
+      "Family",
+      "Fantasy"
+    ],
+    "releaseInfo": "1990",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/kikis_delivery_service"
+  },
+  {
+    "id": "tt0347149",
+    "type": "movie",
+    "name": "Howl's Moving Castle",
+    "poster": "https://images.metahub.space/poster/small/tt0347149/img",
+    "background": "https://images.metahub.space/background/medium/tt0347149/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "releaseInfo": "2005",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/howls_moving_castle"
+  },
+  {
+    "id": "tt1568921",
+    "type": "movie",
+    "name": "The Secret World of Arrietty",
+    "poster": "https://images.metahub.space/poster/small/tt1568921/img",
+    "background": "https://images.metahub.space/background/medium/tt1568921/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Drama"
+    ],
+    "releaseInfo": "2012",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/the_secret_world_of_arrietty"
+  },
+  {
+    "id": "tt0092067",
+    "type": "movie",
+    "name": "Castle in the Sky",
+    "poster": "https://images.metahub.space/poster/small/tt0092067/img",
+    "background": "https://images.metahub.space/background/medium/tt0092067/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "releaseInfo": "1991",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/castle_in_the_sky"
+  },
+  {
+    "id": "tt0347618",
+    "type": "movie",
+    "name": "The Cat Returns",
+    "poster": "https://images.metahub.space/poster/small/tt0347618/img",
+    "background": "https://images.metahub.space/background/medium/tt0347618/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2005",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/the_cat_returns"
+  },
+  {
+    "id": "tt0113824",
+    "type": "movie",
+    "name": "Whisper of the Heart",
+    "poster": "https://images.metahub.space/poster/small/tt0113824/img",
+    "background": "https://images.metahub.space/background/medium/tt0113824/img",
+    "genres": [
+      "Animation",
+      "Drama",
+      "Family"
+    ],
+    "releaseInfo": "1996",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/whisper_of_the_heart"
+  },
+  {
+    "id": "tt6587046",
+    "type": "movie",
+    "name": "The Boy and the Heron",
+    "poster": "https://images.metahub.space/poster/small/tt6587046/img",
+    "background": "https://images.metahub.space/background/medium/tt6587046/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Drama"
+    ],
+    "releaseInfo": "2023",
+    "certificate": "PG-13",
+    "source": "https://www.rottentomatoes.com/m/the_boy_and_the_heron"
+  },
+  {
+    "id": "tt0119698",
+    "type": "movie",
+    "name": "Princess Mononoke",
+    "poster": "https://images.metahub.space/poster/small/tt0119698/img",
+    "background": "https://images.metahub.space/background/medium/tt0119698/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Fantasy"
+    ],
+    "releaseInfo": "1997",
+    "certificate": "PG-13",
+    "source": "https://www.rottentomatoes.com/m/princess_mononoke"
+  },
+  {
+    "id": "tt5311514",
+    "type": "movie",
+    "name": "Your Name.",
+    "poster": "https://images.metahub.space/poster/small/tt5311514/img",
+    "background": "https://images.metahub.space/background/medium/tt5311514/img",
+    "genres": [
+      "Animation",
+      "Drama",
+      "Fantasy"
+    ],
+    "releaseInfo": "2017",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/your_name_2017"
+  },
+  {
+    "id": "tt16428256",
+    "type": "movie",
+    "name": "Suzume",
+    "poster": "https://images.metahub.space/poster/small/tt16428256/img",
+    "background": "https://images.metahub.space/background/medium/tt16428256/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Drama"
+    ],
+    "releaseInfo": "2023",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/suzume"
+  },
+  {
+    "id": "tt9426210",
+    "type": "movie",
+    "name": "Weathering with You",
+    "poster": "https://images.metahub.space/poster/small/tt9426210/img",
+    "background": "https://images.metahub.space/background/medium/tt9426210/img",
+    "genres": [
+      "Animation",
+      "Drama",
+      "Fantasy"
+    ],
+    "releaseInfo": "2020",
+    "certificate": "PG-13",
+    "source": "https://www.rottentomatoes.com/m/weathering_with_you"
+  },
+  {
+    "id": "tt0094625",
+    "type": "movie",
+    "name": "Akira",
+    "poster": "https://images.metahub.space/poster/small/tt0094625/img",
+    "background": "https://images.metahub.space/background/medium/tt0094625/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Drama"
+    ],
+    "releaseInfo": "1988",
+    "certificate": "R",
+    "source": "https://www.rottentomatoes.com/m/akira"
+  },
+  {
+    "id": "tt5323662",
+    "type": "movie",
+    "name": "A Silent Voice: The Movie",
+    "poster": "https://images.metahub.space/poster/small/tt5323662/img",
+    "background": "https://images.metahub.space/background/medium/tt5323662/img",
+    "genres": [
+      "Animation",
+      "Drama"
+    ],
+    "releaseInfo": "2016",
+    "certificate": ""
+  },
+  {
+    "id": "tt0388473",
+    "type": "movie",
+    "name": "Tokyo Godfathers",
+    "poster": "https://images.metahub.space/poster/small/tt0388473/img",
+    "background": "https://images.metahub.space/background/medium/tt0388473/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2003",
+    "certificate": "PG-13",
+    "source": "https://www.rottentomatoes.com/m/tokyo_godfathers"
+  },
+  {
+    "id": "tt0168366",
+    "type": "series",
+    "name": "Pokémon",
+    "poster": "https://images.metahub.space/poster/small/tt0168366/img",
+    "background": "https://images.metahub.space/background/medium/tt0168366/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "1997–2023",
+    "certificate": "TV-Y7",
+    "source": "https://www.rottentomatoes.com/tv/pokemon_the_series"
+  },
+  {
+    "id": "tt26692417",
+    "type": "series",
+    "name": "Pokémon Horizons",
+    "poster": "https://live.metahub.space/poster/small/tt26692417/img",
+    "background": "https://live.metahub.space/background/medium/tt26692417/img",
+    "genres": [
+      "Animation",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Kids"
+    ],
+    "releaseInfo": "2023–",
+    "certificate": "TV-Y7",
+    "source": "https://www.rottentomatoes.com/tv/pokemon_horizons_the_series"
+  },
+  {
+    "id": "tt6352180",
+    "type": "series",
+    "name": "Little Witch Academia",
+    "poster": "https://images.metahub.space/poster/small/tt6352180/img",
+    "background": "https://images.metahub.space/background/medium/tt6352180/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2017",
+    "certificate": ""
+  },
+  {
+    "id": "tt0210418",
+    "type": "series",
+    "name": "Digimon Adventure",
+    "poster": "https://images.metahub.space/poster/small/tt0210418/img",
+    "background": "https://images.metahub.space/background/medium/tt0210418/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "1999–2000",
+    "certificate": ""
+  },
+  {
+    "id": "tt0409591",
+    "type": "series",
+    "name": "Naruto",
+    "poster": "https://images.metahub.space/poster/small/tt0409591/img",
+    "background": "https://images.metahub.space/background/medium/tt0409591/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "2002–2007",
+    "certificate": "TV-14",
+    "source": "https://www.rottentomatoes.com/tv/naruto"
+  },
+  {
+    "id": "tt0388629",
+    "type": "series",
+    "name": "One Piece",
+    "poster": "https://images.metahub.space/poster/small/tt0388629/img",
+    "background": "https://images.metahub.space/background/medium/tt0388629/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "1999–",
+    "certificate": "TV-14",
+    "source": "https://www.rottentomatoes.com/tv/one_piece"
+  },
+  {
+    "id": "tt13706018",
+    "type": "series",
+    "name": "Spy x Family",
+    "poster": "https://images.metahub.space/poster/small/tt13706018/img",
+    "background": "https://images.metahub.space/background/medium/tt13706018/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Comedy"
+    ],
+    "releaseInfo": "2022–",
+    "certificate": ""
+  },
+  {
+    "id": "tt22248376",
+    "type": "series",
+    "name": "Frieren: Beyond Journey's End",
+    "poster": "https://images.metahub.space/poster/small/tt22248376/img",
+    "background": "https://images.metahub.space/background/medium/tt22248376/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2023–",
+    "certificate": "TV-14",
+    "source": "https://www.rottentomatoes.com/tv/frieren_beyond_journeys_end"
+  },
+  {
+    "id": "tt1355642",
+    "type": "series",
+    "name": "Fullmetal Alchemist: Brotherhood",
+    "poster": "https://images.metahub.space/poster/small/tt1355642/img",
+    "background": "https://images.metahub.space/background/medium/tt1355642/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "2009–2010",
+    "certificate": "TV-14",
+    "source": "https://www.rottentomatoes.com/tv/fullmetal_alchemist_brotherhood"
+  },
+  {
+    "id": "tt2560140",
+    "type": "series",
+    "name": "Attack on Titan",
+    "poster": "https://images.metahub.space/poster/small/tt2560140/img",
+    "background": "https://images.metahub.space/background/medium/tt2560140/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "2013–2023",
+    "certificate": "TV-MA",
+    "source": "https://www.rottentomatoes.com/tv/attack_on_titan"
+  },
+  {
+    "id": "tt0877057",
+    "type": "series",
+    "name": "Death Note",
+    "poster": "https://images.metahub.space/poster/small/tt0877057/img",
+    "background": "https://images.metahub.space/background/medium/tt0877057/img",
+    "genres": [
+      "Animation",
+      "Crime",
+      "Drama"
+    ],
+    "releaseInfo": "2006–2007",
+    "certificate": "TV-14",
+    "source": "https://www.rottentomatoes.com/tv/death_note"
+  },
+  {
+    "id": "tt9335498",
+    "type": "series",
+    "name": "Demon Slayer: Kimetsu no Yaiba",
+    "poster": "https://images.metahub.space/poster/small/tt9335498/img",
+    "background": "https://images.metahub.space/background/medium/tt9335498/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "2019–2024",
+    "certificate": ""
+  },
+  {
+    "id": "tt0213338",
+    "type": "series",
+    "name": "Cowboy Bebop",
+    "poster": "https://images.metahub.space/poster/small/tt0213338/img",
+    "background": "https://images.metahub.space/background/medium/tt0213338/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "1998–1999",
+    "certificate": "TV-14",
+    "source": "https://www.rottentomatoes.com/tv/cowboy_bebop"
+  },
+  {
+    "id": "tt5626028",
+    "type": "series",
+    "name": "My Hero Academia",
+    "poster": "https://images.metahub.space/poster/small/tt5626028/img",
+    "background": "https://images.metahub.space/background/medium/tt5626028/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "2016–2026",
+    "certificate": "TV-14",
+    "source": "https://www.rottentomatoes.com/tv/my_hero_academia"
+  },
+  {
+    "id": "tt3398540",
+    "type": "series",
+    "name": "Haikyuu!!",
+    "poster": "https://images.metahub.space/poster/small/tt3398540/img",
+    "background": "https://images.metahub.space/background/medium/tt3398540/img",
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Drama"
+    ],
+    "releaseInfo": "2014–2020",
+    "certificate": ""
+  },
+  {
+    "id": "tt21621494",
+    "type": "series",
+    "name": "Delicious in Dungeon",
+    "poster": "https://images.metahub.space/poster/small/tt21621494/img",
+    "background": "https://images.metahub.space/background/medium/tt21621494/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2024–",
+    "certificate": "TV-MA",
+    "source": "https://www.rottentomatoes.com/tv/delicious_in_dungeon"
+  },
+  {
+    "id": "tt0214341",
+    "type": "series",
+    "name": "Dragon Ball Z",
+    "poster": "https://images.metahub.space/poster/small/tt0214341/img",
+    "background": "https://images.metahub.space/background/medium/tt0214341/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "1996–2003",
+    "certificate": "TV-PG",
+    "source": "https://www.rottentomatoes.com/tv/dragon_ball_z"
+  },
+  {
+    "id": "tt12343534",
+    "type": "series",
+    "name": "Jujutsu Kaisen",
+    "poster": "https://images.metahub.space/poster/small/tt12343534/img",
+    "background": "https://images.metahub.space/background/medium/tt12343534/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "2020–",
+    "certificate": ""
+  },
+  {
+    "id": "tt0096283",
+    "type": "movie",
+    "name": "My Neighbor Totoro",
+    "poster": "https://images.metahub.space/poster/small/tt0096283/img",
+    "background": "https://images.metahub.space/background/medium/tt0096283/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "1990",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/my_neighbor_totoro"
+  }
+]

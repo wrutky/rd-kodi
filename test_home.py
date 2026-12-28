@@ -187,3 +187,27 @@ with patch.object(dmm,'installed',return_value=True), patch.object(xbmc,'execute
     dmm.search(pick,chooser,True,7)
     launch.assert_called_once_with('RunPlugin(plugin://plugin.video.dmm/?action=play&kind=movie&id=tt0114709&choose=1)')
 print('Age-based Kids collections and DMM eligibility passed')
+
+from controls import library_audio, track_label
+tracks = dict(streamdetails=dict(audio=[dict(language=l) for l in ('jpn','eng','jpn','und')]))
+with patch.object(xbmc,'convertLanguage',side_effect={'eng':'English','jpn':'Japanese'}.get):
+    assert library_audio(tracks) == 'Japanese, English, Unknown'
+    assert library_audio({}) == ''
+    assert track_label(dict(index=1, language='jpn',codec='aac'))=='2. Japanese · aac'
+    with patch.object(catalog, 'rpc',return_value=dict(movies=[dict(tracks,title='Demo',movieid=4)])):
+        demo = next(catalog.local_catalog('movie'))
+        assert 'Japanese, English' in home.details(demo) and 'English' in demo['sources'][0][2]
+adult_anime=catalog.anime_picks()
+assert len({c['imdb'] for c in adult_anime})==len(adult_anime)==35
+kids_anime = catalog.anime_picks(12)
+assert all(profiles.permitted(c['certificate'],12) and c['kids_dmm'] for c in kids_anime)
+assert {'Pokémon','Spirited Away'} <= {c['name'] for c in kids_anime}
+assert not {'Death Note','Akira','Princess Mononoke'} & {c['name'] for c in kids_anime}
+panel.groups=catalog.kids_picks(12)
+panel.kids=True
+panel.onInit()
+controls[300].getSelectedPosition.return_value=panel.tabs.index('Anime')
+panel.navigate()
+assert [g[0] for g in panel.groups[:2]]==['Anime movies','Anime series']
+assert all(c in kids_anime for _,rows in panel.groups for c in rows)
+print('Anime tab, age filtering, scanned audio languages and track names passed', len(kids_anime))

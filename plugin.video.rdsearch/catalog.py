@@ -9,6 +9,7 @@ from transport import open_url as urlopen
 
 import xbmc
 
+from controls import library_audio
 from dmm_bridge import imdb_id
 from artwork import identify, identify_path, key, image, online_metadata
 from library import records, resolution
@@ -97,7 +98,10 @@ def catalog_rows(kind, warnings):
 def local_catalog(kind):
     method, field, id_field = (('GetMovies', 'movies', 'movieid') if kind == 'movie'
                                else ('GetTVShows', 'tvshows', 'tvshowid'))
-    result = rpc('VideoLibrary.' + method, properties=['title', 'year', 'genre', 'plot', 'art', 'mpaa'],
+    fields = ['title', 'year', 'genre', 'plot', 'art', 'mpaa']
+    if kind == 'movie':
+        fields.append('streamdetails')
+    result = rpc('VideoLibrary.' + method, properties=fields,
                  sort={'method': 'dateadded', 'order': 'descending'})
     for row in result.get(field, []):
         art = row.get('art') or {}
@@ -105,7 +109,9 @@ def local_catalog(kind):
                      art.get('poster') or art.get('thumb') or '', art.get('fanart') or '',
                      row.get('plot'), row.get('genre'))
         title['certificate'] = rating(row.get('mpaa'))
-        title['sources'].append((id_field, row[id_field], 'Kodi library'))
+        title['audio'] = library_audio(row)
+        suffix = ' · ' + title['audio'] if title['audio'] else ''
+        title['sources'].append((id_field, row[id_field], 'Kodi library' + suffix))
         yield title
 
 
@@ -188,6 +194,25 @@ def kids_library(library, family, token):
     return allowed + approved, approved
 
 
+def anime_picks(age=None):
+    path = os.path.join(os.path.dirname(__file__), 'resources', 'anime.json')
+    picks = []
+    with open(path, encoding='utf-8') as stream:
+        for row in json.load(stream):
+            cert = row.get('certificate', '')
+            if age is not None and not permitted(cert, age):
+                continue
+            item = metadata_card(row)
+            item.update(certificate=cert, kids_dmm=age is not None)
+            picks.append(item)
+    return picks
+
+
+def anime_rows(items):
+    return [('Anime movies', [c for c in items if c['kind'] == 'movie']),
+            ('Anime series', [c for c in items if c['kind'] == 'series'])]
+
+
 def kids_picks(age):
     """Use a reviewed list, independent of unrestricted charts and history."""
     path = os.path.join(os.path.dirname(__file__), 'resources', 'kids.json')
@@ -202,13 +227,16 @@ def kids_picks(age):
         if entry['imdb']:
             entry.update(certificate=cert, kids_dmm=True)
             items.append(entry)
+    anime = anime_picks(age)
+    known = {c['imdb'] for c in items}
+    items.extend(c for c in anime if c['imdb'] not in known)
     # Put newly age-eligible recommendations first within each collection.
     items.sort(key=lambda c: -AGES[c['certificate']])
     shows = [c for c in items if c['kind'] == 'series']
     movies = [c for c in items if c['kind'] == 'movie']
     featured = [c for pair in zip(shows[:5], movies[:5]) for c in pair]
     groups = [('Picks for you', featured), ('Family movie night', movies),
-              ('Cartoons and shows', shows)]
+              ('Cartoons and shows', shows)] + anime_rows(anime)
     for title, genre in [('Big adventures', 'Adventure'), ('Laugh together', 'Comedy'),
                          ('Magical worlds', 'Fantasy')]:
         groups.append((title, [c for c in items if genre in c['genres']]))
@@ -239,12 +267,22 @@ def shelves(token, discover, online, family=None):
                 for entry in results:
                     match = find(index, entry['kind'], entry['name'], entry['year'])
                     if match:
+                        entry['audio'] = match.get('audio', '')
                         entry['sources'] = match['sources']
                         entry['qualities'] = match['qualities']
                         enrich(entry, match)
                         enrich(match, entry)
                 groups.append((heading, results))
                 cards.extend(results)
+        anime = anime_picks()
+        for entry in anime:
+            match = find(index, entry['kind'], entry['name'], entry['year'])
+            if match and (not match.get('imdb') or match['imdb'] == entry['imdb']):
+                entry['sources'] = match['sources']
+                entry['qualities'] = match['qualities']
+                entry['audio'] = match.get('audio', '')
+                enrich(match, entry)
+        groups.extend(anime_rows(anime))
         groups.append(('Also in my library', [c for c in cards if c['sources']]))
         groups.append(('Rated 8 and above', [c for c in cards if re.fullmatch(r'(?:[89]|10)(?:\.\d+)?', c['rating'])]))
     if not discover or discover == 'home':

@@ -1,4 +1,4 @@
-# RD Library Search 1.8.0
+# RD Library Search 1.8.1
 
 Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open it under **Video add-ons**. This build targets Kodi 19 and later with the default Estuary fonts. Other skins may render text differently.
 
@@ -20,11 +20,17 @@ Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open i
 
 The integration passes an IMDb ID and, for episodes, the season and episode numbers to the official Kodi add-on. It does not pass an RD token. Series lists use Cinemeta. DMM is optional. The source picker works with free DMM and a linked debrid account. No sponsor key is required.
 
+## Anime and audio
+
+Press **Up** from the first row and select **Anime**. The tab contains 35 curated titles, split into movies, series and genre rows. Kids sees only age-eligible titles (14 at age 12). See `resources/anime.json` for the US rating sources. Unrated anime stays in Adults.
+
+For Kodi library movies and episodes, the add-on shows audio languages from Kodi’s scanned track metadata. When choosing a DMM source, check the second line for language names. In Debrid Media Manager, open **Settings → Playback** to choose a preferred language or hide releases known to lack it. Unknown tracks can still appear. During playback, open Kodi’s audio settings to inspect and switch tracks. A filename or subtitle language cannot establish which audio tracks a file contains.
+
 ## Kids recommendations
 
 Kids starts at age 12. Existing profiles retain their selected age. Change it under **Adults → Settings → Manage profiles → Change Kids age**. Switching to Adults requires no PIN. Anyone with the remote can switch profiles and change the age. This update removes old profile PINs and preserves ages and file approvals.
 
-Kids has a curated list of 38 movies and shows. The add-on checks US certificates before displaying recommendations and prioritizes titles for the selected age. TV-Y7 starts at 7, PG and TV-PG at 10. The files in this release include title metadata from Cinemeta and US certificates with source links from Rotten Tomatoes in `resources/kids.json`. These are fixed recommendations, independent of watch history.
+Kids includes 38 family picks plus age-eligible anime. The add-on checks US certificates before displaying recommendations and prioritizes titles for the selected age. TV-Y7 starts at 7, PG and TV-PG at 10. The files in this release include title metadata from Cinemeta and US certificates with source links from Rotten Tomatoes in `resources/kids.json`. These are fixed recommendations, independent of watch history.
 
 Select a recommended movie or episode to open DMM. A series rating covers all episodes and specials. Availability and the actual files returned depend on DMM. File approvals grant access only to the approved file. DMM pairing, casting and the separate DMM add-on are outside this profile filter.
 

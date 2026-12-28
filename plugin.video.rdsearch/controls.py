@@ -12,8 +12,27 @@ def call(method, **params):
     return response['result']
 
 
+def language_name(value):
+    code = (value or '').strip()
+    if code.lower() in ('', 'und', 'unk', 'unknown'):
+        return 'Unknown'
+    try:
+        name = xbmc.convertLanguage(code, xbmc.ENGLISH_NAME)
+        if isinstance(name, str) and name:
+            return name
+    except (AttributeError, TypeError, RuntimeError):
+        pass
+    return code
+
+
+def library_audio(row):
+    tracks = (row.get('streamdetails') or {}).get('audio') or []
+    names = dict.fromkeys(language_name(track.get('language')) for track in tracks)
+    return ', '.join(names)
+
+
 def track_label(track):
-    details = [track.get('language'), track.get('name'), track.get('codec')]
+    details = [language_name(track.get('language')), track.get('name'), track.get('codec')]
     if track.get('channels'):
         details.append('{} channels'.format(track['channels']))
     return '{}. {}'.format(track['index'] + 1, ' · '.join(filter(None, details)) or 'Unnamed')
