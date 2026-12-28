@@ -59,7 +59,7 @@
       <align>center</align>
     </control>
     <control type="image">
-      <left>596</left>
+      <left>381</left>
       <top>426</top>
       <width>298</width>
       <height>298</height>
@@ -69,7 +69,7 @@
       <texture background="false">rd-border.png</texture>
     </control>
     <control type="image">
-      <left>605</left>
+      <left>390</left>
       <top>435</top>
       <width>280</width>
       <height>280</height>
@@ -78,7 +78,7 @@
       <texture background="false">rd-border.png</texture>
     </control>
     <control type="image">
-      <left>605</left>
+      <left>390</left>
       <top>435</top>
       <width>280</width>
       <height>280</height>
@@ -86,7 +86,7 @@
       <texture background="false">rd-kids.png</texture>
     </control>
     <control type="label">
-      <left>580</left>
+      <left>365</left>
       <top>734</top>
       <width>330</width>
       <height>64</height>
@@ -97,7 +97,7 @@
       <align>center</align>
     </control>
     <control type="label">
-      <left>570</left>
+      <left>355</left>
       <top>799</top>
       <width>350</width>
       <height>48</height>
@@ -108,18 +108,18 @@
       <align>center</align>
     </control>
     <control type="button" id="501">
-      <left>605</left>
+      <left>390</left>
       <top>435</top>
       <width>280</width>
       <height>280</height>
       <texturefocus>-</texturefocus>
       <texturenofocus>-</texturenofocus>
-      <onleft>502</onleft>
+      <onleft>503</onleft>
       <onright>502</onright>
       <label> </label>
     </control>
     <control type="image">
-      <left>1026</left>
+      <left>811</left>
       <top>426</top>
       <width>298</width>
       <height>298</height>
@@ -129,7 +129,7 @@
       <texture background="false">rd-border.png</texture>
     </control>
     <control type="image">
-      <left>1035</left>
+      <left>820</left>
       <top>435</top>
       <width>280</width>
       <height>280</height>
@@ -138,7 +138,7 @@
       <texture background="false">rd-border.png</texture>
     </control>
     <control type="image">
-      <left>1035</left>
+      <left>820</left>
       <top>435</top>
       <width>280</width>
       <height>280</height>
@@ -146,7 +146,7 @@
       <texture background="false">rd-adults.png</texture>
     </control>
     <control type="label">
-      <left>1010</left>
+      <left>795</left>
       <top>734</top>
       <width>330</width>
       <height>64</height>
@@ -157,7 +157,7 @@
       <align>center</align>
     </control>
     <control type="label">
-      <left>1000</left>
+      <left>785</left>
       <top>799</top>
       <width>350</width>
       <height>48</height>
@@ -168,13 +168,73 @@
       <align>center</align>
     </control>
     <control type="button" id="502">
-      <left>1035</left>
+      <left>820</left>
       <top>435</top>
       <width>280</width>
       <height>280</height>
       <texturefocus>-</texturefocus>
       <texturenofocus>-</texturenofocus>
       <onleft>501</onleft>
+      <onright>503</onright>
+      <label> </label>
+    </control>
+    <control type="image">
+      <left>1241</left>
+      <top>426</top>
+      <width>298</width>
+      <height>298</height>
+      <aspectratio>stretch</aspectratio>
+      <visible>Control.HasFocus(503)</visible>
+      <colordiffuse>FFF8FAFF</colordiffuse>
+      <texture background="false">rd-border.png</texture>
+    </control>
+    <control type="image">
+      <left>1250</left>
+      <top>435</top>
+      <width>280</width>
+      <height>280</height>
+      <aspectratio>stretch</aspectratio>
+      <colordiffuse>FF0B0E16</colordiffuse>
+      <texture background="false">rd-border.png</texture>
+    </control>
+    <control type="image">
+      <left>1250</left>
+      <top>435</top>
+      <width>280</width>
+      <height>280</height>
+      <aspectratio>stretch</aspectratio>
+      <texture background="false">rd-czech.png</texture>
+    </control>
+    <control type="label">
+      <left>1225</left>
+      <top>734</top>
+      <width>330</width>
+      <height>64</height>
+      <font>font37</font>
+      <textcolor>FFF8FAFF</textcolor>
+      <label>[B]Czech[/B]</label>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="label">
+      <left>1215</left>
+      <top>799</top>
+      <width>350</width>
+      <height>48</height>
+      <font>font27</font>
+      <textcolor>FFD0D5E0</textcolor>
+      <label>Czech audio</label>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="button" id="503">
+      <left>1250</left>
+      <top>435</top>
+      <width>280</width>
+      <height>280</height>
+      <texturefocus>-</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onleft>502</onleft>
       <onright>501</onright>
       <label> </label>
     </control>

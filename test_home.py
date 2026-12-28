@@ -211,3 +211,43 @@ panel.navigate()
 assert [g[0] for g in panel.groups[:2]]==['Anime movies','Anime series']
 assert all(c in kids_anime for _,rows in panel.groups for c in rows)
 print('Anime tab, age filtering, scanned audio languages and track names passed', len(kids_anime))
+
+import czech
+for code in ('cs', 'ces', 'cze', 'CS-cz', 'Czech', 'čeština'):
+    assert czech.tagged({'streamdetails':{'audio':[{'language':code}]}})
+for code in ('sk', 'eng', 'und', '', 'cz', None):
+    assert not czech.tagged({'streamdetails':{'audio':[{'language':code}], 'subtitle':[{'language':'cs'}]}})
+assert not czech.rd_audio({'details':{'subtitles':[{'lang':'Czech'}]}})
+def media(code):
+    return {'details':{'audio':{'1':{'lang_iso':code}}}}
+def cz_rpc(method, **kwargs):
+    if method.endswith('GetMovies'):
+        return dict(movies=[dict(movieid=i,title='Test',streamdetails=dict(audio=[dict(language=lang)]))
+                            for i,lang in enumerate(['eng','cze'])])
+    if method.endswith('GetEpisodes'):
+        return dict(episodes=[dict(episodeid=i,tvshowid=1 if i<3 else 2,season=1,episode=i,
+                                   streamdetails=dict(audio=[dict(language=lang)]))
+                              for i,lang in enumerate(['ces','eng','und','eng'],1)])
+    return dict(tvshows=[dict(tvshowid=i,title='Series '+str(i)) for i in (1,2)])
+downloads=[dict(id=n,filename='Dub.2025.'+n+'.mkv',download='https://example.org/test') for n in ('1','2')]
+gui.Window.return_value.getProperty.return_value=''
+gui.DialogProgress.return_value.iscanceled.return_value=False
+with patch.object(catalog,'rpc',side_effect=cz_rpc),patch.object(czech,'rpc',side_effect=cz_rpc), \
+     patch.object(czech,'records',return_value=downloads), patch.object(czech,'api',side_effect=[media('eng'),media('cs')]), \
+     patch.object(czech,'online_metadata',return_value=None) as posters:
+    groups,alerts=czech.shelves('test',True)
+    assert not alerts and posters.call_count==1
+    movies,series=groups[0][1],groups[1][1]
+    assert [s[1] for m in movies for s in m['sources']]==[1,'2']
+    assert len(series)==1 and series[0]['name']=='Series 1'
+    panel.cz=True
+    panel.kids=False
+    panel.groups=groups
+    panel.onInit()
+    assert panel.tabs==['Home','Movies','TV shows','Search','Profiles']
+    with patch.object(home,'rpc',side_effect=cz_rpc):
+        chooser=MagicMock()
+        chooser.select.side_effect=[0,0]
+        assert panel.series(series[0],chooser)==dict(episodeid=1)
+        assert len(chooser.select.call_args.args[1])==1
+print('Czech profile, mixed copies, episode tags and subtitle exclusion passed')

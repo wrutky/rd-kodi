@@ -95,7 +95,7 @@ def catalog_rows(kind, warnings):
     return ('Popular movies' if kind == 'movie' else 'Popular TV shows'), rows
 
 
-def local_catalog(kind):
+def local_catalog(kind, audio_filter=None):
     method, field, id_field = (('GetMovies', 'movies', 'movieid') if kind == 'movie'
                                else ('GetTVShows', 'tvshows', 'tvshowid'))
     fields = ['title', 'year', 'genre', 'plot', 'art', 'mpaa']
@@ -104,6 +104,8 @@ def local_catalog(kind):
     result = rpc('VideoLibrary.' + method, properties=fields,
                  sort={'method': 'dateadded', 'order': 'descending'})
     for row in result.get(field, []):
+        if audio_filter and not audio_filter(row):
+            continue
         art = row.get('art') or {}
         title = card(kind, row.get('title') or row['label'], row.get('year'),
                      art.get('poster') or art.get('thumb') or '', art.get('fanart') or '',
@@ -132,12 +134,12 @@ def find(index, kind, name, year):
     return None
 
 
-def add_debrid(cards, token, warnings):
+def add_debrid(cards, token, warnings, downloads=None):
     index = index_cards(cards)
     recent = []
-    for source in ('torrents', 'downloads'):
+    for source in (('downloads',) if downloads is not None else ('torrents', 'downloads')):
         try:
-            for row in records(token, source):
+            for row in (downloads if downloads is not None else records(token, source)):
                 filename = row['filename']
                 if SIDE_FILE.search(filename):
                     continue

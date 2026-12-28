@@ -2,6 +2,7 @@
 import xbmc
 from television import TVDialog
 import dmm_bridge
+import czech
 from artwork import key
 import xbmcgui
 
@@ -12,7 +13,9 @@ from episodes import Episodes, numbers, order, SIDE_FILE
 
 def details(entry):
     values = ['Movie' if entry['kind'] == 'movie' else 'TV series', entry['year']]
-    if entry.get('audio'):
+    if entry.get('czech'):
+        values.append('Czech audio')
+    elif entry.get('audio'):
         values.append('Kodi audio · ' + entry['audio'])
     values.extend(entry['genres'][:1 if entry.get('audio') else 3])
     if entry.get('certificate'):
@@ -53,8 +56,8 @@ class Picker(xbmcgui.WindowXMLDialog):
         self.setFocusId(501)
 
     def onClick(self, control_id):
-        if control_id in (501, 502):
-            self.selected = 'kids' if control_id == 501 else 'adults'
+        if control_id in (501, 502, 503):
+            self.selected = {501: 'kids', 502: 'adults', 503: 'czech'}[control_id]
             self.close()
 
     def onAction(self, action):
@@ -92,6 +95,7 @@ def search_titles(groups, query):
 
 
 class Home(xbmcgui.WindowXMLDialog):
+    cz = False
     kids = False
     kids_age = None
     status = ''
@@ -107,6 +111,8 @@ class Home(xbmcgui.WindowXMLDialog):
         self.tabs = ['Home', 'Movies', 'TV shows', 'Anime', 'Library', 'Search', 'Settings', 'Profiles']
         if self.kids:
             self.tabs = ['Home', 'Movies', 'TV shows', 'Anime', 'Search', 'Profiles']
+        if self.cz:
+            self.tabs = ['Home', 'Movies', 'TV shows', 'Search', 'Profiles']
         nav = self.getControl(300)
         nav.reset()
         nav.addItems([xbmcgui.ListItem(label=name) for name in self.tabs])
@@ -220,7 +226,7 @@ class Home(xbmcgui.WindowXMLDialog):
         if index < 0 or row >= len(self.groups):
             return
         entry = self.groups[row][1][index]
-        if entry.get('imdb') and (not self.kids or entry.get('kids_dmm')):
+        if not self.cz and entry.get('imdb') and (not self.kids or entry.get('kids_dmm')):
             dialog = TVDialog(entry['poster'])
             if entry['sources']:
                 index = dialog.select(entry['name'], ['My library', 'Find sources with DMM'])
@@ -253,6 +259,8 @@ class Home(xbmcgui.WindowXMLDialog):
                     items = rpc('VideoLibrary.GetEpisodes', tvshowid=identifier,
                                 properties=['season', 'episode', 'title', 'streamdetails']).get('episodes', [])
                     for row in items:
+                        if self.cz and not czech.tagged(row):
+                            continue
                         season, number = row.get('season', -1), row.get('episode', -1)
                         if season < 0:
                             season = None
@@ -313,8 +321,12 @@ class Home(xbmcgui.WindowXMLDialog):
         return self.torrent_file(identifier, dialog)
 
 
-def open_home(addon, token, discover, online, get_files, resolve, family=None):
-    groups, warnings = shelves(token, discover, online, family)
+def open_home(addon, token, discover, online, get_files, resolve, family=None, cz=False):
+    groups, warnings = czech.shelves(token, online) if cz else shelves(token, discover, online, family)
+    if cz and not groups:
+        TVDialog().ok('Czech', '[CR]'.join(warnings + [
+            'No Czech audio tracks found. Scan files into the Kodi video library or link Real-Debrid in Adults → Settings and open a Czech version to add it to download history.']))
+        return 'Profiles'
     dialog = xbmcgui.Dialog()
     if not groups and family:
         TVDialog().ok('Kids', 'No titles available for this age. An adult can approve individual files in the File browser under Settings.')
@@ -327,6 +339,9 @@ def open_home(addon, token, discover, online, get_files, resolve, family=None):
     window.groups = groups
     window.heading = ('Kids   /   Age ' + str(family['age']) if family else
                       'My account' if token else 'Guest')
+    window.cz = cz
+    if cz:
+        window.heading = 'Czech'
     window.kids = bool(family)
     window.kids_age = family['age'] if family else None
     window.status = '   ·   '.join(warnings) if warnings else ''
@@ -339,4 +354,6 @@ def open_home(addon, token, discover, online, get_files, resolve, family=None):
             xbmc.Player().play(resolve(chosen))
         else:
             rpc('Player.Open', item=chosen)
+        if cz:
+            czech.select_audio()
     return menu

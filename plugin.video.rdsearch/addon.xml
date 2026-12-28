@@ -1,9 +1,9 @@
-<addon id="plugin.video.rdsearch" name="RD Library Search" version="1.8.1" provider-name="RD Library Search">
+<addon id="plugin.video.rdsearch" name="RD Library Search" version="1.9.0" provider-name="RD Library Search">
   <requires><import addon="xbmc.python" version="3.0.0"/></requires>
   <extension point="xbmc.python.pluginsource" library="main.py"><provides>video</provides></extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">Search your Real-Debrid library</summary>
-    <description lang="en_GB">Switch freely between Adults and age-filtered Kids recommendations. Browse Kodi and Real-Debrid shelves or discover movies and TV with Cinemeta. Filter completed torrents and download history by name, resolution and size. Show Kodi artwork or opt into online posters. Switch audio and subtitles during playback.</description>
+    <description lang="en_GB">Choose Adults, age-filtered Kids or Czech audio. Browse Kodi and Real-Debrid shelves or discover movies and TV with Cinemeta. Filter completed torrents and download history by name, resolution and size. Show Kodi artwork or opt into online posters. Switch audio and subtitles during playback.</description>
     <platform>all</platform>
   </extension>
 </addon>

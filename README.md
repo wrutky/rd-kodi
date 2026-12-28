@@ -1,15 +1,15 @@
 # RD Library Search for Kodi
 
-[Download the installable ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.8.1.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
+[Download the installable ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.9.0.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
 
 Browse your own Real-Debrid account and Kodi library, filter by resolution and file size, and find episodes by season. Use the poster browser to explore public Cinemeta catalogs and open matching local or account files.
 
 ## Install or update on TV
 
-1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **plugin.video.rdsearch-1.8.1.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
+1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **plugin.video.rdsearch-1.9.0.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
 2. In Kodi 19 or later, open **Settings → System → Add-ons** and temporarily enable **Unknown sources** if required.
-3. Choose **Add-ons → Install from zip file → RD** and select **plugin.video.rdsearch-1.8.1.zip**. Turn Unknown sources off again after installation.
-4. Open **Video add-ons → RD Library Search**. Version 1.8.1 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
+3. Choose **Add-ons → Install from zip file → RD** and select **plugin.video.rdsearch-1.9.0.zip**. Turn Unknown sources off again after installation.
+4. Open **Video add-ons → RD Library Search**. Version 1.9.0 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
 5. For your account choose **Settings → Sign in to Real-Debrid** and follow the device prompts. Open **Settings → File browser** for resolution, size and Kids approvals. For titles outside your library, set up DMM below. This add-on cannot search all files cached by Real-Debrid.
 
 ## Find sources with Debrid Media Manager
@@ -20,6 +20,14 @@ Browse your own Real-Debrid account and Kodi library, filter by resolution and f
 4. Choose a source in DMM. DMM controls availability, source details, audio preferences and playback. RD Library Search's size and resolution filters apply only to its own file browser. A catalog listing does not guarantee a stream.
 
 The integration passes an IMDb ID and, for episodes, the season and episode numbers to the official Kodi add-on. It does not pass an RD token. Series lists use Cinemeta. DMM is optional. The source picker works with free DMM and a linked debrid account. No sponsor key is required.
+
+## Czech audio profile
+
+Select the Czech flag on the profile screen. Czech is a separate, unrestricted profile. It lists movies and individual episodes with a Czech audio track in Kodi’s scanned video library or your linked Real-Debrid download history. The player tries to select Czech automatically. Use **Audio settings → Audio stream** to check the track.
+
+The first scan requests Real-Debrid media information for each eligible download. Cancel to browse partial results. Track checks are cached in memory until Kodi exits. To add a title, scan its file into Kodi or open the specific version through your linked Real-Debrid account and reopen Czech. A DMM-only connection does not grant this add-on access to download history.
+
+The profile skips subtitle-only matches, files without audio metadata, unverified DMM listings and torrents without a checked download. Tags may be incorrect or describe commentary. A public dubbing list cannot verify an individual file. Czech has no Kids age restriction.
 
 ## Anime and audio
 

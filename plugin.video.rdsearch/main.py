@@ -210,6 +210,7 @@ def television():
     from home import open_home, pick_profile
     while True:
         family = profiles.profile(addon)
+        selection = None
         kids = False
         if family:
             selection = pick_profile(addon, family)
@@ -224,7 +225,7 @@ def television():
                 dialog.notification(title, 'Real-Debrid unavailable. Try signing in again.')
             result = open_home(addon, token, 'home', addon.getSetting('online_posters') == 'true',
                                lambda identifier: files(token, identifier),
-                               lambda selection: resolve(token, selection), family if kids else None)
+                               lambda selection: resolve(token, selection), family if kids else None, cz=selection == "czech")
             if result == 'Profiles':
                 if not family:
                     profiles.configure(addon, dialog, None)

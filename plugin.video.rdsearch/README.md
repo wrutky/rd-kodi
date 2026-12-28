@@ -1,4 +1,4 @@
-# RD Library Search 1.8.1
+# RD Library Search 1.9.0
 
 Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open it under **Video add-ons**. This build targets Kodi 19 and later with the default Estuary fonts. Other skins may render text differently.
 
@@ -19,6 +19,14 @@ Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open i
 4. Choose a source in DMM. DMM controls availability, source details, audio preferences and playback. RD Library Search's size and resolution filters apply only to its own file browser. A catalog listing does not guarantee a stream.
 
 The integration passes an IMDb ID and, for episodes, the season and episode numbers to the official Kodi add-on. It does not pass an RD token. Series lists use Cinemeta. DMM is optional. The source picker works with free DMM and a linked debrid account. No sponsor key is required.
+
+## Czech audio profile
+
+Select the Czech flag on the profile screen. Czech is a separate, unrestricted profile. It lists movies and individual episodes with a Czech audio track in Kodi’s scanned video library or your linked Real-Debrid download history. The player tries to select Czech automatically. Use **Audio settings → Audio stream** to check the track.
+
+The first scan requests Real-Debrid media information for each eligible download. Cancel to browse partial results. Track checks are cached in memory until Kodi exits. To add a title, scan its file into Kodi or open the specific version through your linked Real-Debrid account and reopen Czech. A DMM-only connection does not grant this add-on access to download history.
+
+The profile skips subtitle-only matches, files without audio metadata, unverified DMM listings and torrents without a checked download. Tags may be incorrect or describe commentary. A public dubbing list cannot verify an individual file. Czech has no Kids age restriction.
 
 ## Anime and audio
 

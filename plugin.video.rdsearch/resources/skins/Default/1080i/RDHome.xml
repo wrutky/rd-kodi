@@ -308,6 +308,7 @@
           <width>235</width>
           <height>340</height>
           <aspectratio>scale</aspectratio>
+          <visible>!String.IsEmpty(ListItem.Art(poster))</visible>
           <texture background="true" diffuse="rd-mask.png">$INFO[ListItem.Art(poster)]</texture>
         </control>
         <control type="image">
@@ -357,6 +358,7 @@
           <width>235</width>
           <height>340</height>
           <aspectratio>scale</aspectratio>
+          <visible>!String.IsEmpty(ListItem.Art(poster))</visible>
           <texture background="true" diffuse="rd-mask.png">$INFO[ListItem.Art(poster)]</texture>
         </control>
       </focusedlayout>
@@ -410,6 +412,7 @@
           <width>235</width>
           <height>340</height>
           <aspectratio>scale</aspectratio>
+          <visible>!String.IsEmpty(ListItem.Art(poster))</visible>
           <texture background="true" diffuse="rd-mask.png">$INFO[ListItem.Art(poster)]</texture>
         </control>
         <control type="image">
@@ -459,6 +462,7 @@
           <width>235</width>
           <height>340</height>
           <aspectratio>scale</aspectratio>
+          <visible>!String.IsEmpty(ListItem.Art(poster))</visible>
           <texture background="true" diffuse="rd-mask.png">$INFO[ListItem.Art(poster)]</texture>
         </control>
       </focusedlayout>
