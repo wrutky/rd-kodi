@@ -18,7 +18,9 @@ def details(entry):
         values.append('DVD ' + entry['dvd'])
     elif entry.get('released'):
         values[1] = entry['released']
-    if entry.get('czech'):
+    if entry.get('cz_pick'):
+        values.append('Czech first · English fallback')
+    elif entry.get('czech'):
         values.append('Czech audio')
     elif entry.get('audio'):
         values.append('Kodi audio · ' + entry['audio'])
@@ -50,6 +52,9 @@ def poster_item(entry, kids=False):
             item.setProperty('synopsis', ('Choose a season and episode.' if entry['kind'] == 'series'
                                          else 'Choose a version to watch.') if kids else
                              'Check Debrid Media Manager for available sources.')
+    if entry.get('cz_pick'):
+        item.setProperty('availability', 'CZECH   /   FIND SOURCES')
+        item.setProperty('synopsis', 'Audio depends on the selected file. Czech subtitles alone do not count as Czech audio.')
     return item
 
 
@@ -93,7 +98,11 @@ def search_titles(groups, query):
     for _, entries in groups:
         for entry in entries:
             identity = (entry['kind'], key(entry['name']), entry['year'])
-            if identity not in seen and key(query) in identity[1]:
+            match = key(query) in identity[1]
+            if entry.get('cz_pick') or entry.get('czech'):
+                match = any(czech.folded(query) in czech.folded(name)
+                            for name in (entry['name'], entry.get('alias', '')))
+            if identity not in seen and match:
                 seen.add(identity)
                 hits.append(entry)
     return hits
@@ -158,6 +167,8 @@ class Home(xbmcgui.WindowXMLDialog):
                 return
             search_history.remember(self.addon, profile, query)
             hits = search_titles(groups, query)
+            if self.cz and not hits and dialog.yesno('Czech', 'No local match. Send this search to Cinemeta for more movies and shows?'):
+                hits = czech.online_search(query)
             groups = [('Results for “' + query + '”', hits)] if hits else []
         if not groups:
             dialog.notification('RD Stream', 'No matching titles' if tab != 'Library' else
@@ -234,14 +245,18 @@ class Home(xbmcgui.WindowXMLDialog):
         if index < 0 or row >= len(self.groups):
             return
         entry = self.groups[row][1][index]
-        if not self.cz and entry.get('imdb') and (not self.kids or entry.get('kids_dmm')):
+        if entry.get('imdb') and (not self.kids or entry.get('kids_dmm')):
             dialog = TVDialog(entry['poster'])
             if entry['sources']:
                 index = dialog.select(entry['name'], ['My library', 'Find sources with DMM'])
                 if index < 0:
                     return
             if not entry['sources'] or index == 1:
-                dmm_bridge.search(entry, dialog, self.kids, self.kids_age)
+                selection = dmm_bridge.search(entry, dialog, self.kids, self.kids_age,
+                                  cz_addon=self.addon if self.cz else None)
+                if isinstance(selection, dict) and 'cast' in selection:
+                    self.chosen = selection
+                    self.close()
                 return
         if not entry['sources']:
             TVDialog(entry['poster']).select(entry['name'], ['Back to browsing'], details(entry),
@@ -335,6 +350,7 @@ def watch_playback(window):
     class Playback(xbmc.Player):
         def onAVStarted(self):
             if self.isPlayingVideo():
+                window.video_started = True
                 window.close()
                 xbmc.executebuiltin('ActivateWindow(fullscreenvideo)')
 
@@ -343,10 +359,6 @@ def watch_playback(window):
 
 def open_home(addon, token, discover, online, get_files, resolve, family=None, cz=False):
     groups, warnings = czech.shelves(token, online) if cz else shelves(token, discover, online, family)
-    if cz and not groups:
-        TVDialog().ok('Czech', '[CR]'.join(warnings + [
-            'No Czech audio tracks found. Scan files into the Kodi video library or link Real-Debrid in Adults → Settings and open a Czech version to add it to download history.']))
-        return 'Profiles'
     dialog = xbmcgui.Dialog()
     if not groups and family:
         TVDialog().ok('Kids', 'No titles available for this age. An adult can approve individual files in the File browser under Settings.')
@@ -367,16 +379,20 @@ def open_home(addon, token, discover, online, get_files, resolve, family=None, c
     window.kids_age = family['age'] if family else None
     window.status = '   ·   '.join(warnings) if warnings else ''
     window.get_files = get_files
+    window.video_started = False
     watcher = watch_playback(window)
     window.doModal()
     del watcher
-    chosen, menu = window.chosen, window.menu
+    chosen, menu, started = window.chosen, window.menu, window.video_started
     del window
     if chosen:
-        if 'play' in chosen:
+        if 'cast' in chosen:
+            url = chosen['cast']
+            xbmc.Player().play(url, xbmcgui.ListItem(label=chosen['title'], path=url))
+        elif 'play' in chosen:
             xbmc.Player().play(resolve(chosen))
         else:
             rpc('Player.Open', item=chosen)
-        if cz:
-            czech.select_audio()
+    if cz and (chosen or started):
+        czech.select_audio()
     return menu

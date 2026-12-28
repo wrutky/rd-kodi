@@ -1,15 +1,15 @@
 # RD Library Search for Kodi
 
-[Download the installable ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.10.0.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
+[Download the installable ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.11.0.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
 
 Browse your own Real-Debrid account and Kodi library, filter by resolution and file size, and find episodes by season. Use the poster browser to explore public Cinemeta catalogs and open matching local or account files.
 
 ## Install or update on TV
 
-1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **plugin.video.rdsearch-1.10.0.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
+1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **plugin.video.rdsearch-1.11.0.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
 2. In Kodi 19 or later, open **Settings → System → Add-ons** and temporarily enable **Unknown sources** if required.
-3. Choose **Add-ons → Install from zip file → RD** and select **plugin.video.rdsearch-1.10.0.zip**. Turn Unknown sources off again after installation.
-4. Open **Video add-ons → RD Library Search**. Version 1.10.0 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
+3. Choose **Add-ons → Install from zip file → RD** and select **plugin.video.rdsearch-1.11.0.zip**. Turn Unknown sources off again after installation.
+4. Open **Video add-ons → RD Library Search**. Version 1.11.0 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
 5. For your account choose **Settings → Sign in to Real-Debrid** and follow the device prompts. Open **Settings → File browser** for resolution, size and Kids approvals. For titles outside your library, set up DMM below. This add-on cannot search all files cached by Real-Debrid.
 
 ## Find sources with Debrid Media Manager
@@ -37,11 +37,13 @@ RD Stream keeps the last 20 distinct nonblank terms per profile on this Kodi dev
 
 ## Czech audio profile
 
-Select the Czech flag on the profile screen. Czech is a separate, unrestricted profile. It lists movies and individual episodes with a Czech audio track in Kodi’s scanned video library or your linked Real-Debrid download history. The player tries to select Czech automatically. Use **Audio settings → Audio stream** to check the track.
+Choose the Czech flag. This unrestricted profile shows Czech audio matches from your scanned Kodi library and linked Real-Debrid download history first. The first download scan can take time. Cancel to see partial results. A DMM connection alone does not grant access to download history.
 
-The first scan requests Real-Debrid media information for each eligible download. Cancel to browse partial results. Track checks are cached in memory until Kodi exits. To add a title, scan its file into Kodi or open the specific version through your linked Real-Debrid account and reopen Czech. A DMM-only connection does not grant this add-on access to download history.
+Even with an empty library you can browse 89 curated titles, including Czech films, fairy tales, series and international favorites. Search by Czech or original name with or without accents. If nothing matches, you can choose to send the search to Cinemeta. A catalog entry does not guarantee a playable copy or Czech dubbing.
 
-The profile skips subtitle-only matches, files without audio metadata, unverified DMM listings and torrents without a checked download. Tags may be incorrect or describe commentary. A public dubbing list cannot verify an individual file. Czech has no Kids age restriction.
+Select **Find sources** and choose **Yes** to let RD Stream use the Real-Debrid Cast connection from your paired Debrid Media Manager add-on. It sends the title ID and episode details to DMM and remembers your consent. RD Stream does not save the Cast URL or change global DMM settings. To withdraw consent, turn off **Czech profile · use linked DMM Real-Debrid Cast for audio ranking** in RD Library Search settings and decline future prompts.
+
+Sources tagged with Czech audio appear first, then English, then other or unconfirmed tracks. Subtitle tags do not count. If you decline, have no paired RD connection or receive no eligible sources, the standard DMM flow handles the search without this sorting. During playback the player tries Czech, then English on the selected file. Tags can be missing or describe commentary. Check **Audio settings → Audio stream** to switch tracks.
 
 ## Anime and audio
 

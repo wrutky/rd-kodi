@@ -1,4 +1,9 @@
-"""Build the Czech profile from file-level audio track tags only."""
+"""Czech library matches, curated discovery and optional online search."""
+from concurrent.futures import ThreadPoolExecutor
+import os
+import unicodedata
+from transport import open_url
+from cz_sources import czech, rank
 import hashlib
 from http.client import HTTPException
 import json
@@ -14,9 +19,39 @@ from episodes import SIDE_FILE
 from library import api, records
 
 
-def czech(value):
-    tag = str(value or '').strip().casefold().replace('_', '-')
-    return tag in ('czech', 'čeština', 'česky') or tag.split('-')[0] in ('cs', 'ces', 'cze')
+def folded(text):
+    return ''.join(ch for ch in unicodedata.normalize('NFKD', text.casefold()) if ch.isalnum())
+
+
+def picks():
+    with open(os.path.join(os.path.dirname(__file__), 'resources', 'czech.json'), encoding='utf-8') as file:
+        data = json.load(file)
+    groups = []
+    for label in ('České filmy', 'České seriály', 'České pohádky', 'Rodinné filmy',
+                  'Světové seriály', 'Filmové hity'):
+        cards = []
+        for name, alias, year, imdb, kind in data[label]:
+            item = metadata_card(dict(type=kind, name=name, year=year, id=imdb,
+                    poster='https://images.metahub.space/poster/small/' + imdb + '/img',
+                    background='https://images.metahub.space/background/medium/' + imdb + '/img'))
+            item.update(alias=alias, cz_pick=True)
+            cards.append(item)
+        groups.append((label, cards))
+    return groups
+
+
+def online_search(query):
+    def lookup(kind):
+        url = 'https://v3-cinemeta.strem.io/catalog/{}/top/search={}.json'.format(kind, quote(query, safe=''))
+        try:
+            with open_url(url, timeout=6) as reply:
+                rows = json.loads(reply.read(4 * 1024 * 1024))['metas']
+            cards = [metadata_card(row) for row in rows if row.get('type') == kind and row.get('name')]
+            return [dict(c, cz_pick=True) for c in cards if c['imdb']]
+        except (OSError, HTTPException, AttributeError, KeyError, ValueError, TypeError):
+            return []
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        return [c for result in pool.map(lookup, ('movie', 'series')) for c in result]
 
 
 def tagged(row):
@@ -98,6 +133,7 @@ def shelves(token, online):
         entry['czech'] = True
     groups = [('Movies with Czech audio', [c for c in cards if c['kind'] == 'movie']),
               ('TV shows with Czech audio', [c for c in cards if c['kind'] == 'series'])]
+    groups.extend(picks())
     for heading, tags in GENRES:
         groups.append((heading, [c for c in cards if tags.intersection(g.casefold() for g in c['genres'])]))
     return [(h, items) for h, items in groups if items], warnings
@@ -113,12 +149,18 @@ def select_audio():
             if player is None:
                 continue
             state = rpc('Player.GetProperties', playerid=player, properties=['audiostreams', 'currentaudiostream'])
-            if czech((state.get('currentaudiostream') or {}).get('language')):
-                return
-            for track in state.get('audiostreams', []):
-                if czech(track.get('language')):
-                    rpc('Player.SetAudioStream', playerid=player, stream=track['index'])
-                    return
+            tracks = state.get('audiostreams') or []
+            if not tracks:
+                continue
+            best = min(tracks, key=lambda t: rank(t.get('language')))
+            priority = rank(best.get('language'))
+            if priority == 2:
+                break
+            if rank((state.get('currentaudiostream') or {}).get('language')) != priority:
+                rpc('Player.SetAudioStream', playerid=player, stream=best['index'])
+            if priority == 1:
+                xbmcgui.Dialog().notification('Czech', 'Czech audio unavailable · Playing English')
+            return
         except (RuntimeError, KeyError, TypeError):
             continue
     xbmcgui.Dialog().notification('Czech', 'Check Audio settings • Czech track not selected')

@@ -52,7 +52,7 @@ def episode_choice(identifier, dialog, title):
     return episodes.choose(dialog, title)
 
 
-def search(entry, dialog, kids, age=None):
+def search(entry, dialog, kids, age=None, cz_addon=None):
     if kids and (not entry.get('kids_dmm') or type(age) is not int or not 0 <= age <= 17
                  or not permitted(entry.get('certificate'), age)):
         return
@@ -69,5 +69,10 @@ def search(entry, dialog, kids, age=None):
         if not selection:
             return
         params.update(selection)
+    if cz_addon is not None and not kids:
+        from cz_sources import pick
+        choice = pick(cz_addon, params, dialog, entry['name'])
+        if choice:
+            return choice
     # DMM supports handle -1 for context actions and opens its own player.
     xbmc.executebuiltin('RunPlugin(plugin://plugin.video.dmm/?' + urlencode(params) + ')')

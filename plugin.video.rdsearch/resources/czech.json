@@ -1,0 +1,637 @@
+{
+  "České filmy": [
+    [
+      "Pelíšky",
+      "Cosy Dens",
+      "1999",
+      "tt0167331",
+      "movie"
+    ],
+    [
+      "Kolja",
+      "Kolya",
+      "1996",
+      "tt0116790",
+      "movie"
+    ],
+    [
+      "Obecná škola",
+      "The Elementary School",
+      "1991",
+      "tt0102571",
+      "movie"
+    ],
+    [
+      "Vratné lahve",
+      "Empties",
+      "2007",
+      "tt0809951",
+      "movie"
+    ],
+    [
+      "Samotáři",
+      "Loners",
+      "2000",
+      "tt0219288",
+      "movie"
+    ],
+    [
+      "Ženy v běhu",
+      "Women on the Run",
+      "2019",
+      "tt8938852",
+      "movie"
+    ],
+    [
+      "Vesničko má středisková",
+      "My Sweet Little Village",
+      "1985",
+      "tt0090257",
+      "movie"
+    ],
+    [
+      "S tebou mě baví svět",
+      "I Enjoy the World with You",
+      "1983",
+      "tt0084620",
+      "movie"
+    ],
+    [
+      "Na samotě u lesa",
+      "Na samote u lesa",
+      "1976",
+      "tt0074947",
+      "movie"
+    ],
+    [
+      "Marečku, podejte mi pero!",
+      "Marecek, Pass Me the Pen!",
+      "1976",
+      "tt0074865",
+      "movie"
+    ],
+    [
+      "Slunce, seno, jahody",
+      "Sun, Hay, Berries",
+      "1984",
+      "tt0195274",
+      "movie"
+    ],
+    [
+      "Dědictví aneb Kurvahošigutntag",
+      "The Inheritance or Fuckoffguysgoodday",
+      "1992",
+      "tt0106693",
+      "movie"
+    ],
+    [
+      "Jak vytrhnout velrybě stoličku",
+      "How to Pull Out a Whale's Tooth",
+      "1977",
+      "tt0322811",
+      "movie"
+    ],
+    [
+      "Jak dostat tatínka do polepšovny",
+      "How to Get Dad Into Reform School",
+      "1978",
+      "tt0322810",
+      "movie"
+    ],
+    [
+      "Ostře sledované vlaky",
+      "Closely Watched Trains",
+      "1966",
+      "tt0060802",
+      "movie"
+    ],
+    [
+      "Spalovač mrtvol",
+      "The Cremator",
+      "1969",
+      "tt0063633",
+      "movie"
+    ],
+    [
+      "Hoří, má panenko",
+      "The Firemen's Ball",
+      "1967",
+      "tt0061781",
+      "movie"
+    ],
+    [
+      "Postřižiny",
+      "Cutting it Short",
+      "1981",
+      "tt0081363",
+      "movie"
+    ],
+    [
+      "Tmavomodrý svět",
+      "Dark Blue World",
+      "2001",
+      "tt0244479",
+      "movie"
+    ],
+    [
+      "Zátopek",
+      "Zátopek",
+      "2021",
+      "tt4806220",
+      "movie"
+    ],
+    [
+      "Vlny",
+      "Waves",
+      "2024",
+      "tt27587485",
+      "movie"
+    ],
+    [
+      "Bod obnovy",
+      "Restore Point",
+      "2023",
+      "tt9362492",
+      "movie"
+    ],
+    [
+      "Vyšehrad: Fylm",
+      "Vysehrad: Fylm",
+      "2022",
+      "tt13086670",
+      "movie"
+    ],
+    [
+      "Želary",
+      "Zelary",
+      "2003",
+      "tt0288330",
+      "movie"
+    ],
+    [
+      "Vrchní, prchni!",
+      "Run, Waiter, Run!",
+      "1981",
+      "tt0081730",
+      "movie"
+    ]
+  ],
+  "České pohádky": [
+    [
+      "Dívka na koštěti",
+      "The Girl on a Broomstick",
+      "1972",
+      "tt0067464",
+      "movie"
+    ],
+    [
+      "Tři oříšky pro Popelku",
+      "Three Wishes for Cinderella",
+      "1973",
+      "tt0070832",
+      "movie"
+    ],
+    [
+      "S čerty nejsou žerty",
+      "Give the Devil His Due",
+      "1985",
+      "tt0087731",
+      "movie"
+    ],
+    [
+      "Anděl Páně",
+      "An Angel of the Lord",
+      "2005",
+      "tt0493107",
+      "movie"
+    ],
+    [
+      "Anděl Páně 2",
+      "Andel Páne 2",
+      "2016",
+      "tt4901798",
+      "movie"
+    ],
+    [
+      "Lotrando a Zubejda",
+      "Ruffiano and Sweeteeth",
+      "1997",
+      "tt0119568",
+      "movie"
+    ],
+    [
+      "Princezna ze mlejna",
+      "The Watermill Princess",
+      "1994",
+      "tt0110893",
+      "movie"
+    ],
+    [
+      "Ať žijí duchové!",
+      "Long Live Ghosts!",
+      "1977",
+      "tt0075703",
+      "movie"
+    ],
+    [
+      "Pyšná princezna",
+      "The Proud Princess",
+      "1952",
+      "tt0191383",
+      "movie"
+    ],
+    [
+      "Kuky se vrací",
+      "Kooky",
+      "2010",
+      "tt1630603",
+      "movie"
+    ],
+    [
+      "Čarodějův učeň",
+      "The Sorcerer's Apprentice",
+      "1978",
+      "tt0075811",
+      "movie"
+    ]
+  ],
+  "Rodinné filmy": [
+    [
+      "Můj soused Totoro",
+      "My Neighbor Totoro",
+      "1988",
+      "tt0096283",
+      "movie"
+    ],
+    [
+      "Ledové království",
+      "Frozen",
+      "2013",
+      "tt2294629",
+      "movie"
+    ],
+    [
+      "Shrek",
+      "Shrek",
+      "2001",
+      "tt0126029",
+      "movie"
+    ],
+    [
+      "Hledá se Nemo",
+      "Finding Nemo",
+      "2003",
+      "tt0266543",
+      "movie"
+    ],
+    [
+      "Lví král",
+      "The Lion King",
+      "1994",
+      "tt0110357",
+      "movie"
+    ],
+    [
+      "Harry Potter a Kámen mudrců",
+      "Harry Potter and the Sorcerer's Stone",
+      "2001",
+      "tt0241527",
+      "movie"
+    ],
+    [
+      "Toy Story: Příběh hraček",
+      "Toy Story",
+      "1995",
+      "tt0114709",
+      "movie"
+    ],
+    [
+      "V hlavě",
+      "Inside Out",
+      "2015",
+      "tt2096673",
+      "movie"
+    ],
+    [
+      "Úžasňákovi",
+      "The Incredibles",
+      "2004",
+      "tt0317705",
+      "movie"
+    ],
+    [
+      "Odvážná Vaiana: Legenda o konci světa",
+      "Moana",
+      "2016",
+      "tt3521164",
+      "movie"
+    ],
+    [
+      "Zootropolis: Město zvířat",
+      "Zootopia",
+      "2016",
+      "tt2948356",
+      "movie"
+    ],
+    [
+      "Ratatouille",
+      "Ratatouille",
+      "2007",
+      "tt0382932",
+      "movie"
+    ],
+    [
+      "Madagaskar",
+      "Madagascar",
+      "2005",
+      "tt0351283",
+      "movie"
+    ],
+    [
+      "Sám doma",
+      "Home Alone",
+      "1990",
+      "tt0099785",
+      "movie"
+    ],
+    [
+      "Tajný život mazlíčků",
+      "The Secret Life of Pets",
+      "2016",
+      "tt2709768",
+      "movie"
+    ],
+    [
+      "Doba ledová",
+      "Ice Age",
+      "2002",
+      "tt0268380",
+      "movie"
+    ],
+    [
+      "Kung Fu Panda",
+      "Kung Fu Panda",
+      "2008",
+      "tt0441773",
+      "movie"
+    ],
+    [
+      "Coco",
+      "Coco",
+      "2017",
+      "tt2380307",
+      "movie"
+    ],
+    [
+      "Auta",
+      "Cars",
+      "2006",
+      "tt0317219",
+      "movie"
+    ],
+    [
+      "Na vlásku",
+      "Tangled",
+      "2010",
+      "tt0398286",
+      "movie"
+    ],
+    [
+      "Já, padouch",
+      "Despicable Me",
+      "2010",
+      "tt1323594",
+      "movie"
+    ]
+  ],
+  "Filmové hity": [
+    [
+      "Matrix",
+      "The Matrix",
+      "1999",
+      "tt0133093",
+      "movie"
+    ],
+    [
+      "Pán prstenů: Společenstvo Prstenu",
+      "The Lord of the Rings: The Fellowship of the Ring",
+      "2001",
+      "tt0120737",
+      "movie"
+    ],
+    [
+      "Jurský park",
+      "Jurassic Park",
+      "1993",
+      "tt0107290",
+      "movie"
+    ]
+  ],
+  "České seriály": [
+    [
+      "Krtek",
+      "Little Mole",
+      "1957",
+      "tt0841927",
+      "series"
+    ],
+    [
+      "Pat a Mat",
+      "Pat & Mat",
+      "1976",
+      "tt0841929",
+      "series"
+    ],
+    [
+      "Arabela",
+      "Arabela",
+      "1980",
+      "tt0175381",
+      "series"
+    ],
+    [
+      "Chalupáři",
+      "The Cottagers",
+      "1975",
+      "tt0319972",
+      "series"
+    ],
+    [
+      "Bylo nás pět",
+      "Bylo nás pet",
+      "1994",
+      "tt0303440",
+      "series"
+    ],
+    [
+      "Návštěvníci",
+      "The Visitors",
+      "1983",
+      "tt0165019",
+      "series"
+    ],
+    [
+      "Četnické humoresky",
+      "Cops and Robbers",
+      "1997",
+      "tt0279551",
+      "series"
+    ],
+    [
+      "Případy 1. oddělení",
+      "Major Case Squad",
+      "2014",
+      "tt3450368",
+      "series"
+    ],
+    [
+      "Pustina",
+      "Wasteland",
+      "2016",
+      "tt5459168",
+      "series"
+    ],
+    [
+      "Okresní přebor",
+      "Okresni prebor",
+      "2010",
+      "tt1794286",
+      "series"
+    ],
+    [
+      "Vyprávěj",
+      "Wonderful Times",
+      "2009",
+      "tt1741649",
+      "series"
+    ],
+    [
+      "Devadesátky",
+      "Nineties",
+      "2022",
+      "tt16532444",
+      "series"
+    ],
+    [
+      "Čtvrtá hvězda",
+      "Ctvrtá hvezda",
+      "2014",
+      "tt3450288",
+      "series"
+    ],
+    [
+      "Rapl",
+      "The Fury",
+      "2016",
+      "tt5976538",
+      "series"
+    ],
+    [
+      "Kukačky",
+      "The Swap",
+      "2021",
+      "tt12691770",
+      "series"
+    ],
+    [
+      "Dabing Street",
+      "Dubbing Street",
+      "2017",
+      "tt6848378",
+      "series"
+    ],
+    [
+      "Kosmo",
+      "Kosmo",
+      "2016",
+      "tt5894518",
+      "series"
+    ],
+    [
+      "Hospoda",
+      "Hospoda",
+      "1996",
+      "tt1067851",
+      "series"
+    ],
+    [
+      "Comeback",
+      "Comeback",
+      "2008",
+      "tt1321261",
+      "series"
+    ],
+    [
+      "Sanitka",
+      "The Ambulance",
+      "1984",
+      "tt0294179",
+      "series"
+    ],
+    [
+      "Pohádky z mechu a kapradí",
+      "Steve and Stanley",
+      "1968",
+      "tt0243722",
+      "series"
+    ],
+    [
+      "Bob a Bobek",
+      "Bob and Bobby - Top Hat Rabbits",
+      "1979",
+      "tt0924168",
+      "series"
+    ]
+  ],
+  "Světové seriály": [
+    [
+      "Simpsonovi",
+      "The Simpsons",
+      "1989",
+      "tt0096697",
+      "series"
+    ],
+    [
+      "Přátelé",
+      "Friends",
+      "1994",
+      "tt0108778",
+      "series"
+    ],
+    [
+      "Teorie velkého třesku",
+      "The Big Bang Theory",
+      "2007",
+      "tt0898266",
+      "series"
+    ],
+    [
+      "Bluey",
+      "Bluey",
+      "2018",
+      "tt7678620",
+      "series"
+    ],
+    [
+      "Prasátko Peppa",
+      "Peppa Pig",
+      "2004",
+      "tt0426769",
+      "series"
+    ],
+    [
+      "Stranger Things",
+      "Stranger Things",
+      "2016",
+      "tt4574334",
+      "series"
+    ],
+    [
+      "Wednesday",
+      "Wednesday",
+      "2022",
+      "tt13443470",
+      "series"
+    ]
+  ]
+}

@@ -326,3 +326,36 @@ assert 'DVD 2026-12-08' in home.details(chart['New on DVD'][0])
 with patch.object(releases,'open_url',side_effect=OSError('offline')):
     assert releases.premieres('movie') == [] and releases.cinemas() == []
 print('Trending order, release dates, DVD formats, cinema IDs and offline handling passed')
+
+import cz_sources
+with patch.object(catalog, 'rpc', return_value={}), patch.object(czech, 'rpc', return_value={}):
+    cz_rows, errors = czech.shelves(None, False)
+assert not errors and len({c['imdb'] for _, row in cz_rows for c in row}) == 89
+assert all(c['imdb'] and not c.get('czech') for _, row in cz_rows for c in row)
+for term in ('Pelisky', 'Pelíšky', 'Cosy Dens'):
+    assert home.search_titles(cz_rows, term)[0]['imdb'] == 'tt0167331'
+base = cz_sources.ORIGIN + '/api/stremio/fixture'
+streams = [dict(name='1080p', title='CZ subtitles', url=base + '/play/file' + str(i),
+                behaviorHints=dict(audioLanguages=codes)) for i,codes in
+           enumerate([[], ['eng'], ['fre'], ['eng','ces'], ['cs-CZ']])]
+streams.append(dict(name='fake',url='https://example.org/play/file',behaviorHints=dict(audioLanguages=['cs'])))
+options = cz_sources.choices(base, streams)
+assert [r[0] for r in options] == [0,0,1,2,2]
+assert options[0][2].endswith('file3') and options[2][2].endswith('file1')
+assert options[3][1].startswith('Unconfirmed')
+prefs.update(cz_cast='true',link=json.dumps(dict(accounts=[dict(service='rd',addon=base)])))
+with patch.object(cz_sources,'open_url',return_value=io.BytesIO(json.dumps(dict(streams=streams)).encode())) as request, \
+     patch.object(xbmc, 'Player') as player:
+    picker = MagicMock()
+    picker.select.return_value = 0
+    selection = cz_sources.pick(addon,dict(kind='series',id='tt1234567',season=2,episode=3),picker,'Title')
+    assert request.call_args.args[0] == base + '/stream/series/tt1234567:2:3.json'
+    assert selection['cast'] == options[0][2]
+    player.return_value.play.assert_not_called()
+with patch.object(xbmc,'Monitor') as monitor, patch.object(czech,'rpc') as rpc:
+    monitor.return_value.waitForAbort.return_value=False
+    rpc.side_effect=[[dict(type='video',playerid=1)],dict(audiostreams=[dict(index=1,language='eng')],
+                      currentaudiostream=dict(language='deu')), {}]
+    czech.select_audio()
+    rpc.assert_called_with('Player.SetAudioStream',playerid=1,stream=1)
+print('Czech discovery, search aliases, source priority and English fallback passed')

@@ -1,5 +1,6 @@
 <settings>
   <category label="Real-Debrid">
+    <setting id="cz_cast" type="bool" label="Czech profile · use linked DMM Real-Debrid Cast for audio ranking" default="false"/>
     <setting id="search_adults" type="text" visible="false" default=""/>
     <setting id="search_kids" type="text" visible="false" default=""/>
     <setting id="search_czech" type="text" visible="false" default=""/>
