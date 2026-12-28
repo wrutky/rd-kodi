@@ -1,4 +1,4 @@
-# RD Library Search 1.13.0
+# RD Library Search 1.13.1
 
 Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open it under **Video add-ons**. This build targets Kodi 19 and later with the default Estuary fonts. Other skins may render text differently.
 
@@ -12,6 +12,8 @@ Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open i
 * **Search** finds titles in the displayed collections. For file filters, open **Settings → File browser**. **Search completed torrents** and **Search download history** retain the resolution and size filters. Torrent sizes cover the entire torrent. Download sizes refer to individual files.
 
 ## Combine sources in one list
+
+**Comet shortcut** — In Adults → Settings → Search providers → Comet, choose **Pair directly with phone**. Leave the TV code visible. On your phone open https://comet.feels.legal/configure, configure Real-Debrid and press **Setup Kodi**. Enter the new RD Stream code and wait for confirmation on the TV. This works without installing the Comet add-on. The private configuration is saved in plain text in Kodi settings. Do not share codes, configuration links or logs.
 
 1. Configure [Comet](https://github.com/g0ldyy/comet/tree/main/kodi) or [MediaFusion](https://github.com/mhdzumair/MediaFusion) with a trusted HTTPS instance and your own debrid connection. Either can work independently. Your RD Stream or DMM login is never forwarded to these providers.
 2. Open **Adults → Settings → Search providers**. Select each provider and choose **Use configured Kodi add-on** to read its connection locally. Alternatively enter its private configured HTTPS URL ending in `/manifest.json`. Check the server name before confirming. To disconnect, choose **Turn off**.

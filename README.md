@@ -1,18 +1,20 @@
 # RD Library Search for Kodi
 
-[Download the installable ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.13.0.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
+[Download the installable ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.13.1.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
 
 Browse your own Real-Debrid account and Kodi library, filter by resolution and file size, and find episodes by season. Use the poster browser to explore public Cinemeta catalogs and open matching local or account files.
 
 ## Install or update on TV
 
-1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **plugin.video.rdsearch-1.13.0.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
+1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **plugin.video.rdsearch-1.13.1.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
 2. In Kodi 19 or later, open **Settings → System → Add-ons** and temporarily enable **Unknown sources** if required.
-3. Choose **Add-ons → Install from zip file → RD** and select **plugin.video.rdsearch-1.13.0.zip**. Turn Unknown sources off again after installation.
-4. Open **Video add-ons → RD Library Search**. Version 1.13.0 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
+3. Choose **Add-ons → Install from zip file → RD** and select **plugin.video.rdsearch-1.13.1.zip**. Turn Unknown sources off again after installation.
+4. Open **Video add-ons → RD Library Search**. Version 1.13.1 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
 5. For your account choose **Settings → Sign in to Real-Debrid** and follow the device prompts. Open **Settings → File browser** for resolution, size and Kids approvals. For titles outside your library, set up DMM below. This add-on cannot search all files cached by Real-Debrid.
 
 ## Combine sources in one list
+
+**Comet shortcut** — In Adults → Settings → Search providers → Comet, choose **Pair directly with phone**. Leave the TV code visible. On your phone open https://comet.feels.legal/configure, configure Real-Debrid and press **Setup Kodi**. Enter the new RD Stream code and wait for confirmation on the TV. This works without installing the Comet add-on. The private configuration is saved in plain text in Kodi settings. Do not share codes, configuration links or logs.
 
 1. Configure [Comet](https://github.com/g0ldyy/comet/tree/main/kodi) or [MediaFusion](https://github.com/mhdzumair/MediaFusion) with a trusted HTTPS instance and your own debrid connection. Either can work independently. Your RD Stream or DMM login is never forwarded to these providers.
 2. Open **Adults → Settings → Search providers**. Select each provider and choose **Use configured Kodi add-on** to read its connection locally. Alternatively enter its private configured HTTPS URL ending in `/manifest.json`. Check the server name before confirming. To disconnect, choose **Turn off**.

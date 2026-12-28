@@ -22,16 +22,28 @@ def valid(url):
         return False
 
 
-def linked(name):
+def linked(name, dialog=None):
     try:
         source = xbmcaddon.Addon('plugin.video.' + name.lower())
-        host = source.getSetting('base_url').rstrip('/')
-        secret = source.getSetting('secret_string').strip('/')
-        prefix = source.getSetting('stremio_api_prefix').strip('/') if name == 'Comet' else ''
-        if not secret or not valid(host):
+        host = source.getSetting('base_url').strip().rstrip('/')
+        secret = source.getSetting('secret_string').strip().strip('/')
+        prefix = (source.getSetting('stremio_api_prefix') or '').strip().strip('/') if name == 'Comet' else ''
+        url = '/'.join(filter(None, (host, prefix, secret)))
+        if not valid(host) or not valid(url):
+            if dialog:
+                dialog.ok(name, 'Check the HTTPS base URL in the provider add-on settings.')
             return ''
-        return '/'.join(filter(None, (host, prefix, secret)))
+        if not secret:
+            if dialog:
+                dialog.ok(name, 'Kodi has no saved configuration. ' + (
+                    'Choose Pair directly with phone in RD Stream and select Real-Debrid before Setup Kodi.'
+                    if name == 'Comet' else 'Finish pairing the add-on and save its settings.'))
+            return ''
+        return url
     except (RuntimeError, AttributeError, TypeError):
+        if dialog:
+            dialog.ok(name, 'Kodi cannot read this add-on. Check it is installed and enabled.' +
+                      (' You can also choose Pair directly with phone.' if name == 'Comet' else ''))
         return ''
 
 
@@ -57,7 +69,16 @@ def configure(addon, dialog):
         if index < 0:
             return
         name = NAMES[index]
-        choice = dialog.select(name, ['Use configured Kodi add-on', 'Enter private manifest URL', 'Turn off'])
+        actions = ['Use configured Kodi add-on', 'Enter private manifest URL', 'Turn off']
+        if name == 'Comet':
+            actions.insert(0, 'Pair directly with phone')
+        choice = dialog.select(name, actions)
+        if name == 'Comet' and choice == 0:
+            from comet_pair import connect
+            connect(addon, dialog)
+            continue
+        if name == 'Comet':
+            choice -= 1
         if choice < 0:
             continue
         key = 'provider_' + name.lower()
@@ -65,9 +86,8 @@ def configure(addon, dialog):
             addon.setSetting(key, '')
             continue
         if choice == 0:
-            url = linked(name)
-            if not url or not valid(url):
-                dialog.ok(name, 'Install and configure the official Kodi add-on with an HTTPS server first.')
+            url = linked(name, dialog)
+            if not url:
                 continue
         else:
             url = xbmcgui.Dialog().input(name + ' · HTTPS manifest URL', option=xbmcgui.ALPHANUM_HIDE_INPUT).strip()

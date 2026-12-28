@@ -431,13 +431,40 @@ with patch.object(providers,'configured') as config, patch.object(dmm,'installed
 print('Three providers, seven unique results, URL validation, partial outage and Kids isolation passed')
 prefs.update(provider_comet='', provider_mediafusion='')
 settings_dialog=MagicMock()
-settings_dialog.select.side_effect=[0,0,-1]
+settings_dialog.select.side_effect=[0,1,-1]
 with patch.object(providers,'linked',return_value=comet), patch.object(gui.Dialog.return_value,'yesno',return_value=True):
     providers.configure(addon,settings_dialog)
     assert providers.configured(addon)=={'Comet':comet}
     assert prefs['provider_comet']=='linked'
-settings_dialog.select.side_effect=[0,2,1,1,-1]
+settings_dialog.select.side_effect=[0,3,1,1,-1]
 with patch.object(gui.Dialog.return_value,'input',return_value=mf+'/manifest.json'), patch.object(gui.Dialog.return_value,'yesno',return_value=True):
     providers.configure(addon,settings_dialog)
     assert providers.configured(addon)=={'MediaFusion':mf}
 print('Linked setup, disconnect and private manifest setup passed')
+
+import comet_pair
+from urllib.error import HTTPError
+start = dict(code='1234abcd', expires_in=300)
+with patch.object(gui.Dialog.return_value,'yesno',return_value=True), patch.object(xbmc,'Monitor') as monitor, \
+     patch.object(gui,'DialogProgress') as progress, patch.object(comet_pair,'read') as read:
+    monitor.return_value.waitForAbort.return_value=False
+    progress.return_value.iscanceled.return_value=False
+    read.side_effect=[start,HTTPError('',404,'pending',{},None),dict(secret_string='sample=',stremio_api_prefix='/api/')]
+    settings_dialog.select.side_effect=[0,0,-1]
+    providers.configure(addon,settings_dialog)
+    paired=comet_pair.HOST+'/api/sample='
+    assert providers.configured(addon)['Comet']==paired
+    assert read.call_args.args[0].endswith('/kodi/get_manifest/1234abcd')
+    for data in [dict(secret_string=''),dict(secret_string='bad?key'),dict(secret_string='ok',stremio_api_prefix='../')]:
+        read.side_effect=[start,data]
+        comet_pair.connect(addon,settings_dialog)
+        assert prefs['provider_comet']==paired
+    progress.return_value.iscanceled.return_value=True
+    read.side_effect=[start]
+    comet_pair.connect(addon,settings_dialog)
+    assert prefs['provider_comet']==paired and progress.return_value.close.call_count==5
+with patch.object(providers.xbmcaddon,'Addon') as source:
+    source.return_value.getSetting.side_effect={'base_url':'https://example.org/', 'secret_string':'','stremio_api_prefix':''}.get
+    assert not providers.linked('Comet',settings_dialog)
+    assert 'no saved configuration' in settings_dialog.ok.call_args.args[1]
+print('Comet phone pairing, pending response, cancellation, invalid config and empty Kodi settings passed')
