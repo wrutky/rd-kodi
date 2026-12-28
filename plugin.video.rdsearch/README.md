@@ -1,4 +1,4 @@
-# RD Library Search 1.6.0
+# RD Library Search 1.6.1
 
 Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open it under **Video add-ons**. This build targets Kodi 19 and later with the default Estuary fonts. Other skins may render text differently.
 
