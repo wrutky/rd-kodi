@@ -1,22 +1,34 @@
 # RD Library Search for Kodi
 
-[Download the installable ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.12.0.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
+[Download the installable ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.13.0.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
 
 Browse your own Real-Debrid account and Kodi library, filter by resolution and file size, and find episodes by season. Use the poster browser to explore public Cinemeta catalogs and open matching local or account files.
 
 ## Install or update on TV
 
-1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **plugin.video.rdsearch-1.12.0.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
+1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **plugin.video.rdsearch-1.13.0.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
 2. In Kodi 19 or later, open **Settings → System → Add-ons** and temporarily enable **Unknown sources** if required.
-3. Choose **Add-ons → Install from zip file → RD** and select **plugin.video.rdsearch-1.12.0.zip**. Turn Unknown sources off again after installation.
-4. Open **Video add-ons → RD Library Search**. Version 1.12.0 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
+3. Choose **Add-ons → Install from zip file → RD** and select **plugin.video.rdsearch-1.13.0.zip**. Turn Unknown sources off again after installation.
+4. Open **Video add-ons → RD Library Search**. Version 1.13.0 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
 5. For your account choose **Settings → Sign in to Real-Debrid** and follow the device prompts. Open **Settings → File browser** for resolution, size and Kids approvals. For titles outside your library, set up DMM below. This add-on cannot search all files cached by Real-Debrid.
+
+## Combine sources in one list
+
+1. Configure [Comet](https://github.com/g0ldyy/comet/tree/main/kodi) or [MediaFusion](https://github.com/mhdzumair/MediaFusion) with a trusted HTTPS instance and your own debrid connection. Either can work independently. Your RD Stream or DMM login is never forwarded to these providers.
+2. Open **Adults → Settings → Search providers**. Select each provider and choose **Use configured Kodi add-on** to read its connection locally. Alternatively enter its private configured HTTPS URL ending in `/manifest.json`. Check the server name before confirming. To disconnect, choose **Turn off**.
+3. Choose a movie or an episode, then **Find sources** if you have a library copy. Adults and Czech send IMDb IDs and episode numbers to each enabled service. Allow DMM source controls to include its linked Real-Debrid Cast results. Kids keeps the standard age-checked DMM flow.
+
+The picker combines supported HTTPS playback links, removes identical URLs and labels each provider. Different links to the same release can remain. No five-link cap is applied to the combined list. Each provider controls its own limits, availability and indexing. Configure cached-only results at the provider if desired. Selecting an uncached release may initiate a download through your provider. Use only material you are authorized to access.
+
+The integration uses the stream interfaces documented in the source of [DMM](https://github.com/debridmediamanager/debrid-media-manager), Comet and MediaFusion. It does not host their indexes. P2P-only results, alternate playback hosts, password-protected instances needing extra HTTP headers and external actions are excluded or unsupported. Language tags may be missing or inferred from filenames. **Refresh links** keeps previous results for any provider that fails.
+
+Private URLs can grant account access. Manually entered configurations are stored in plain text in Kodi settings. Linked mode reads the other add-on’s current configuration on each search. Protect your Kodi logs, backups and playback history as they can contain sensitive URLs.
 
 ## Find sources with Debrid Media Manager
 
 1. In Kodi File manager, add `https://debridmediamanager.com/repo/` as **DMM**.
 2. Choose **Install from zip file → DMM → repository.dmm-1.0.0.zip**. Then select **Install from repository → DMM Repository → Video add-ons → Debrid Media Manager → Install**. Restore Unknown sources to off.
-3. In RD Library Search select a movie, or a show followed by a season and episode. If a library copy exists, select **Find sources with DMM**. Accept **Link now** in DMM and follow the phone pairing instructions. Sign in to Real-Debrid on DMM and link only accounts you want to use. DMM handles pairing separately from RD Library Search.
+3. In RD Library Search select a movie, or a show followed by a season and episode. If a library copy exists, select **Find sources**. Accept **Link now** in DMM and follow the phone pairing instructions. Sign in to Real-Debrid on DMM and link only accounts you want to use. DMM handles pairing separately from RD Library Search.
 4. In Adults or Czech, choose **Yes** when prompted to use your linked DMM Real-Debrid Cast connection. RD Stream sends the IMDb ID and episode numbers to DMM. It remembers consent separately for each profile. Disable the corresponding setting in RD Library Search to be asked again. Decline for the standard DMM picker. Kids retains the standard picker for approved titles.
 
 **Sort and filter** offers small files first, highest resolution first, optional Czech or English source priority, maximum size and exact resolution. Unknown values are excluded when a matching filter is active. Reset filters restores the profile defaults. These preferences last for the current search. Audio priority sorts sources. Only Czech automatically attempts track switching.

@@ -179,7 +179,7 @@ def tv_settings(token, family):
                'File browser · resolution, size and Kids approvals',
                'Manage profiles' if family else 'Set up Adults and Kids profiles',
                'Online posters · ' + ('On' if posters else 'Off'),
-               'Audio and subtitles', 'Manual token settings', 'Refresh catalog']
+               'Audio and subtitles', 'Manual token settings', 'Refresh catalog', 'Search providers']
     if token:
         choices.append('Sign out on this device')
     from television import TVDialog
@@ -204,7 +204,10 @@ def tv_settings(token, family):
         controls()
     elif index == 5:
         addon.openSettings()
-    elif index == 7 and dialog.yesno(title, 'Remove saved Real-Debrid credentials from this Kodi profile?'):
+    elif index == 7:
+        import providers
+        providers.configure(addon, TVDialog())
+    elif index == 8 and dialog.yesno(title, 'Remove saved Real-Debrid credentials from this Kodi profile?'):
         addon.setSetting('oauth', '')
         addon.setSetting('token', '')
     return 'home'

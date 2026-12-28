@@ -391,3 +391,53 @@ with patch.object(dmm,'installed',return_value=True), patch.object(xbmc,'execute
     dmm.search(dict(movie,kind='series'),picker,False,addon=addon)
     assert 'action=cast&kind=series&id=tt1234567&choose=1&season=1&episode=4' in launch.call_args.args[0]
 print('Adult sorting, size and resolution filters, refresh, cooldown and DMM phone handoff passed')
+
+import providers
+comet = 'https://comet.example/api/private'
+mf = 'https://media.example/private'
+extra = {'Comet':comet,'MediaFusion':mf}
+comet_item = dict(name='[RD C] 1080p',url=comet+'/playback/abcd/0/1/1/2',
+                  behaviorHints=dict(videoSize=2**31,cometKodiMetaV1=dict(languages=['cs'])))
+mf_item = dict(name='720p',url='https://media.example/streaming_provider/private/playback/rd/abcd/1/2')
+def lookup(url,timeout):
+    assert '/stream/series/tt1234567:1:2.json' in url
+    if url.startswith(comet):
+        assert url.endswith('?kodi=1')
+        return response([comet_item,comet_item,dict(url='plugin://unsafe'),dict(infoHash='x')])
+    if url.startswith(mf):
+        return response([mf_item,dict(url='https://media.example.evil/playback/unsafe')])
+    return response(streams)
+params=dict(kind='series',id='tt1234567',season=1,episode=2)
+picker=MagicMock()
+picker.select.side_effect=[8]
+with patch.object(cz_sources,'open_url',side_effect=lookup):
+    selected=cz_sources.pick(addon,params,picker,'Test',False,extra)
+    assert selected['cast']==comet_item['url']
+    caption,rows,summary=picker.select.call_args.args
+    assert '7 of 7' in summary and 'Czech' in rows[8] and '2.00 GB' in rows[8]
+    assert 'MediaFusion' in rows[9] and 'private' not in str(rows)
+    picker.select.side_effect=[3]
+    assert cz_sources.pick(addon,params,picker,'Test',False,extra,False)['cast']==mf_item['url']
+with patch.object(cz_sources,'open_url',side_effect=lambda url,timeout: lookup(url,timeout)
+                  if url.startswith(mf) else (_ for _ in ()).throw(OSError())):
+    picker.select.side_effect=[2]
+    assert cz_sources.pick(addon,params,picker,'Test',False,extra,False)['cast']==mf_item['url']
+assert not any(providers.valid(u) for u in ['http://host/key','https://user@host/key','plugin://host','https://host/key|header'])
+prefs.update(provider_comet=comet,provider_mediafusion=mf)
+assert providers.configured(addon)==extra
+with patch.object(providers,'configured') as config, patch.object(dmm,'installed',return_value=True):
+    dmm.search(pick,chooser,True,7,addon)
+    config.assert_not_called()
+print('Three providers, seven unique results, URL validation, partial outage and Kids isolation passed')
+prefs.update(provider_comet='', provider_mediafusion='')
+settings_dialog=MagicMock()
+settings_dialog.select.side_effect=[0,0,-1]
+with patch.object(providers,'linked',return_value=comet), patch.object(gui.Dialog.return_value,'yesno',return_value=True):
+    providers.configure(addon,settings_dialog)
+    assert providers.configured(addon)=={'Comet':comet}
+    assert prefs['provider_comet']=='linked'
+settings_dialog.select.side_effect=[0,2,1,1,-1]
+with patch.object(gui.Dialog.return_value,'input',return_value=mf+'/manifest.json'), patch.object(gui.Dialog.return_value,'yesno',return_value=True):
+    providers.configure(addon,settings_dialog)
+    assert providers.configured(addon)=={'MediaFusion':mf}
+print('Linked setup, disconnect and private manifest setup passed')

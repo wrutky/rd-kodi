@@ -60,7 +60,12 @@ def search(entry, dialog, kids, age=None, addon=None, cz=False):
     kind = entry['kind']
     if not identifier or kind not in ('movie', 'series'):
         return
-    if not installed():
+    has_dmm = installed()
+    extra = {}
+    if addon is not None and not kids:
+        from providers import configured
+        extra = configured(addon)
+    if not has_dmm and not extra:
         dialog.ok('Set up Debrid Media Manager', SETUP)
         return
     params = dict(action='play', kind=kind, id=identifier, choose=1)
@@ -71,7 +76,7 @@ def search(entry, dialog, kids, age=None, addon=None, cz=False):
         params.update(selection)
     if addon is not None and not kids:
         from cz_sources import pick
-        choice = pick(addon, params, dialog, entry['name'], cz)
+        choice = pick(addon, params, dialog, entry['name'], cz, extra, has_dmm)
         if choice == 'phone':
             params['action'] = 'cast'
         elif choice:

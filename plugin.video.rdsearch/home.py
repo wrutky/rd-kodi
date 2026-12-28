@@ -46,7 +46,7 @@ def poster_item(entry, kids=False):
     item.setProperty('availability', 'IN MY LIBRARY' if entry['sources'] else 'DISCOVER   /   CATALOG ONLY')
     item.setProperty('cta', ('Episodes' if entry['kind'] == 'series' else 'Watch') if entry['sources'] else 'More info')
     if entry.get('imdb') and not entry['sources'] and (not kids or entry.get('kids_dmm')):
-        item.setProperty('availability', 'KIDS   /   DMM' if kids else 'DISCOVER   /   DEBRID MEDIA MANAGER')
+        item.setProperty('availability', 'KIDS   /   DMM' if kids else 'DISCOVER   /   SOURCES')
         item.setProperty('cta', 'Episodes' if entry['kind'] == 'series' else 'Find sources')
         if not entry['plot']:
             item.setProperty('synopsis', ('Choose a season and episode.' if entry['kind'] == 'series'
@@ -248,7 +248,7 @@ class Home(xbmcgui.WindowXMLDialog):
         if entry.get('imdb') and (not self.kids or entry.get('kids_dmm')):
             dialog = TVDialog(entry['poster'])
             if entry['sources']:
-                index = dialog.select(entry['name'], ['My library', 'Find sources with DMM'])
+                index = dialog.select(entry['name'], ['My library', 'Find sources'])
                 if index < 0:
                     return
             if not entry['sources'] or index == 1:
