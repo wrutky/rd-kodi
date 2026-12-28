@@ -2,6 +2,8 @@
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException
+from datetime import date
+import releases
 import json
 import os
 import re
@@ -46,9 +48,18 @@ def card(kind, name, year='', poster='', background='', plot='', genres=None, ra
 
 
 def metadata_card(row):
-    return card(row['type'], row['name'], row.get('releaseInfo') or row.get('year'),
+    item = card(row['type'], row['name'], row.get('releaseInfo') or row.get('year'),
                 image(row, 'poster'), image(row, 'background'), row.get('description'),
                 row.get('genres') or row.get('genre'), row.get('imdbRating'), row.get('imdb_id') or row.get('id'))
+    item['tmdb'] = str(row.get('moviedb_id') or '')
+    try:
+        item['released'] = date.fromisoformat(str(row.get('released'))[:10]).isoformat()
+    except ValueError:
+        item['released'] = ''
+    scores = row.get('popularities')
+    score = scores.get('trakt') if isinstance(scores, dict) else None
+    item['trend'] = score if isinstance(score, (int, float)) and score > 0 else 0
+    return item
 
 
 def public_catalog(kind):
@@ -81,8 +92,10 @@ def catalog_rows(kind, warnings):
             os.replace(path + '.tmp', path)
         else:
             with open(path, encoding='utf-8') as file:
-                rows = [card(imdb=row.get('imdb'), **{k: row[k] for k in ('kind', 'name', 'year', 'poster', 'background',
-                                                   'plot', 'genres', 'rating')}) for row in json.load(file)]
+                rows = [dict(card(imdb=row.get('imdb'), **{k: row[k] for k in ('kind', 'name', 'year', 'poster', 'background',
+                                                   'plot', 'genres', 'rating')}),
+                             released=row.get('released', ''), trend=row.get('trend', 0),
+                             tmdb=row.get('tmdb', '')) for row in json.load(file)]
             if rows:
                 warnings.append('Using saved charts')
     except (ImportError, OSError, TypeError, KeyError, ValueError):
@@ -262,20 +275,28 @@ def shelves(token, discover, online, family=None):
     if discover:
         cards = []
         index = index_cards(library)
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        today = date.today()
+        with ThreadPoolExecutor(max_workers=7) as pool:
             charts = [pool.submit(catalog_rows, kind, warnings) for kind in ('movie', 'series')]
-            for future in charts:
-                heading, results = future.result()
-                for entry in results:
-                    match = find(index, entry['kind'], entry['name'], entry['year'])
-                    if match:
-                        entry['audio'] = match.get('audio', '')
-                        entry['sources'] = match['sources']
-                        entry['qualities'] = match['qualities']
-                        enrich(entry, match)
-                        enrich(match, entry)
-                groups.append((heading, results))
-                cards.extend(results)
+            jobs = releases.schedule(pool, today)
+            popular = [future.result() for future in charts]
+            feeds = {name: job.result() for name, job in jobs.items()}
+        featured = releases.rows([c for _, items in popular for c in items], feeds, today, metadata_card)
+        seen = set()
+        for heading, results in featured + popular:
+            for entry in results:
+                match = find(index, entry['kind'], entry['name'], entry['year'])
+                if match and (not entry['imdb'] or not match['imdb'] or entry['imdb'] == match['imdb']):
+                    entry['audio'] = match.get('audio', '')
+                    entry['sources'] = match['sources']
+                    entry['qualities'] = match['qualities']
+                    enrich(entry, match)
+                    enrich(match, entry)
+                identity = entry['imdb'] or (entry['kind'], key(entry['name']), entry['year'])
+                if identity not in seen:
+                    seen.add(identity)
+                    cards.append(entry)
+            groups.append((heading, results))
         anime = anime_picks()
         for entry in anime:
             match = find(index, entry['kind'], entry['name'], entry['year'])

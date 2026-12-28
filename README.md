@@ -1,15 +1,15 @@
 # RD Library Search for Kodi
 
-[Download the installable ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.9.1.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
+[Download the installable ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.10.0.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
 
 Browse your own Real-Debrid account and Kodi library, filter by resolution and file size, and find episodes by season. Use the poster browser to explore public Cinemeta catalogs and open matching local or account files.
 
 ## Install or update on TV
 
-1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **plugin.video.rdsearch-1.9.1.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
+1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **plugin.video.rdsearch-1.10.0.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
 2. In Kodi 19 or later, open **Settings → System → Add-ons** and temporarily enable **Unknown sources** if required.
-3. Choose **Add-ons → Install from zip file → RD** and select **plugin.video.rdsearch-1.9.1.zip**. Turn Unknown sources off again after installation.
-4. Open **Video add-ons → RD Library Search**. Version 1.9.1 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
+3. Choose **Add-ons → Install from zip file → RD** and select **plugin.video.rdsearch-1.10.0.zip**. Turn Unknown sources off again after installation.
+4. Open **Video add-ons → RD Library Search**. Version 1.10.0 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
 5. For your account choose **Settings → Sign in to Real-Debrid** and follow the device prompts. Open **Settings → File browser** for resolution, size and Kids approvals. For titles outside your library, set up DMM below. This add-on cannot search all files cached by Real-Debrid.
 
 ## Find sources with Debrid Media Manager
@@ -20,6 +20,20 @@ Browse your own Real-Debrid account and Kodi library, filter by resolution and f
 4. Choose a source in DMM. DMM controls availability, source details, audio preferences and playback. RD Library Search's size and resolution filters apply only to its own file browser. A catalog listing does not guarantee a stream.
 
 The integration passes an IMDb ID and, for episodes, the season and episode numbers to the official Kodi add-on. It does not pass an RD token. Series lists use Cinemeta. DMM is optional. The source picker works with free DMM and a linked debrid account. No sponsor key is required.
+
+## Recent and trending titles
+
+The Adults home screen adds six rows. Movies and TV shows each have a **Trending** row ranked by the Trakt popularity score supplied by Cinemeta, and a **Recent** row for release dates in the last 90 days. A series uses its premiere date. **New in cinemas** matches [TMDB’s now-playing chart](https://www.themoviedb.org/movie/now-playing) to Cinemeta titles by TMDB ID. **New on DVD** uses the [US DVD calendar](https://www.dvdsreleasedates.com/) for the past four weeks and requires an explicit DVD listing. Dates and selection vary by region.
+
+These are discovery lists. A cinema or DVD listing does not guarantee a playable copy. The add-on caches the extra public feeds for six hours and can use saved responses for up to seven days during outages. Empty rows are omitted. Kids and Czech retain their own filters.
+
+This product uses TMDB’s public now-playing chart but is not endorsed or certified by TMDB.
+
+## Recent searches
+
+Open **Search** to repeat a query or choose **New search**, **Delete a search** or **Clear search history**. With no history the keyboard opens directly. Clearing the list asks for confirmation.
+
+RD Stream keeps the last 20 distinct nonblank terms per profile on this Kodi device. Adults and the file browser share a list. File searches ask for resolution and size again. Kids and Czech each have their own list and always search the current filtered catalog. Anyone who switches profiles can see that profile’s history. Clearing it leaves Kodi playback history, DMM and Real-Debrid records unchanged.
 
 ## Czech audio profile
 

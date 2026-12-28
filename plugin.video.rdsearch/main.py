@@ -5,6 +5,7 @@ from urllib.parse import parse_qsl, urlencode, quote
 
 import rd_auth
 import profiles
+import search_history
 import xbmc
 import xbmcaddon
 import xbmcgui
@@ -68,7 +69,9 @@ def listing(rows, **next_params):
 def filters():
     if 'offset' in args:
         return args['query'], args['level'], float(args['low']), float(args['high'])
-    query = dialog.input('Title or keywords (blank for all)')
+    query = search_history.prompt(addon, 'adults', dialog, dialog, 'Title or keywords (blank for all)')
+    if query is None:
+        return False
     index = dialog.select('Resolution from filename', LEVELS)
     if index < 0:
         return False
@@ -88,6 +91,7 @@ def filters():
     if bounds[1] and bounds[1] < bounds[0]:
         dialog.ok(title, 'Maximum size must be at least the minimum.')
         return False
+    search_history.remember(addon, 'adults', query)
     return (query, LEVELS[index], *bounds)
 
 

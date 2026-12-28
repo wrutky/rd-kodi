@@ -11,6 +11,9 @@ xbmc, gui, addon_module, plugin = (MagicMock() for _ in range(4))
 gui.WindowXMLDialog = object
 sys.modules.update(xbmc=xbmc, xbmcgui=gui, xbmcaddon=addon_module, xbmcplugin=plugin)
 import catalog
+import releases
+feeds_off = patch.object(releases, "cached", return_value=[])
+feeds_off.start()
 import home
 import profiles
 import library
@@ -270,3 +273,56 @@ with patch.object(xbmc, 'Player', TestPlayer), patch.object(xbmc, 'executebuilti
     window.close.assert_called_once_with()
     command.assert_called_once_with('ActivateWindow(fullscreenvideo)')
 print('Video startup releases the catalog and requests fullscreen playback')
+
+import search_history as history
+for n in range(22):
+    history.remember(addon, 'adults', 'Film ' + str(n))
+history.remember(addon, 'adults', ' FILM 5 ')
+history.remember(addon, 'adults', '  ')
+terms = history.recent(addon, 'adults')
+assert len(terms) == 20 and terms[:2] == ['FILM 5', 'Film 21'] and 'Film 5' not in terms
+assert history.recent(addon, 'kids') == history.recent(addon, 'czech') == []
+history.remember(addon, 'czech', 'Český film')
+history.remember(addon, 'kids', 'Ponyo')
+history.remember(addon, 'kids', 'Totoro')
+keyboard, menu = MagicMock(), MagicMock()
+def prompt():
+    return history.prompt(addon, 'kids', keyboard, menu, 'Search')
+menu.select.side_effect = [2, 3, 0, -1]
+assert prompt() == 'Ponyo'
+assert prompt() is None and history.recent(addon, 'kids') == ['Ponyo']
+menu.select.side_effect = [3, -1, 3]
+keyboard.yesno.side_effect = [False, True]
+assert prompt() is None and history.recent(addon, 'kids') == ['Ponyo']
+assert prompt() is None and history.recent(addon, 'kids') == []
+assert history.recent(addon, 'adults') == terms
+assert history.recent(addon, 'czech') == ['Český film']
+prefs['search_kids'] = 'bad json'
+keyboard.input.return_value = '  New title  '
+assert prompt() == 'New title'
+print('History limit, reuse, deletion, confirmation, profile isolation and recovery passed')
+
+feeds_off.stop()
+from datetime import date
+today = date(2026, 12, 12)
+def released(n, kind, day, score):
+    return dict(name='Title '+str(n), type=kind, imdb_id='tt123456'+str(n), released=day,
+                moviedb_id=n, popularities={'trakt':score})
+data = [released(1,'movie','2026-12-10',10), released(2,'movie','2026-12-11',3),
+        released(3,'movie','2026-12-18',500), released(4,'series','2026-12-03',8)]
+html = """<td class='reldate past'>Tuesday December 8, 2026</td>
+<td class='dvdcell'><img alt='Title 2 DVD Release Date'><a href='https://www.imdb.com/title/tt1234562/'>IMDb</a><a>DVD</a></td>
+<td class='dvdcell'><img alt='Title 1 DVD Release Date'><a href='https://www.imdb.com/title/tt1234561/'>IMDb</a><a>Blu-ray</a></td>
+<td class='reldate'>Tuesday December 15, 2026</td>
+<td class='dvdcell'><img alt='Title 3 DVD Release Date'><a href='https://www.imdb.com/title/tt1234563/'>IMDb</a><a>DVD</a></td>"""
+feeds = dict(movie=data[:3], series=data[3:], cinema=[dict(id='2'),dict(id='3')], dvd=releases.parse_dvd(html))
+chart = dict(releases.rows([], feeds, today, catalog.metadata_card))
+assert [c['name'] for c in chart['Recent movies']] == ['Title 2','Title 1']
+assert [c['name'] for c in chart['Trending movies']] == ['Title 1','Title 2']
+assert chart['Trending TV shows'] == chart['Recent TV shows'] and len(chart)==6
+for label in ['New on DVD','New in cinemas']:
+    assert [c['name'] for c in chart[label]] == ['Title 2']
+assert 'DVD 2026-12-08' in home.details(chart['New on DVD'][0])
+with patch.object(releases,'open_url',side_effect=OSError('offline')):
+    assert releases.premieres('movie') == [] and releases.cinemas() == []
+print('Trending order, release dates, DVD formats, cinema IDs and offline handling passed')

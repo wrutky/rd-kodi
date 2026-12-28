@@ -2,6 +2,7 @@
 import xbmc
 from television import TVDialog
 import dmm_bridge
+import search_history
 import czech
 from artwork import key
 import xbmcgui
@@ -13,6 +14,10 @@ from episodes import Episodes, numbers, order, SIDE_FILE
 
 def details(entry):
     values = ['Movie' if entry['kind'] == 'movie' else 'TV series', entry['year']]
+    if entry.get('dvd'):
+        values.append('DVD ' + entry['dvd'])
+    elif entry.get('released'):
+        values[1] = entry['released']
     if entry.get('czech'):
         values.append('Czech audio')
     elif entry.get('audio'):
@@ -146,9 +151,12 @@ class Home(xbmcgui.WindowXMLDialog):
         if tab == 'Library':
             groups = [(h, rows) for h, rows in groups if h.startswith(('My ', 'Recently ', '4K'))]
         if tab == 'Search':
-            query = dialog.input('Search titles in your library and featured rows').strip()
+            profile = 'czech' if self.cz else 'kids' if self.kids else 'adults'
+            query = search_history.prompt(self.addon, profile, dialog, TVDialog(),
+                                          'Search titles in your library and featured rows')
             if not query:
                 return
+            search_history.remember(self.addon, profile, query)
             hits = search_titles(groups, query)
             groups = [('Results for “' + query + '”', hits)] if hits else []
         if not groups:
@@ -348,6 +356,7 @@ def open_home(addon, token, discover, online, get_files, resolve, family=None, c
                   'Sign in to Real-Debrid or add movies and shows to Kodi. You can also open Discover.')
         return
     window = Home('RDHome.xml', addon.getAddonInfo('path'), 'Default', '1080i')
+    window.addon = addon
     window.groups = groups
     window.heading = ('Kids   /   Age ' + str(family['age']) if family else
                       'My account' if token else 'Guest')
