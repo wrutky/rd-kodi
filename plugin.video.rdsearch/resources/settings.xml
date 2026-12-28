@@ -1,0 +1,9 @@
+<settings>
+  <category label="Real-Debrid">
+    <setting id="family" type="text" visible="false" default=""/>
+    <setting id="omdb" type="text" option="hidden" visible="false" default=""/>
+    <setting id="online_posters" type="bool" visible="false" default="false"/>
+    <setting id="oauth" type="text" visible="false" default=""/>
+    <setting id="token" type="text" label="Private API token" option="hidden" default=""/>
+  </category>
+</settings>

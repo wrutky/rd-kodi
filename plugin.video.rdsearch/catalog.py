@@ -1,0 +1,207 @@
+"""Build title shelves from Kodi, completed RD items and public catalog metadata."""
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPException
+import json
+import re
+from urllib.request import urlopen
+
+import xbmc
+
+from artwork import identify, identify_path, key, image, online_metadata
+from library import records, resolution
+from episodes import SIDE_FILE
+from profiles import permitted, rating
+
+GENRES = [
+    ('Action & adventure', {'action', 'adventure'}),
+    ('Comedy', {'comedy'}),
+    ('Crime & mystery', {'crime', 'mystery'}),
+    ('Science fiction & fantasy', {'sci-fi', 'science fiction', 'fantasy'}),
+    ('Drama', {'drama'}),
+    ('Thrillers & horror', {'thriller', 'horror'}),
+    ('Animation', {'animation'}),
+    ('Documentaries', {'documentary'}),
+    ('Romance', {'romance'}),
+    ('Family night', {'family', 'kids'}),
+]
+
+
+def rpc(method, **params):
+    payload = json.dumps(dict(jsonrpc='2.0', id=1, method=method, params=params))
+    response = json.loads(xbmc.executeJSONRPC(payload))
+    if 'error' in response:
+        raise RuntimeError('Kodi could not complete ' + method)
+    return response['result']
+
+
+def card(kind, name, year='', poster='', background='', plot='', genres=None, rating=''):
+    year = str(year or '')[:4]
+    return dict(kind=kind, name=name, year=year if year.isdigit() else '',
+                poster=poster, background=background, plot=plot or '', genres=genres or [],
+                rating=str(rating or ''), sources=[], qualities=set())
+
+
+def metadata_card(row):
+    return card(row['type'], row['name'], row.get('releaseInfo') or row.get('year'),
+                image(row, 'poster'), image(row, 'background'), row.get('description'),
+                row.get('genres') or row.get('genre'), row.get('imdbRating'))
+
+
+def public_catalog(kind):
+    url = 'https://v3-cinemeta.strem.io/catalog/{}/top.json'.format(kind)
+    try:
+        with urlopen(url, timeout=7) as reply:
+            rows = json.loads(reply.read(4 * 1024 * 1024))['metas']
+        items = []
+        for row in rows:
+            if row.get('type') != kind or not row.get('name'):
+                continue
+            items.append(metadata_card(row))
+        return items
+    except (OSError, HTTPException, KeyError, TypeError, AttributeError, ValueError):
+        return []
+
+
+def local_catalog(kind):
+    method, field, id_field = (('GetMovies', 'movies', 'movieid') if kind == 'movie'
+                               else ('GetTVShows', 'tvshows', 'tvshowid'))
+    result = rpc('VideoLibrary.' + method, properties=['title', 'year', 'genre', 'plot', 'art', 'mpaa'],
+                 sort={'method': 'dateadded', 'order': 'descending'})
+    for row in result.get(field, []):
+        art = row.get('art') or {}
+        title = card(kind, row.get('title') or row['label'], row.get('year'),
+                     art.get('poster') or art.get('thumb') or '', art.get('fanart') or '',
+                     row.get('plot'), row.get('genre'))
+        title['certificate'] = rating(row.get('mpaa'))
+        title['sources'].append((id_field, row[id_field], 'Kodi library'))
+        yield title
+
+
+def index_cards(cards):
+    index = defaultdict(list)
+    for entry in cards:
+        index[entry['kind'], key(entry['name'])].append(entry)
+    return index
+
+
+def find(index, kind, name, year):
+    possible = index.get((kind, key(name)), [])
+    exact = [entry for entry in possible if entry['year'] == year]
+    if len(exact) == 1:
+        return exact[0]
+    if len(possible) == 1 and (not year or not possible[0]['year']):
+        return possible[0]
+    return None
+
+
+def add_debrid(cards, token, warnings):
+    index = index_cards(cards)
+    recent = []
+    for source in ('torrents', 'downloads'):
+        try:
+            for row in records(token, source):
+                filename = row['filename']
+                if SIDE_FILE.search(filename):
+                    continue
+                identity = identify(filename)
+                if not identity:
+                    continue
+                kind, name, year = identity
+                entry = find(index, *identity)
+                if entry is None:
+                    entry = card(*identity)
+                    index[kind, key(name)].append(entry)
+                    cards.append(entry)
+                quality = resolution(filename)
+                entry['qualities'].add(quality)
+                size = row.get('bytes') or row.get('filesize') or 0
+                label = '{} · {} · {}'.format('Torrent' if source == 'torrents' else 'Download',
+                                             '%.2f GB' % (size / 1e9) if size else 'Size unknown', filename)
+                entry['sources'].append((source, row['id'], label, filename))
+                recent.append((row.get('added') or row.get('generated') or '', entry))
+        except (OSError, ValueError, KeyError, HTTPException, TypeError):
+            warnings.append('Could not load Real-Debrid ' + source)
+    seen = set()
+    newest = []
+    for _, entry in sorted(recent, key=lambda pair: pair[0], reverse=True):
+        if id(entry) not in seen:
+            newest.append(entry)
+            seen.add(id(entry))
+    return newest
+
+
+def enrich(entry, other):
+    for field in ('poster', 'background', 'plot', 'genres', 'rating'):
+        if not entry[field]:
+            entry[field] = other[field]
+
+
+def kids_library(library, family, token):
+    age = family['age']
+    allowed = [entry for entry in library if permitted(entry.get('certificate'), age)]
+    approved = []
+    shows = index_cards(allowed)
+    for record in family['files'] if token else []:
+        if record['age'] > age:
+            continue
+        identity = identify_path(record.get("path", record["name"])) or ('movie', record['name'], '')
+        entry = find(shows, *identity) if identity[0] == 'series' else None
+        if entry is None:
+            entry = card(*identity)
+            entry['certificate'] = 'Parent rating · ' + str(record['age']) + '+'
+            approved.append(entry)
+            shows[identity[0], key(identity[1])].append(entry)
+        entry['sources'].append(('approved', record['selection'], record['name'], record.get('path', record['name'])))
+        entry['qualities'].add(resolution(record['name']))
+    return allowed + approved, approved
+
+
+def shelves(token, discover, online, family=None):
+    library, warnings = [], []
+    for kind in ('movie', 'series'):
+        try:
+            library.extend(local_catalog(kind))
+        except (ValueError, KeyError, RuntimeError, TypeError):
+            warnings.append('Kodi ' + kind + ' library unavailable')
+    if family:
+        library, recent = kids_library(library, family, token)
+        discover = False
+    else:
+        recent = add_debrid(library, token, warnings) if token else []
+    groups = []
+    if discover:
+        cards = []
+        index = index_cards(library)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            for kind, results in zip(('movie', 'series'), pool.map(public_catalog, ('movie', 'series'))):
+                if not results:
+                    warnings.append('Cinemeta ' + kind + ' catalog unavailable')
+                for entry in results:
+                    match = find(index, kind, entry['name'], entry['year'])
+                    if match:
+                        entry['sources'] = match['sources']
+                        entry['qualities'] = match['qualities']
+                        enrich(entry, match)
+                groups.append(('Popular movies' if kind == 'movie' else 'Popular TV shows', results))
+                cards.extend(results)
+        groups.append(('Also in my library', [c for c in cards if c['sources']]))
+        groups.append(('Rated 8 and above', [c for c in cards if re.fullmatch(r'(?:[89]|10)(?:\.\d+)?', c['rating'])]))
+    else:
+        cards = library
+        if online:
+            # Limit private title searches to recent items without local art.
+            missing = [c for c in recent if not c['poster']][:16]
+            queries = [(c['kind'], c['name'], c['year']) for c in missing]
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                for entry, result in zip(missing, pool.map(online_metadata, queries)):
+                    if result:
+                        enrich(entry, metadata_card(result))
+        if not family:
+            groups.append(('Recently added on Real-Debrid', recent[:40]))
+        groups.append(('My movies', [c for c in cards if c['kind'] == 'movie']))
+        groups.append(('My TV shows', [c for c in cards if c['kind'] == 'series']))
+        groups.append(('4K & above', [c for c in cards if c['qualities'] & {'2160p', '4320p'}]))
+    for heading, tags in GENRES:
+        groups.append((heading, [c for c in cards if tags.intersection(g.casefold() for g in c['genres'])]))
+    return [(heading, items) for heading, items in groups if items], warnings
