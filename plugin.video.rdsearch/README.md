@@ -1,4 +1,4 @@
-# RD Library Search 1.11.0
+# RD Library Search 1.12.0
 
 Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open it under **Video add-ons**. This build targets Kodi 19 and later with the default Estuary fonts. Other skins may render text differently.
 
@@ -16,9 +16,13 @@ Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open i
 1. In Kodi File manager, add `https://debridmediamanager.com/repo/` as **DMM**.
 2. Choose **Install from zip file → DMM → repository.dmm-1.0.0.zip**. Then select **Install from repository → DMM Repository → Video add-ons → Debrid Media Manager → Install**. Restore Unknown sources to off.
 3. In RD Library Search select a movie, or a show followed by a season and episode. If a library copy exists, select **Find sources with DMM**. Accept **Link now** in DMM and follow the phone pairing instructions. Sign in to Real-Debrid on DMM and link only accounts you want to use. DMM handles pairing separately from RD Library Search.
-4. Choose a source in DMM. DMM controls availability, source details, audio preferences and playback. RD Library Search's size and resolution filters apply only to its own file browser. A catalog listing does not guarantee a stream.
+4. In Adults or Czech, choose **Yes** when prompted to use your linked DMM Real-Debrid Cast connection. RD Stream sends the IMDb ID and episode numbers to DMM. It remembers consent separately for each profile. Disable the corresponding setting in RD Library Search to be asked again. Decline for the standard DMM picker. Kids retains the standard picker for approved titles.
 
-The integration passes an IMDb ID and, for episodes, the season and episode numbers to the official Kodi add-on. It does not pass an RD token. Series lists use Cinemeta. DMM is optional. The source picker works with free DMM and a linked debrid account. No sponsor key is required.
+**Sort and filter** offers small files first, highest resolution first, optional Czech or English source priority, maximum size and exact resolution. Unknown values are excluded when a matching filter is active. Reset filters restores the profile defaults. These preferences last for the current search. Audio priority sorts sources. Only Czech automatically attempts track switching.
+
+**Refresh links** repeats the same lookup after at least five seconds and keeps your filters. The free DMM Cast service returns up to five shared RD links plus any personal casts it includes. Refresh does not give a new page of links. RD Stream does not query your folders or downloads for this list.
+
+**Find more** uses the official DMM add-on. Scan its QR code with a phone signed into DMM, choose a release you have rights to access and press **Cast**. Kodi waits for the selected release. Availability varies. Use **Standard DMM picker** for other paired services or DMM’s own language settings.
 
 ## Recent and trending titles
 

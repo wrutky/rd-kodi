@@ -359,3 +359,35 @@ with patch.object(xbmc,'Monitor') as monitor, patch.object(czech,'rpc') as rpc:
     czech.select_audio()
     rpc.assert_called_with('Player.SetAudioStream',playerid=1,stream=1)
 print('Czech discovery, search aliases, source priority and English fallback passed')
+
+# Adult controls use the same paired RD endpoint, independently of Czech consent.
+prefs['adult_cast'] = 'true'
+sample = [dict(s, name=name) for s,name in zip(streams, [
+    '4K • 12.3 GB', '720p • 930 MB', 'unknown', '1080p • 2 GB'])]
+items = cz_sources.choices(base, sample, 'Any')
+assert [row[2][-1] for row in cz_sources.ordered(items,'Small files',0,0)] == list('1302')
+assert [row[2][-1] for row in cz_sources.ordered(items,'Best resolution',0,0)] == list('0312')
+assert cz_sources.ordered(items,'DMM order',3,1080) == [items[3]]
+assert cz_sources.choices(base, sample, 'English')[0][2] == items[1][2]
+assert cz_sources.choices(base, sample, 'Czech')[0][2] == items[3][2]
+def response(rows):
+    return io.BytesIO(json.dumps(dict(streams=rows)).encode())
+params = dict(kind='movie',id='tt1234567')
+picker = MagicMock()
+picker.select.side_effect = [0,0,1,5,1,1,3]
+with patch.object(cz_sources,'open_url',side_effect=[response(sample),response(sample[2:]),OSError()]) as fetch, \
+     patch.object(cz_sources.time,'monotonic',side_effect=[0,0,6,6,12,12]):
+    assert cz_sources.pick(addon,params,picker,'Test',False)['cast'] == items[3][2]
+    assert fetch.call_count == 3
+picker.select.side_effect = [1,-1]
+with patch.object(cz_sources,'open_url',return_value=response([])) as fetch:
+    assert cz_sources.pick(addon,params,picker,'Test',False) is True
+    assert fetch.call_count == 1
+with patch.object(dmm,'installed',return_value=True), patch.object(xbmc,'executebuiltin') as launch, \
+     patch.object(dmm,'episode_choice',return_value=dict(season=1,episode=4)), \
+     patch.object(cz_sources,'open_url',return_value=response([])), patch.object(xbmc,'Monitor') as monitor:
+    monitor.return_value.waitForAbort.return_value=False
+    picker.select.side_effect=[2]
+    dmm.search(dict(movie,kind='series'),picker,False,addon=addon)
+    assert 'action=cast&kind=series&id=tt1234567&choose=1&season=1&episode=4' in launch.call_args.args[0]
+print('Adult sorting, size and resolution filters, refresh, cooldown and DMM phone handoff passed')

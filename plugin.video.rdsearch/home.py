@@ -253,7 +253,7 @@ class Home(xbmcgui.WindowXMLDialog):
                     return
             if not entry['sources'] or index == 1:
                 selection = dmm_bridge.search(entry, dialog, self.kids, self.kids_age,
-                                  cz_addon=self.addon if self.cz else None)
+                                  addon=self.addon, cz=self.cz)
                 if isinstance(selection, dict) and 'cast' in selection:
                     self.chosen = selection
                     self.close()
