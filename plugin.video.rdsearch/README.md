@@ -1,11 +1,11 @@
-# RD Library Search 1.7.0
+# RD Library Search 1.8.0
 
 Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open it under **Video add-ons**. This build targets Kodi 19 and later with the default Estuary fonts. Other skins may render text differently.
 
 ## Browse
 
 * **Library** combines Kodi library movies and TV shows with completed Real-Debrid torrents and download history. Use **Settings → Sign in to Real-Debrid** and follow the device code instructions to include your account. Real-Debrid is optional for local titles.
-* **Home** loads Cinemeta's public movie and series charts alongside library rows. If a chart is unavailable, the add-on uses the last saved public chart or a small bundled selection. Remote artwork may be unavailable offline. It compares title, type and year with your library on your device. A title marked **Catalog only** opens its description. Titles with IMDb IDs offer DMM outside Kids. A match also offers library playback. Matching depends on filenames and tags and can be inaccurate. Availability of a download link can change.
+* **Home** loads Cinemeta's public movie and series charts alongside library rows. If a chart is unavailable, the add-on uses the last saved public chart or a small bundled selection. Remote artwork may be unavailable offline. It compares title, type and year with your library on your device. A title marked **Catalog only** opens its description. Adults can use DMM for titles with IMDb IDs. Kids can use it for age-eligible recommendations. A match also offers library playback. Matching depends on filenames and tags and can be inaccurate. Availability of a download link can change.
 * Press **Up** on the first row for the navigation bar. Press **Left / Right** to browse the current row, **Up / Down** to change rows, **OK** to choose, and **Back** to exit. You can also use Kodi's playback menu for subtitles and audio.
 * Only nonempty collections appear. Genre rows depend on metadata. The 4K row uses resolution tags on Real-Debrid filenames. The **Rated 8 and above** collection uses IMDb scores for popularity browsing, with no role in parental controls.
 * **Online posters** is optional. When enabled the add-on sends titles inferred from filenames to Cinemeta. Kodi loads remote artwork from MetaHub or TMDB. Home requests missing metadata for up to four recent items per visit. The separate library view in the file browser can request up to 16. Public chart artwork is independent of that setting. Searches use 24 results per page with online posters enabled. Library files with no artwork show text in the poster browser.
@@ -18,7 +18,15 @@ Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open i
 3. In RD Library Search select a movie, or a show followed by a season and episode. If a library copy exists, select **Find sources with DMM**. Accept **Link now** in DMM and follow the phone pairing instructions. Sign in to Real-Debrid on DMM and link only accounts you want to use. DMM handles pairing separately from RD Library Search.
 4. Choose a source in DMM. DMM controls availability, source details, audio preferences and playback. RD Library Search's size and resolution filters apply only to its own file browser. A catalog listing does not guarantee a stream.
 
-The integration passes an IMDb ID and, for episodes, the season and episode numbers to the official Kodi add-on. It does not pass an RD token. Series lists use Cinemeta. DMM is optional and is hidden in Kids. The Kids PIN cannot restrict a separate add-on launched from Kodi. Use Kodi's own access controls for that.
+The integration passes an IMDb ID and, for episodes, the season and episode numbers to the official Kodi add-on. It does not pass an RD token. Series lists use Cinemeta. DMM is optional. The source picker works with free DMM and a linked debrid account. No sponsor key is required.
+
+## Kids recommendations
+
+Kids starts at age 12. Existing profiles retain their selected age. Change it under **Adults → Settings → Manage profiles → Change Kids age**. Switching to Adults requires no PIN. Anyone with the remote can switch profiles and change the age. This update removes old profile PINs and preserves ages and file approvals.
+
+Kids has a curated list of 38 movies and shows. The add-on checks US certificates before displaying recommendations and prioritizes titles for the selected age. TV-Y7 starts at 7, PG and TV-PG at 10. The files in this release include title metadata from Cinemeta and US certificates with source links from Rotten Tomatoes in `resources/kids.json`. These are fixed recommendations, independent of watch history.
+
+Select a recommended movie or episode to open DMM. A series rating covers all episodes and specials. Availability and the actual files returned depend on DMM. File approvals grant access only to the approved file. DMM pairing, casting and the separate DMM add-on are outside this profile filter.
 
 ## Seasons and episodes
 
@@ -30,11 +38,11 @@ Real-Debrid searches sort matching episodes within each show before pagination. 
 
 ## Set up Adults and Kids
 
-1. Open **Settings → Set up Adults and Kids profiles**. Enter and confirm a 4–8 digit PIN, then select the child's age. Protect the PIN and the Kodi profile directory. There is one shared Kids profile and one Adults profile.
+1. Select **Adults → Settings → Manage profiles → Change Kids age**.
 2. In **Adults → Settings → File browser**, search your Real-Debrid downloads or open a torrent and highlight a playable file. Long-press **OK**, press **C** or right-click. Choose **Set Kids age for this file**. Check the actual content before approving it. Set the minimum age or confirm the OMDb title and rating. Each approval covers just that individual file. Use **Manage profiles** to remove approvals or change the age later.
-3. Choose **Profiles** on the home screen or **Lock and switch profiles** in the file browser before handing over the remote. Entering Kids or returning to the profile picker clears the adult session. Adult links require another PIN after 10 minutes. This expiry does not close an already open screen or stop playback.
+3. Select **Profiles** in the navigation bar or **Switch profiles** in the file browser.
 4. Kids shows Kodi titles with supported US content ratings and individually approved files at or below the selected age. Unrecognized or missing Kodi ratings are hidden. For TV shows, Kodi's series rating applies to all episodes. The add-on relies on the accuracy of the Kodi library's metadata and your file approvals.
-5. The PIN only covers this add-on. Use Kodi profiles and Kodi's master lock to restrict other menus, settings, files and add-ons. Kodi settings hold API credentials locally. The add-on saves the PIN as a salted hash. Protect your device and backups.
+5. Use Kodi profiles and master lock if you need access restrictions. Protect the device and its backups.
 
 ## US rating policy
 

@@ -163,7 +163,7 @@
       <height>48</height>
       <font>font27</font>
       <textcolor>FFD0D5E0</textcolor>
-      <label>PIN required</label>
+      <label>Full library</label>
       <aligny>center</aligny>
       <align>center</align>
     </control>

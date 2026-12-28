@@ -20,12 +20,10 @@ handle = int(sys.argv[1])
 args = dict(parse_qsl(sys.argv[2][1:], keep_blank_values=True))
 title = addon.getAddonInfo('name')
 online = addon.getSetting('online_posters') == 'true'
-adult_session = None
+profiles_enabled = False
 
 
 def item(label, poster=None, **params):
-    if adult_session:
-        params['session'] = adult_session
     entry = xbmcgui.ListItem(label=label)
     folder = 'play' not in params
     if poster:
@@ -35,7 +33,7 @@ def item(label, poster=None, **params):
     actions = [('Playback controls', 'RunPlugin(' + sys.argv[0] + '?controls=1)')]
     if not folder:
         entry.setProperty('IsPlayable', 'true')
-        if adult_session:
+        if profiles_enabled:
             action = sys.argv[0] + '?' + urlencode(dict(params, approve='1'))
             actions.append(('Set Kids age for this file', 'RunPlugin(' + action + ')'))
     entry.addContextMenuItems(actions)
@@ -209,7 +207,6 @@ def tv_settings(token, family):
 
 
 def television():
-    global adult_session
     from home import open_home, pick_profile
     while True:
         family = profiles.profile(addon)
@@ -219,10 +216,6 @@ def television():
             if not selection:
                 return False
             kids = selection == 'kids'
-            if not kids:
-                adult_session = profiles.session(family, dialog, None)
-                if not adult_session:
-                    continue
         while True:
             try:
                 token = rd_auth.token(addon)
@@ -246,7 +239,7 @@ def television():
 
 
 def browse():
-    global adult_session
+    global profiles_enabled
     if 'controls' in args:
         from controls import controls
         controls()
@@ -254,18 +247,13 @@ def browse():
     if not args and not television():
         return False
     family = profiles.profile(addon)
-    kids = args == {'home': 'kids'}
-    if kids:
-        if not family:
-            return False
-        profiles.lock()
-    elif family and args:
-        adult_session = profiles.session(family, dialog, args.get('session'))
-        if not adult_session:
-            return False
+    profiles_enabled = bool(family)
+    kids = args.get('home') == 'kids'
+    if kids and (not family or args != {'home': 'kids'}):
+        return False
     if not args or 'adults' in args:
         if family:
-            item('Lock and switch profiles', lock='1')
+            item('Switch profiles', lock='1')
         item('My Library · Poster rows', home='library')
         item('Discover · Cinemeta movies and TV', home='discover')
         item('Manage profiles' if family else 'Set up Adults and Kids profiles', family='1')
@@ -281,7 +269,6 @@ def browse():
     if 'family' in args or 'lock' in args:
         if 'family' in args:
             profiles.configure(addon, dialog, family)
-        profiles.lock()
         xbmc.executebuiltin('Container.Update(' + sys.argv[0] + ',replace)')
         return False
     if 'posters' in args:

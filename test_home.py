@@ -22,31 +22,25 @@ addon = addon_module.Addon.return_value
 prefs = {'token':'test'}
 addon.getSetting.side_effect = lambda name: prefs.get(name,'')
 addon.setSetting.side_effect = prefs.__setitem__
-props = {}
-window = gui.Window.return_value
-window.getProperty.side_effect = lambda name: props.get(name,'')
-window.setProperty.side_effect = props.__setitem__
-window.clearProperty.side_effect = lambda name: props.pop(name,None)
-dialog.input.side_effect = ['4321','4321']
+dialog.input.side_effect = AssertionError('Profiles should not prompt for a password')
 dialog.select.return_value = 7
+assert profiles.profile(addon) == {'age':12, 'files':[]}
+profiles.save(addon,None)
+assert profiles.profile(addon) is None
 profiles.configure(addon,dialog,None)
 family = profiles.profile(addon)
-assert family['age']==7 and '4321' not in (family['hash'],family['salt'])
+assert family == dict(age=7, files=[])
+profiles.save(addon, dict(family, hash='obsolete', salt='obsolete'))
+assert profiles.profile(addon)==family and 'obsolete' not in prefs['family']
 assert profiles.permitted('TV-Y7',7) and not profiles.permitted('TV-Y7',6)
 assert profiles.permitted('Rated PG-13',13) and not profiles.permitted('PG-13',12)
 for value in ['TV-MA','NC-17','R','',None,'Not Rated','N/A','PG-13 / R','8.6']:
     assert not profiles.permitted(value,17)
-dialog.input.side_effect = ['0000','4321','']
-assert not profiles.session(family, dialog, '')
-nonce=profiles.session(family,dialog,'')
-assert nonce and profiles.session(family,dialog,nonce)==nonce
-profiles.lock()
-assert not profiles.session(family,dialog,nonce)
 with patch.object(profiles,'urlopen',return_value=io.BytesIO(json.dumps(
         dict(Response='True', Rated='PG', Type='movie',Title='Example',Year='2022')).encode())) as lookup:
     assert profiles.public_rating('sample','Example.2022.1080p.mkv')==('Example (2022)','PG')
     assert '1080p' not in lookup.call_args.args[0]
-print('PIN, session invalidation, age boundaries, unknown ratings and OMDb passed')
+print('PIN-free setup, migration, age boundaries, unknown ratings and OMDb passed')
 
 def local(method, **params):
     if method.endswith('GetMovies'):
@@ -76,6 +70,9 @@ with patch.object(catalog,'rpc',side_effect=local), patch.object(catalog,'record
     with patch.object(catalog,'public_catalog',side_effect=AssertionError), patch.object(catalog,'records',side_effect=AssertionError):
         kids,warnings=catalog.shelves('token',True,False,family)
         assert not warnings
+        assert dict(kids)['Picks for you']
+        assert all(profiles.permitted(c.get('certificate'), 7) for _,row in kids for c in row if c.get('kids_dmm'))
+        kids=[(h,g) for h,g in kids if not g[0].get('kids_dmm')]
         assert {c['name'] for _,group in kids for c in group}=={'Pip','Bunnies','Clip'}
         assert dict(kids)['My movies'][0]['sources']==[('movieid',1,'Kodi library')]
     panel=home.Home()
@@ -102,14 +99,18 @@ def run(query):
     sys.argv=['plugin://plugin.video.rdsearch/', '1',query]
     return runpy.run_path('plugin.video.rdsearch/main.py')
 
-dialog.input.side_effect = ['0000','0000','0000']
+
 with patch.object(library,'api',side_effect=AssertionError), patch.object(home,'open_home') as opened:
     with patch.object(home,'pick_profile',return_value=None):
         run('')
     assert plugin.addDirectoryItem.call_count == 0
-    for query in ['?play=A&file=3','?home=kids&source=downloads','?source=torrents']:
-        assert not run(query)['success']
+    assert not run('?home=kids&source=downloads')['success']
     opened.assert_not_called()
+    opened.return_value=None
+    with patch.object(home,'pick_profile',return_value='adults'):
+        run('')
+        assert opened.call_args.args[-1] is None
+    dialog.input.assert_not_called()
     run('?home=kids')
     assert opened.call_args.args[-1]['age']==7
     resolver = opened.call_args.args[-2]
@@ -119,7 +120,7 @@ with patch.object(library,'api',return_value=[dict(id='D',filename='Other.mkv',d
         raise AssertionError
     except RuntimeError:
         pass
-print('Protected direct routes, Kids routing and changed-file rejection passed')
+print('Trust-based Adults, Kids routing and changed-file rejection passed')
 
 # Public charts survive an outage and never persist library matches.
 import tempfile
@@ -169,3 +170,20 @@ with patch.object(dmm, 'installed', return_value=True), patch.object(xbmc,'execu
         chooser.ok.assert_called_once()
         run_plugin.assert_not_called()
 print('DMM routes, episode order, setup, invalid IDs and Kids isolation passed')
+
+for age in (0,6,7,9,10,12,13,17):
+    groups=dict(catalog.kids_picks(age))
+    assert groups['Family movie night'] and groups['Cartoons and shows']
+    titles={c['imdb']:c for group in groups.values() for c in group}
+    assert all(profiles.permitted(c['certificate'],age) and c['kids_dmm'] for c in titles.values())
+    assert ('tt0417299' in titles)==(age>=7)
+    assert ('tt8688814' in titles)==(age>=10)
+with patch.object(dmm,'installed',return_value=True), patch.object(xbmc,'executebuiltin') as launch:
+    pick=titles['tt0114709']
+    dmm.search(dict(pick,certificate='PG'),chooser,True,7)
+    dmm.search(dict(pick,certificate='Unknown'),chooser,True,17)
+    dmm.search(movie,chooser,True,17)
+    launch.assert_not_called()
+    dmm.search(pick,chooser,True,7)
+    launch.assert_called_once_with('RunPlugin(plugin://plugin.video.dmm/?action=play&kind=movie&id=tt0114709&choose=1)')
+print('Age-based Kids collections and DMM eligibility passed')

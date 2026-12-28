@@ -1,10 +1,6 @@
-"""PIN-gated adult routes and a restricted, separate Kids listing."""
-import hashlib
-import hmac
+"""Trust-based profile switching and an age-filtered Kids listing."""
 import json
 import re
-import secrets
-import time
 from urllib.parse import urlencode
 from transport import open_url as urlopen
 
@@ -16,7 +12,6 @@ from library import records
 # Conservative household policy for guidance categories without a numeric age.
 AGES = {'G': 0, 'TV-G': 0, 'TV-Y': 0, 'TV-Y7': 7, 'TV-Y7-FV': 7,
         'PG': 10, 'TV-PG': 10, 'PG-13': 13, 'TV-14': 14}
-SESSION = 'plugin.video.rdsearch.adult'
 
 
 def rating(value):
@@ -30,97 +25,59 @@ def permitted(value, age):
 
 def profile(addon):
     raw = addon.getSetting('family')
-    return json.loads(raw) if raw else None
+    # An empty setting is the first run. JSON null records an explicit opt-out.
+    family = json.loads(raw) if raw else {'age': 12, 'files': []}
+    if family and ('hash' in family or 'salt' in family):
+        family.pop('hash', None)
+        family.pop('salt', None)
+        save(addon, family)
+    return family
 
 
 def save(addon, family):
     addon.setSetting('family', json.dumps(family))
 
 
-def pin_input(dialog, label):
+def hidden_input(dialog, label):
     return dialog.input(label, type=xbmcgui.INPUT_ALPHANUM, option=xbmcgui.ALPHANUM_HIDE_INPUT)
 
 
-def digest(pin, salt):
-    return hashlib.pbkdf2_hmac('sha256', pin.encode(), bytes.fromhex(salt), 300000).hex()
-
-
-def authenticate(dialog, family):
-    pin = pin_input(dialog, 'Adult PIN')
-    if pin and hmac.compare_digest(digest(pin, family['salt']), family['hash']):
-        return True
-    if pin:
-        dialog.ok('Adults', 'Incorrect PIN.')
-    return False
-
-
-def session(family, dialog, supplied):
-    window = xbmcgui.Window(10000)
-    saved = window.getProperty(SESSION)
-    if saved and supplied:
-        nonce, _, expires = saved.partition(':')
-        if hmac.compare_digest(nonce, supplied) and time.time() < float(expires):
-            return nonce
-    if not authenticate(dialog, family):
-        return None
-    nonce = secrets.token_hex(16)
-    window.setProperty(SESSION, nonce + ':' + str(time.time() + 600))
-    return nonce
-
-
-def lock():
-    xbmcgui.Window(10000).clearProperty(SESSION)
-
-
-def choose_age(dialog, title):
-    return dialog.select(title, ['All ages'] + ['Age ' + str(age) for age in range(1, 18)])
+def choose_age(dialog, title, current=0):
+    return dialog.select(title, ['All ages'] + ['Age ' + str(age) for age in range(1, 18)], preselect=current)
 
 
 def configure(addon, dialog, family):
     if family:
-        action = dialog.select('Manage profiles', ['Change Kids age', 'Change adult PIN',
+        action = dialog.select('Manage profiles', ['Change Kids age',
                               'Remove approved files', 'OMDb rating key', 'Disable profiles'])
         if action < 0:
             return
-        if action == 2:
+        if action == 1:
             files = family['files']
             index = dialog.select('Remove from Kids', [f['name'] for f in files]) if files else -1
             if index >= 0:
                 files.pop(index)
                 save(addon, family)
             return
-        if action == 3:
-            key = pin_input(dialog, 'OMDb API key from omdbapi.com (blank to remove)')
+        if action == 2:
+            key = hidden_input(dialog, 'OMDb API key from omdbapi.com (blank to remove)')
             if key or dialog.yesno('OMDb', 'Remove the saved key?'):
                 addon.setSetting('omdb', key.strip())
             return
-        if action == 4:
-            if dialog.yesno('Disable profiles?', 'Remove the PIN, age limit and Kids file approvals?'):
-                addon.setSetting('family', '')
+        if action == 3:
+            if dialog.yesno('Disable profiles?', 'Remove the age limit and Kids file approvals?'):
+                save(addon, None)
                 addon.setSetting('omdb', '')
-                lock()
             return
     else:
         action = None
         family = {'files': []}
-    if action in (None, 1):
-        pin = pin_input(dialog, 'Create a 4–8 digit adult PIN')
-        if not pin:
-            return
-        if not re.fullmatch('[0-9]{4,8}', pin) or pin != pin_input(dialog, 'Confirm adult PIN'):
-            dialog.ok('Profiles', 'Use 4–8 digits and enter the same PIN twice.')
-            return
-        family['salt'] = secrets.token_hex(16)
-        family['hash'] = digest(pin, family['salt'])
-    if action in (None, 0):
-        age = choose_age(dialog, 'Kids age · PG starts at 10, PG-13 at 13, TV-14 at 14')
-        if age < 0:
-            return
-        family['age'] = age
+    age = choose_age(dialog, 'Kids age · PG starts at 10, PG-13 at 13, TV-14 at 14', family.get('age', 12))
+    if age < 0:
+        return
+    family['age'] = age
     save(addon, family)
-    lock()
-    dialog.ok('Profiles', 'Kids can open age-rated Kodi titles and individual Real-Debrid files you approve. '
-              'Use the file context menu to add one. Other Kodi menus are outside this PIN lock.')
+    dialog.ok('Profiles', 'Kids recommendations follow the selected age. Anyone can switch to Adults and change settings.')
 
 
 def public_rating(api_key, name):

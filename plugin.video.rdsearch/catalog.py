@@ -13,7 +13,7 @@ from dmm_bridge import imdb_id
 from artwork import identify, identify_path, key, image, online_metadata
 from library import records, resolution
 from episodes import SIDE_FILE
-from profiles import permitted, rating
+from profiles import permitted, rating, AGES
 
 GENRES = [
     ('Action & adventure', {'action', 'adventure'}),
@@ -188,6 +188,33 @@ def kids_library(library, family, token):
     return allowed + approved, approved
 
 
+def kids_picks(age):
+    """Use a reviewed list, independent of unrestricted charts and history."""
+    path = os.path.join(os.path.dirname(__file__), 'resources', 'kids.json')
+    with open(path, encoding='utf-8') as stream:
+        rows = json.load(stream)
+    items = []
+    for row in rows:
+        cert = rating(row.get('certificate'))
+        if not permitted(cert, age):
+            continue
+        entry = metadata_card(row)
+        if entry['imdb']:
+            entry.update(certificate=cert, kids_dmm=True)
+            items.append(entry)
+    # Put newly age-eligible recommendations first within each collection.
+    items.sort(key=lambda c: -AGES[c['certificate']])
+    shows = [c for c in items if c['kind'] == 'series']
+    movies = [c for c in items if c['kind'] == 'movie']
+    featured = [c for pair in zip(shows[:5], movies[:5]) for c in pair]
+    groups = [('Picks for you', featured), ('Family movie night', movies),
+              ('Cartoons and shows', shows)]
+    for title, genre in [('Big adventures', 'Adventure'), ('Laugh together', 'Comedy'),
+                         ('Magical worlds', 'Fantasy')]:
+        groups.append((title, [c for c in items if genre in c['genres']]))
+    return [(h, row) for h, row in groups if row]
+
+
 def shelves(token, discover, online, family=None):
     library, warnings = [], []
     for kind in ('movie', 'series'):
@@ -196,6 +223,7 @@ def shelves(token, discover, online, family=None):
         except (ValueError, KeyError, RuntimeError, TypeError):
             warnings.append('Kodi ' + kind + ' library unavailable')
     if family:
+        picks = kids_picks(family['age'])
         library, recent = kids_library(library, family, token)
         discover = False
     else:
@@ -238,6 +266,9 @@ def shelves(token, discover, online, family=None):
     if discover == 'home':
         matched = {id(c['sources']) for c in cards if c['sources']}
         cards.extend(c for c in library if id(c['sources']) not in matched)
-    for heading, tags in GENRES:
-        groups.append((heading, [c for c in cards if tags.intersection(g.casefold() for g in c['genres'])]))
+    if family:
+        groups = picks[:1] + groups + picks[1:]
+    else:
+        for heading, tags in GENRES:
+            groups.append((heading, [c for c in cards if tags.intersection(g.casefold() for g in c['genres'])]))
     return [(heading, items) for heading, items in groups if items], list(dict.fromkeys(warnings))

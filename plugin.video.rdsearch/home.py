@@ -1,7 +1,6 @@
 """Remote-friendly Kodi dialog for the library and discovery shelves."""
 import xbmc
 from television import TVDialog
-import profiles
 import dmm_bridge
 from artwork import key
 import xbmcgui
@@ -33,11 +32,13 @@ def poster_item(entry, kids=False):
     item.setProperty('synopsis', plot)
     item.setProperty('availability', 'IN MY LIBRARY' if entry['sources'] else 'DISCOVER   /   CATALOG ONLY')
     item.setProperty('cta', ('Episodes' if entry['kind'] == 'series' else 'Watch') if entry['sources'] else 'More info')
-    if not kids and entry.get('imdb') and not entry['sources']:
-        item.setProperty('availability', 'DISCOVER   /   DEBRID MEDIA MANAGER')
+    if entry.get('imdb') and not entry['sources'] and (not kids or entry.get('kids_dmm')):
+        item.setProperty('availability', 'KIDS   /   DMM' if kids else 'DISCOVER   /   DEBRID MEDIA MANAGER')
         item.setProperty('cta', 'Episodes' if entry['kind'] == 'series' else 'Find sources')
         if not entry['plot']:
-            item.setProperty('synopsis', 'Check Debrid Media Manager for available sources.')
+            item.setProperty('synopsis', ('Choose a season and episode.' if entry['kind'] == 'series'
+                                         else 'Choose a version to watch.') if kids else
+                             'Check Debrid Media Manager for available sources.')
     return item
 
 
@@ -59,7 +60,6 @@ class Picker(xbmcgui.WindowXMLDialog):
 
 
 def pick_profile(addon, family):
-    profiles.lock()
     window = Picker('RDProfiles.xml', addon.getAddonInfo('path'), 'Default', '1080i')
     window.age = family['age']
     window.doModal()
@@ -90,6 +90,7 @@ def search_titles(groups, query):
 
 class Home(xbmcgui.WindowXMLDialog):
     kids = False
+    kids_age = None
     status = ''
     menu = None
     chosen = None
@@ -206,14 +207,14 @@ class Home(xbmcgui.WindowXMLDialog):
         if index < 0 or row >= len(self.groups):
             return
         entry = self.groups[row][1][index]
-        if not self.kids and entry.get('imdb'):
+        if entry.get('imdb') and (not self.kids or entry.get('kids_dmm')):
             dialog = TVDialog(entry['poster'])
             if entry['sources']:
                 index = dialog.select(entry['name'], ['My library', 'Find sources with DMM'])
                 if index < 0:
                     return
             if not entry['sources'] or index == 1:
-                dmm_bridge.search(entry, dialog, self.kids)
+                dmm_bridge.search(entry, dialog, self.kids, self.kids_age)
                 return
         if not entry['sources']:
             TVDialog(entry['poster']).select(entry['name'], ['Back to browsing'], details(entry),
@@ -310,6 +311,7 @@ def open_home(addon, token, discover, online, get_files, resolve, family=None):
     window.heading = ('Kids   /   Age ' + str(family['age']) if family else
                       'My account' if token else 'Guest')
     window.kids = bool(family)
+    window.kids_age = family['age'] if family else None
     window.status = '   ·   '.join(warnings) if warnings else ''
     window.get_files = get_files
     window.doModal()

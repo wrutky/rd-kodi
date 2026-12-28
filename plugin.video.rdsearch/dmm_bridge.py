@@ -6,6 +6,7 @@ from urllib.parse import urlencode
 
 import xbmc
 from episodes import Episodes
+from profiles import permitted
 from transport import open_url
 
 SETUP = ('Add https://debridmediamanager.com/repo/ in Kodi File manager.[CR][CR]'
@@ -51,8 +52,9 @@ def episode_choice(identifier, dialog, title):
     return episodes.choose(dialog, title)
 
 
-def search(entry, dialog, kids):
-    if kids:
+def search(entry, dialog, kids, age=None):
+    if kids and (not entry.get('kids_dmm') or type(age) is not int or not 0 <= age <= 17
+                 or not permitted(entry.get('certificate'), age)):
         return
     identifier = imdb_id(entry.get('imdb'))
     kind = entry['kind']

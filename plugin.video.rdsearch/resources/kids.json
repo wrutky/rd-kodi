@@ -1,0 +1,571 @@
+[
+  {
+    "id": "tt7678620",
+    "type": "series",
+    "name": "Bluey",
+    "poster": "https://images.metahub.space/poster/small/tt7678620/img",
+    "background": "https://images.metahub.space/background/medium/tt7678620/img",
+    "genres": [
+      "Animation",
+      "Short",
+      "Comedy"
+    ],
+    "releaseInfo": "2018–",
+    "certificate": "TV-G",
+    "source": "https://www.rottentomatoes.com/tv/bluey"
+  },
+  {
+    "id": "tt0063951",
+    "type": "series",
+    "name": "Sesame Street",
+    "poster": "https://images.metahub.space/poster/small/tt0063951/img",
+    "background": "https://images.metahub.space/background/medium/tt0063951/img",
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Drama"
+    ],
+    "releaseInfo": "1969–",
+    "certificate": "TV-Y",
+    "source": "https://www.rottentomatoes.com/tv/sesame_street"
+  },
+  {
+    "id": "tt3590338",
+    "type": "series",
+    "name": "Puffin Rock",
+    "poster": "https://images.metahub.space/poster/small/tt3590338/img",
+    "background": "https://images.metahub.space/background/medium/tt3590338/img",
+    "genres": [
+      "Animation",
+      "Family"
+    ],
+    "releaseInfo": "2015–2025",
+    "certificate": "TV-Y",
+    "source": "https://www.rottentomatoes.com/tv/puffin_rock"
+  },
+  {
+    "id": "tt2014553",
+    "type": "series",
+    "name": "Daniel Tiger's Neighborhood",
+    "poster": "https://images.metahub.space/poster/small/tt2014553/img",
+    "background": "https://images.metahub.space/background/medium/tt2014553/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2012–",
+    "certificate": "TV-Y",
+    "source": "https://www.rottentomatoes.com/tv/daniel_tigers_neighborhood"
+  },
+  {
+    "id": "tt0426769",
+    "type": "series",
+    "name": "Peppa Pig",
+    "poster": "https://images.metahub.space/poster/small/tt0426769/img",
+    "background": "https://images.metahub.space/background/medium/tt0426769/img",
+    "genres": [
+      "Animation",
+      "Short",
+      "Adventure"
+    ],
+    "releaseInfo": "2004–",
+    "certificate": "TV-Y",
+    "source": "https://www.rottentomatoes.com/tv/peppa_pig"
+  },
+  {
+    "id": "tt4291050",
+    "type": "series",
+    "name": "Hey Duggee",
+    "poster": "https://images.metahub.space/poster/small/tt4291050/img",
+    "background": "https://images.metahub.space/background/medium/tt4291050/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2014–",
+    "certificate": "TV-Y",
+    "source": "https://www.rottentomatoes.com/tv/hey_duggee"
+  },
+  {
+    "id": "tt0449545",
+    "type": "series",
+    "name": "Curious George",
+    "poster": "https://images.metahub.space/poster/small/tt0449545/img",
+    "background": "https://images.metahub.space/background/medium/tt0449545/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2006–2022",
+    "certificate": "TV-Y",
+    "source": "https://www.rottentomatoes.com/tv/curious_george"
+  },
+  {
+    "id": "tt3121722",
+    "type": "series",
+    "name": "PAW Patrol",
+    "poster": "https://images.metahub.space/poster/small/tt3121722/img",
+    "background": "https://images.metahub.space/background/medium/tt3121722/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2013–",
+    "certificate": "TV-G",
+    "source": "https://www.rottentomatoes.com/tv/paw_patrol"
+  },
+  {
+    "id": "tt0983983",
+    "type": "series",
+    "name": "Shaun the Sheep",
+    "poster": "https://images.metahub.space/poster/small/tt0983983/img",
+    "background": "https://images.metahub.space/background/medium/tt0983983/img",
+    "genres": [
+      "Animation",
+      "Short",
+      "Comedy"
+    ],
+    "releaseInfo": "2007–2025",
+    "certificate": "TV-Y7",
+    "source": "https://www.rottentomatoes.com/tv/shaun_the_sheep"
+  },
+  {
+    "id": "tt1807859",
+    "type": "series",
+    "name": "Wild Kratts",
+    "poster": "https://images.metahub.space/poster/small/tt1807859/img",
+    "background": "https://images.metahub.space/background/medium/tt1807859/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "2011–",
+    "certificate": "TV-Y",
+    "source": "https://www.rottentomatoes.com/tv/wild_kratts"
+  },
+  {
+    "id": "tt0108847",
+    "type": "series",
+    "name": "The Magic School Bus",
+    "poster": "https://images.metahub.space/poster/small/tt0108847/img",
+    "background": "https://images.metahub.space/background/medium/tt0108847/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "1994–1997",
+    "certificate": "TV-Y",
+    "source": "https://www.rottentomatoes.com/tv/the_magic_school_bus"
+  },
+  {
+    "id": "tt0852863",
+    "type": "series",
+    "name": "Phineas and Ferb",
+    "poster": "https://images.metahub.space/poster/small/tt0852863/img",
+    "background": "https://images.metahub.space/background/medium/tt0852863/img",
+    "genres": [
+      "Animation",
+      "Short",
+      "Action"
+    ],
+    "releaseInfo": "2007–",
+    "certificate": "TV-G",
+    "source": "https://www.rottentomatoes.com/tv/phineas_and_ferb"
+  },
+  {
+    "id": "tt0417299",
+    "type": "series",
+    "name": "Avatar: The Last Airbender",
+    "poster": "https://images.metahub.space/poster/small/tt0417299/img",
+    "background": "https://images.metahub.space/background/medium/tt0417299/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "2005–2008",
+    "certificate": "TV-Y7",
+    "source": "https://www.rottentomatoes.com/tv/avatar_the_last_airbender"
+  },
+  {
+    "id": "tt1865718",
+    "type": "series",
+    "name": "Gravity Falls",
+    "poster": "https://images.metahub.space/poster/small/tt1865718/img",
+    "background": "https://images.metahub.space/background/medium/tt1865718/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2012–2016",
+    "certificate": "TV-Y7",
+    "source": "https://www.rottentomatoes.com/tv/gravity_falls"
+  },
+  {
+    "id": "tt8050756",
+    "type": "series",
+    "name": "The Owl House",
+    "poster": "https://images.metahub.space/poster/small/tt8050756/img",
+    "background": "https://images.metahub.space/background/medium/tt8050756/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "2020–2023",
+    "certificate": "TV-Y7",
+    "source": "https://www.rottentomatoes.com/tv/the_owl_house"
+  },
+  {
+    "id": "tt6385540",
+    "type": "series",
+    "name": "Hilda",
+    "poster": "https://images.metahub.space/poster/small/tt6385540/img",
+    "background": "https://images.metahub.space/background/medium/tt6385540/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Drama"
+    ],
+    "releaseInfo": "2018–2023",
+    "certificate": "TV-Y7",
+    "source": "https://www.rottentomatoes.com/tv/hilda"
+  },
+  {
+    "id": "tt8688814",
+    "type": "series",
+    "name": "The Dragon Prince",
+    "poster": "https://images.metahub.space/poster/small/tt8688814/img",
+    "background": "https://images.metahub.space/background/medium/tt8688814/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "2018–2024",
+    "certificate": "TV-PG",
+    "source": "https://www.rottentomatoes.com/tv/the_dragon_prince"
+  },
+  {
+    "id": "tt0114709",
+    "type": "movie",
+    "name": "Toy Story",
+    "poster": "https://images.metahub.space/poster/small/tt0114709/img",
+    "background": "https://images.metahub.space/background/medium/tt0114709/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "1995",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/toy_story"
+  },
+  {
+    "id": "tt0120363",
+    "type": "movie",
+    "name": "Toy Story 2",
+    "poster": "https://images.metahub.space/poster/small/tt0120363/img",
+    "background": "https://images.metahub.space/background/medium/tt0120363/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "1999",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/toy_story_2"
+  },
+  {
+    "id": "tt0266543",
+    "type": "movie",
+    "name": "Finding Nemo",
+    "poster": "https://images.metahub.space/poster/small/tt0266543/img",
+    "background": "https://images.metahub.space/background/medium/tt0266543/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2003",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/finding_nemo"
+  },
+  {
+    "id": "tt0317219",
+    "type": "movie",
+    "name": "Cars",
+    "poster": "https://images.metahub.space/poster/small/tt0317219/img",
+    "background": "https://images.metahub.space/background/medium/tt0317219/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2006",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/cars"
+  },
+  {
+    "id": "tt0910970",
+    "type": "movie",
+    "name": "WALL·E",
+    "poster": "https://images.metahub.space/poster/small/tt0910970/img",
+    "background": "https://images.metahub.space/background/medium/tt0910970/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "releaseInfo": "2008",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/wall_e"
+  },
+  {
+    "id": "tt0382932",
+    "type": "movie",
+    "name": "Ratatouille",
+    "poster": "https://images.metahub.space/poster/small/tt0382932/img",
+    "background": "https://images.metahub.space/background/medium/tt0382932/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2007",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/ratatouille"
+  },
+  {
+    "id": "tt0198781",
+    "type": "movie",
+    "name": "Monsters, Inc.",
+    "poster": "https://images.metahub.space/poster/small/tt0198781/img",
+    "background": "https://images.metahub.space/background/medium/tt0198781/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2001",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/monsters_inc"
+  },
+  {
+    "id": "tt0096283",
+    "type": "movie",
+    "name": "My Neighbor Totoro",
+    "poster": "https://images.metahub.space/poster/small/tt0096283/img",
+    "background": "https://images.metahub.space/background/medium/tt0096283/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "1990",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/my_neighbor_totoro"
+  },
+  {
+    "id": "tt0110357",
+    "type": "movie",
+    "name": "The Lion King",
+    "poster": "https://images.metahub.space/poster/small/tt0110357/img",
+    "background": "https://images.metahub.space/background/medium/tt0110357/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Drama"
+    ],
+    "releaseInfo": "1994",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/the_lion_king"
+  },
+  {
+    "id": "tt2452042",
+    "type": "movie",
+    "name": "The Peanuts Movie",
+    "poster": "https://images.metahub.space/poster/small/tt2452042/img",
+    "background": "https://images.metahub.space/background/medium/tt2452042/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2015",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/the_peanuts_movie"
+  },
+  {
+    "id": "tt0058331",
+    "type": "movie",
+    "name": "Mary Poppins",
+    "poster": "https://images.metahub.space/poster/small/tt0058331/img",
+    "background": "https://images.metahub.space/background/medium/tt0058331/img",
+    "genres": [
+      "Comedy",
+      "Family",
+      "Fantasy"
+    ],
+    "releaseInfo": "1964",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/mary_poppins"
+  },
+  {
+    "id": "tt0097757",
+    "type": "movie",
+    "name": "The Little Mermaid",
+    "poster": "https://images.metahub.space/poster/small/tt0097757/img",
+    "background": "https://images.metahub.space/background/medium/tt0097757/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "releaseInfo": "1989",
+    "certificate": "G",
+    "source": "https://www.rottentomatoes.com/m/the_little_mermaid_1989"
+  },
+  {
+    "id": "tt2294629",
+    "type": "movie",
+    "name": "Frozen",
+    "poster": "https://images.metahub.space/poster/small/tt2294629/img",
+    "background": "https://images.metahub.space/background/medium/tt2294629/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2013",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/frozen_2013"
+  },
+  {
+    "id": "tt3521164",
+    "type": "movie",
+    "name": "Moana",
+    "poster": "https://images.metahub.space/poster/small/tt3521164/img",
+    "background": "https://images.metahub.space/background/medium/tt3521164/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2016",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/moana_2016"
+  },
+  {
+    "id": "tt2380307",
+    "type": "movie",
+    "name": "Coco",
+    "poster": "https://images.metahub.space/poster/small/tt2380307/img",
+    "background": "https://images.metahub.space/background/medium/tt2380307/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Drama"
+    ],
+    "releaseInfo": "2017",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/coco_2017"
+  },
+  {
+    "id": "tt7979580",
+    "type": "movie",
+    "name": "The Mitchells vs. the Machines",
+    "poster": "https://images.metahub.space/poster/small/tt7979580/img",
+    "background": "https://images.metahub.space/background/medium/tt7979580/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "releaseInfo": "2021",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/the_mitchells_vs_the_machines"
+  },
+  {
+    "id": "tt0892769",
+    "type": "movie",
+    "name": "How to Train Your Dragon",
+    "poster": "https://images.metahub.space/poster/small/tt0892769/img",
+    "background": "https://images.metahub.space/background/medium/tt0892769/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "2010",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/how_to_train_your_dragon"
+  },
+  {
+    "id": "tt1490017",
+    "type": "movie",
+    "name": "The Lego Movie",
+    "poster": "https://images.metahub.space/poster/small/tt1490017/img",
+    "background": "https://images.metahub.space/background/medium/tt1490017/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "2014",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/the_lego_movie"
+  },
+  {
+    "id": "tt2953050",
+    "type": "movie",
+    "name": "Encanto",
+    "poster": "https://images.metahub.space/poster/small/tt2953050/img",
+    "background": "https://images.metahub.space/background/medium/tt2953050/img",
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Family"
+    ],
+    "releaseInfo": "2021",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/encanto_2021"
+  },
+  {
+    "id": "tt29623480",
+    "type": "movie",
+    "name": "The Wild Robot",
+    "poster": "https://images.metahub.space/poster/small/tt29623480/img",
+    "background": "https://images.metahub.space/background/medium/tt29623480/img",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "releaseInfo": "2024",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/the_wild_robot"
+  },
+  {
+    "id": "tt4633694",
+    "type": "movie",
+    "name": "Spider-Man: Into the Spider-Verse",
+    "poster": "https://images.metahub.space/poster/small/tt4633694/img",
+    "background": "https://images.metahub.space/background/medium/tt4633694/img",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "releaseInfo": "2018",
+    "certificate": "PG",
+    "source": "https://www.rottentomatoes.com/m/spider_man_into_the_spider_verse"
+  }
+]
