@@ -251,3 +251,22 @@ with patch.object(catalog,'rpc',side_effect=cz_rpc),patch.object(czech,'rpc',sid
         assert panel.series(series[0],chooser)==dict(episodeid=1)
         assert len(chooser.select.call_args.args[1])==1
 print('Czech profile, mixed copies, episode tags and subtitle exclusion passed')
+
+# DMM starts a separate player while the catalog dialog is still modal.
+class TestPlayer:
+    def isPlayingVideo(self):
+        return self.video
+
+with patch.object(xbmc, 'Player', TestPlayer), patch.object(xbmc, 'executebuiltin') as command:
+    window = MagicMock()
+    watcher = home.watch_playback(window)
+    window.close.assert_not_called()
+    watcher.video = False
+    watcher.onAVStarted()
+    window.close.assert_not_called()
+    command.assert_not_called()
+    watcher.video = True
+    watcher.onAVStarted()
+    window.close.assert_called_once_with()
+    command.assert_called_once_with('ActivateWindow(fullscreenvideo)')
+print('Video startup releases the catalog and requests fullscreen playback')

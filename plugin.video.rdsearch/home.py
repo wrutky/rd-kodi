@@ -321,6 +321,18 @@ class Home(xbmcgui.WindowXMLDialog):
         return self.torrent_file(identifier, dialog)
 
 
+def watch_playback(window):
+    # DMM runs asynchronously. Keep browsing on cancellation, but release our
+    # modal dialog as soon as Kodi has video frames ready for playback.
+    class Playback(xbmc.Player):
+        def onAVStarted(self):
+            if self.isPlayingVideo():
+                window.close()
+                xbmc.executebuiltin('ActivateWindow(fullscreenvideo)')
+
+    return Playback()
+
+
 def open_home(addon, token, discover, online, get_files, resolve, family=None, cz=False):
     groups, warnings = czech.shelves(token, online) if cz else shelves(token, discover, online, family)
     if cz and not groups:
@@ -346,7 +358,9 @@ def open_home(addon, token, discover, online, get_files, resolve, family=None, c
     window.kids_age = family['age'] if family else None
     window.status = '   ·   '.join(warnings) if warnings else ''
     window.get_files = get_files
+    watcher = watch_playback(window)
     window.doModal()
+    del watcher
     chosen, menu = window.chosen, window.menu
     del window
     if chosen:
