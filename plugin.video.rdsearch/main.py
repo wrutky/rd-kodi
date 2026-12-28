@@ -170,24 +170,96 @@ def play(token):
     xbmcplugin.setResolvedUrl(handle, True, xbmcgui.ListItem(path=url))
 
 
+def tv_settings(token, family):
+    """Keep account and file tools accessible from the TV navigation bar."""
+    posters = addon.getSetting('online_posters') == 'true'
+    choices = ['Account and Premium status' if token else 'Sign in to Real-Debrid',
+               'File browser · resolution, size and Kids approvals',
+               'Manage profiles' if family else 'Set up Adults and Kids profiles',
+               'Online posters · ' + ('On' if posters else 'Off'),
+               'Audio and subtitles', 'Manual token settings', 'Refresh catalog']
+    if token:
+        choices.append('Sign out on this device')
+    from television import TVDialog
+    index = TVDialog().select('Settings', choices, 'REAL-DEBRID CONNECTED' if token else 'GUEST')
+    if index == 0:
+        access = token or rd_auth.authorize(addon)
+        if access:
+            account = api(access, 'user')
+            dialog.ok('Real-Debrid', account['username'] + '   ·   ' + account['type'].capitalize() +
+                      ('[CR]Expires ' + account['expiration'][:10] if account.get('expiration') else ''))
+    elif index == 1:
+        return 'files'
+    elif index == 2:
+        profiles.configure(addon, dialog, family)
+        return 'switch'
+    elif index == 3:
+        if posters or dialog.yesno('Online posters', 'Send inferred titles to Cinemeta for missing artwork? '
+                                  'Titles may contain private text. Kodi loads images from MetaHub or TMDB.'):
+            addon.setSetting('online_posters', 'false' if posters else 'true')
+    elif index == 4:
+        from controls import controls
+        controls()
+    elif index == 5:
+        addon.openSettings()
+    elif index == 7 and dialog.yesno(title, 'Remove saved Real-Debrid credentials from this Kodi profile?'):
+        addon.setSetting('oauth', '')
+        addon.setSetting('token', '')
+    return 'home'
+
+
+def television():
+    global adult_session
+    from home import open_home, pick_profile
+    while True:
+        family = profiles.profile(addon)
+        kids = False
+        if family:
+            selection = pick_profile(addon, family)
+            if not selection:
+                return False
+            kids = selection == 'kids'
+            if not kids:
+                adult_session = profiles.session(family, dialog, None)
+                if not adult_session:
+                    continue
+        while True:
+            try:
+                token = rd_auth.token(addon)
+            except (RuntimeError, ValueError, KeyError, OSError):
+                token = None
+                dialog.notification(title, 'Real-Debrid unavailable. Try signing in again.')
+            result = open_home(addon, token, 'home', addon.getSetting('online_posters') == 'true',
+                               lambda identifier: files(token, identifier),
+                               lambda selection: resolve(token, selection), family if kids else None)
+            if result == 'Profiles':
+                if not family:
+                    profiles.configure(addon, dialog, None)
+                break
+            if result != 'Settings' or kids:
+                return False
+            next_view = tv_settings(token, family)
+            if next_view == 'files':
+                return True
+            if next_view == 'switch':
+                break
+
+
 def browse():
     global adult_session
     if 'controls' in args:
         from controls import controls
         controls()
         return False
+    if not args and not television():
+        return False
     family = profiles.profile(addon)
-    if family and not args:
-        profiles.lock()
-        item('Kids · Age ' + str(family['age']), home='kids')
-        item('Adults · Enter PIN', adults='1')
-        return True
     kids = args == {'home': 'kids'}
     if kids:
         if not family:
             return False
         profiles.lock()
-    elif family:
+    elif family and args:
         adult_session = profiles.session(family, dialog, args.get('session'))
         if not adult_session:
             return False

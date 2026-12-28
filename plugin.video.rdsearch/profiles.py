@@ -6,7 +6,7 @@ import re
 import secrets
 import time
 from urllib.parse import urlencode
-from urllib.request import urlopen
+from transport import open_url as urlopen
 
 import xbmcgui
 

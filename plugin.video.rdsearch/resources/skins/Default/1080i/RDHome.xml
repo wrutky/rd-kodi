@@ -12,115 +12,289 @@
       <texture background="false">rd-solid.png</texture>
     </control>
     <control type="image">
-      <left>820</left>
+      <left>320</left>
       <top>0</top>
-      <width>1100</width>
-      <height>450</height>
+      <width>1600</width>
+      <height>690</height>
       <aspectratio>scale</aspectratio>
-      <fadetime>180</fadetime>
+      <texture background="false">rd-hero.png</texture>
+    </control>
+    <control type="image">
+      <left>512</left>
+      <top>0</top>
+      <width>1408</width>
+      <height>737</height>
+      <aspectratio>scale</aspectratio>
+      <fadetime>280</fadetime>
       <texture background="true">$INFO[Container(100).ListItem.Art(fanart)]</texture>
     </control>
     <control type="image">
-      <left>820</left>
+      <left>0</left>
       <top>0</top>
-      <width>560</width>
-      <height>450</height>
+      <width>512</width>
+      <height>740</height>
+      <aspectratio>stretch</aspectratio>
+      <colordiffuse>FF0B0E16</colordiffuse>
+      <texture background="false">rd-solid.png</texture>
+    </control>
+    <control type="image">
+      <left>511</left>
+      <top>0</top>
+      <width>740</width>
+      <height>740</height>
       <aspectratio>stretch</aspectratio>
       <texture background="false">rd-left.png</texture>
     </control>
     <control type="image">
-      <left>815</left>
-      <top>208</top>
-      <width>1105</width>
-      <height>242</height>
+      <left>0</left>
+      <top>305</top>
+      <width>1920</width>
+      <height>375</height>
       <aspectratio>stretch</aspectratio>
-      <texture background="false">rd-bottom.png</texture>
+      <texture background="false">rd-fade.png</texture>
     </control>
-    <control type="label" id="10">
-      <left>70</left>
-      <top>20</top>
-      <width>900</width>
-      <height>42</height>
-      <font>font13</font>
-      <textcolor>FF54EACB</textcolor>
-      <label />
+    <control type="image">
+      <left>0</left>
+      <top>680</top>
+      <width>1920</width>
+      <height>400</height>
+      <aspectratio>stretch</aspectratio>
+      <colordiffuse>FF0B0E16</colordiffuse>
+      <texture background="false">rd-solid.png</texture>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>185</height>
+      <aspectratio>stretch</aspectratio>
+      <texture background="false">rd-top.png</texture>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>130</height>
+      <aspectratio>stretch</aspectratio>
+      <colordiffuse>7FFFFFFF</colordiffuse>
+      <texture background="false">rd-top.png</texture>
+    </control>
+    <control type="label">
+      <left>78</left>
+      <top>26</top>
+      <width>125</width>
+      <height>70</height>
+      <font>font60</font>
+      <textcolor>FFFF5148</textcolor>
+      <label>[B]RD[/B]</label>
       <aligny>center</aligny>
     </control>
     <control type="label">
-      <left>68</left>
-      <top>64</top>
-      <width>930</width>
-      <height>76</height>
-      <font>font45</font>
+      <left>183</left>
+      <top>34</top>
+      <width>170</width>
+      <height>57</height>
+      <font>font13</font>
+      <textcolor>FFF8FAFF</textcolor>
+      <label>[B]STREAM[/B]</label>
+      <aligny>center</aligny>
+    </control>
+    <control type="label" id="10">
+      <left>1610</left>
+      <top>32</top>
+      <width>220</width>
+      <height>58</height>
+      <font>font12</font>
+      <textcolor>FFF8FAFF</textcolor>
+      <label />
+      <aligny>center</aligny>
+      <align>right</align>
+    </control>
+    <control type="list" id="300">
+      <left>351</left>
+      <top>33</top>
+      <width>1246</width>
+      <height>57</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>120</scrolltime>
+      <onup>300</onup>
+      <ondown>300</ondown>
+      <onleft>300</onleft>
+      <onright>300</onright>
+      <itemlayout width="178" height="57">
+        <control type="label">
+          <left>5</left>
+          <top>0</top>
+          <width>168</width>
+          <height>53</height>
+          <font>font27</font>
+          <textcolor>FFD0D5E0</textcolor>
+          <label>[B]$INFO[ListItem.Label][/B]</label>
+          <aligny>center</aligny>
+          <align>center</align>
+        </control>
+      </itemlayout>
+      <focusedlayout width="178" height="57">
+        <control type="image">
+          <left>9</left>
+          <top>0</top>
+          <width>160</width>
+          <height>54</height>
+          <aspectratio>stretch</aspectratio>
+          <visible>Control.HasFocus(300)</visible>
+          <texture background="false">rd-tab.png</texture>
+        </control>
+        <control type="image">
+          <left>66</left>
+          <top>50</top>
+          <width>46</width>
+          <height>5</height>
+          <aspectratio>stretch</aspectratio>
+          <visible>!Control.HasFocus(300)</visible>
+          <colordiffuse>FFFF5148</colordiffuse>
+          <texture background="false">rd-solid.png</texture>
+        </control>
+        <control type="label">
+          <left>5</left>
+          <top>0</top>
+          <width>168</width>
+          <height>53</height>
+          <font>font27</font>
+          <textcolor>FFF8FAFF</textcolor>
+          <label>[B]$INFO[ListItem.Label][/B]</label>
+          <aligny>center</aligny>
+          <align>center</align>
+        </control>
+        <control type="label">
+          <left>5</left>
+          <top>0</top>
+          <width>168</width>
+          <height>53</height>
+          <font>font27</font>
+          <textcolor>FF080A10</textcolor>
+          <label>[B]$INFO[ListItem.Label][/B]</label>
+          <aligny>center</aligny>
+          <align>center</align>
+          <visible>Control.HasFocus(300)</visible>
+        </control>
+      </focusedlayout>
+    </control>
+    <control type="label">
+      <left>80</left>
+      <top>126</top>
+      <width>925</width>
+      <height>40</height>
+      <font>font12</font>
+      <textcolor>FFFF5148</textcolor>
+      <label>[B]$INFO[Container(100).ListItem.Property(availability)][/B]</label>
+      <aligny>center</aligny>
+    </control>
+    <control type="label">
+      <left>76</left>
+      <top>163</top>
+      <width>990</width>
+      <height>88</height>
+      <font>font60</font>
       <textcolor>FFF5F7FF</textcolor>
       <label>[B]$INFO[Container(100).ListItem.Label][/B]</label>
       <aligny>center</aligny>
       <scroll>true</scroll>
     </control>
     <control type="label">
-      <left>70</left>
-      <top>142</top>
+      <left>80</left>
+      <top>252</top>
       <width>940</width>
       <height>40</height>
-      <font>font13</font>
-      <textcolor>FFCDD8EB</textcolor>
+      <font>font27</font>
+      <textcolor>FFE3E7F1</textcolor>
       <label>$INFO[Container(100).ListItem.Property(details)]</label>
       <aligny>center</aligny>
     </control>
     <control type="textbox">
-      <left>70</left>
-      <top>190</top>
-      <width>855</width>
-      <height>96</height>
-      <font>font13</font>
-      <textcolor>FFF5F7FF</textcolor>
+      <left>80</left>
+      <top>306</top>
+      <width>875</width>
+      <height>115</height>
+      <font>font27</font>
+      <textcolor>FFD0D5E0</textcolor>
       <label>$INFO[Container(100).ListItem.Property(synopsis)]</label>
     </control>
+    <control type="image">
+      <left>78</left>
+      <top>427</top>
+      <width>236</width>
+      <height>64</height>
+      <aspectratio>stretch</aspectratio>
+      <texture background="false">rd-pill.png</texture>
+    </control>
     <control type="label">
-      <left>70</left>
-      <top>289</top>
-      <width>860</width>
-      <height>36</height>
+      <left>78</left>
+      <top>426</top>
+      <width>236</width>
+      <height>64</height>
+      <font>font27</font>
+      <textcolor>FF090B13</textcolor>
+      <label>[B]$INFO[Container(100).ListItem.Property(cta)][/B]</label>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="label">
+      <left>343</left>
+      <top>424</top>
+      <width>775</width>
+      <height>68</height>
       <font>font12</font>
-      <textcolor>FF54EACB</textcolor>
-      <label>[B]$INFO[Container(100).ListItem.Property(availability)][/B]</label>
+      <textcolor>FFD0D5E0</textcolor>
+      <label>$INFO[Window.Property(RD.Status)]</label>
       <aligny>center</aligny>
     </control>
     <control type="label" id="11">
-      <left>70</left>
-      <top>332</top>
-      <width>1350</width>
-      <height>48</height>
-      <font>font27</font>
-      <textcolor>FFFFFFFF</textcolor>
+      <left>79</left>
+      <top>520</top>
+      <width>1540</width>
+      <height>51</height>
+      <font>font32_title</font>
+      <textcolor>FFF8FAFF</textcolor>
       <label />
       <aligny>center</aligny>
     </control>
+    <control type="label">
+      <left>1585</left>
+      <top>521</top>
+      <width>256</width>
+      <height>51</height>
+      <font>font12</font>
+      <textcolor>FFD0D5E0</textcolor>
+      <label>$INFO[Container(100).CurrentItem]   /   $INFO[Container(100).NumItems]</label>
+      <aligny>center</aligny>
+      <align>right</align>
+    </control>
     <control type="list" id="100">
-      <left>62</left>
-      <top>382</top>
-      <width>1792</width>
-      <height>298</height>
+      <left>67</left>
+      <top>580</top>
+      <width>1785</width>
+      <height>356</height>
       <orientation>horizontal</orientation>
-      <scrolltime>180</scrolltime>
+      <scrolltime>163</scrolltime>
       <onup>100</onup>
       <ondown>100</ondown>
       <onleft>100</onleft>
       <onright>100</onright>
-      <itemlayout width="224" height="298">
+      <preloaditems>2</preloaditems>
+      <itemlayout width="255" height="356">
         <control type="image">
           <left>10</left>
-          <top>5</top>
-          <width>204</width>
-          <height>288</height>
+          <top>8</top>
+          <width>235</width>
+          <height>340</height>
           <aspectratio>stretch</aspectratio>
           <texture background="false">rd-card.png</texture>
         </control>
         <control type="label">
-          <left>21</left>
-          <top>59</top>
-          <width>182</width>
-          <height>135</height>
+          <left>22</left>
+          <top>80</top>
+          <width>211</width>
+          <height>164</height>
           <font>font14</font>
           <textcolor>FFF5F7FF</textcolor>
           <label>[B]$INFO[ListItem.Label][/B]</label>
@@ -130,36 +304,46 @@
         </control>
         <control type="image">
           <left>10</left>
-          <top>5</top>
-          <width>204</width>
-          <height>288</height>
+          <top>8</top>
+          <width>235</width>
+          <height>340</height>
           <aspectratio>scale</aspectratio>
-          <texture background="true">$INFO[ListItem.Art(poster)]</texture>
+          <texture background="true" diffuse="rd-mask.png">$INFO[ListItem.Art(poster)]</texture>
+        </control>
+        <control type="image">
+          <left>10</left>
+          <top>8</top>
+          <width>235</width>
+          <height>340</height>
+          <aspectratio>stretch</aspectratio>
+          <colordiffuse>20000000</colordiffuse>
+          <texture background="false">rd-mask.png</texture>
         </control>
       </itemlayout>
-      <focusedlayout width="224" height="298">
+      <focusedlayout width="255" height="356">
         <control type="image">
-          <left>5</left>
-          <top>0</top>
-          <width>214</width>
-          <height>298</height>
+          <left>3</left>
+          <top>1</top>
+          <width>249</width>
+          <height>354</height>
           <aspectratio>stretch</aspectratio>
-          <colordiffuse>FF54EACB</colordiffuse>
-          <texture background="false">rd-solid.png</texture>
+          <visible>Control.HasFocus(100)</visible>
+          <colordiffuse>FFF8FAFF</colordiffuse>
+          <texture background="false">rd-border.png</texture>
         </control>
         <control type="image">
           <left>10</left>
-          <top>5</top>
-          <width>204</width>
-          <height>288</height>
+          <top>8</top>
+          <width>235</width>
+          <height>340</height>
           <aspectratio>stretch</aspectratio>
           <texture background="false">rd-card.png</texture>
         </control>
         <control type="label">
-          <left>21</left>
-          <top>59</top>
-          <width>182</width>
-          <height>135</height>
+          <left>22</left>
+          <top>80</top>
+          <width>211</width>
+          <height>164</height>
           <font>font14</font>
           <textcolor>FFF5F7FF</textcolor>
           <label>[B]$INFO[ListItem.Label][/B]</label>
@@ -169,49 +353,50 @@
         </control>
         <control type="image">
           <left>10</left>
-          <top>5</top>
-          <width>204</width>
-          <height>288</height>
+          <top>8</top>
+          <width>235</width>
+          <height>340</height>
           <aspectratio>scale</aspectratio>
-          <texture background="true">$INFO[ListItem.Art(poster)]</texture>
+          <texture background="true" diffuse="rd-mask.png">$INFO[ListItem.Art(poster)]</texture>
         </control>
       </focusedlayout>
     </control>
     <control type="label" id="112">
-      <left>70</left>
-      <top>681</top>
-      <width>1350</width>
-      <height>48</height>
-      <font>font27</font>
-      <textcolor>FFFFFFFF</textcolor>
+      <left>79</left>
+      <top>962</top>
+      <width>1540</width>
+      <height>51</height>
+      <font>font32_title</font>
+      <textcolor>FFF8FAFF</textcolor>
       <label />
       <aligny>center</aligny>
     </control>
     <control type="list" id="200">
-      <left>62</left>
-      <top>731</top>
-      <width>1792</width>
-      <height>298</height>
+      <left>67</left>
+      <top>1022</top>
+      <width>1785</width>
+      <height>356</height>
       <orientation>horizontal</orientation>
-      <scrolltime>180</scrolltime>
-      <onup>100</onup>
-      <ondown>100</ondown>
+      <scrolltime>163</scrolltime>
+      <onup>200</onup>
+      <ondown>200</ondown>
       <onleft>200</onleft>
       <onright>200</onright>
-      <itemlayout width="224" height="298">
+      <preloaditems>2</preloaditems>
+      <itemlayout width="255" height="356">
         <control type="image">
           <left>10</left>
-          <top>5</top>
-          <width>204</width>
-          <height>288</height>
+          <top>8</top>
+          <width>235</width>
+          <height>340</height>
           <aspectratio>stretch</aspectratio>
           <texture background="false">rd-card.png</texture>
         </control>
         <control type="label">
-          <left>21</left>
-          <top>59</top>
-          <width>182</width>
-          <height>135</height>
+          <left>22</left>
+          <top>80</top>
+          <width>211</width>
+          <height>164</height>
           <font>font14</font>
           <textcolor>FFF5F7FF</textcolor>
           <label>[B]$INFO[ListItem.Label][/B]</label>
@@ -221,36 +406,46 @@
         </control>
         <control type="image">
           <left>10</left>
-          <top>5</top>
-          <width>204</width>
-          <height>288</height>
+          <top>8</top>
+          <width>235</width>
+          <height>340</height>
           <aspectratio>scale</aspectratio>
-          <texture background="true">$INFO[ListItem.Art(poster)]</texture>
+          <texture background="true" diffuse="rd-mask.png">$INFO[ListItem.Art(poster)]</texture>
+        </control>
+        <control type="image">
+          <left>10</left>
+          <top>8</top>
+          <width>235</width>
+          <height>340</height>
+          <aspectratio>stretch</aspectratio>
+          <colordiffuse>20000000</colordiffuse>
+          <texture background="false">rd-mask.png</texture>
         </control>
       </itemlayout>
-      <focusedlayout width="224" height="298">
+      <focusedlayout width="255" height="356">
         <control type="image">
-          <left>5</left>
-          <top>0</top>
-          <width>214</width>
-          <height>298</height>
+          <left>3</left>
+          <top>1</top>
+          <width>249</width>
+          <height>354</height>
           <aspectratio>stretch</aspectratio>
-          <colordiffuse>FF54EACB</colordiffuse>
-          <texture background="false">rd-solid.png</texture>
+          <visible>Control.HasFocus(200)</visible>
+          <colordiffuse>FFF8FAFF</colordiffuse>
+          <texture background="false">rd-border.png</texture>
         </control>
         <control type="image">
           <left>10</left>
-          <top>5</top>
-          <width>204</width>
-          <height>288</height>
+          <top>8</top>
+          <width>235</width>
+          <height>340</height>
           <aspectratio>stretch</aspectratio>
           <texture background="false">rd-card.png</texture>
         </control>
         <control type="label">
-          <left>21</left>
-          <top>59</top>
-          <width>182</width>
-          <height>135</height>
+          <left>22</left>
+          <top>80</top>
+          <width>211</width>
+          <height>164</height>
           <font>font14</font>
           <textcolor>FFF5F7FF</textcolor>
           <label>[B]$INFO[ListItem.Label][/B]</label>
@@ -260,24 +455,13 @@
         </control>
         <control type="image">
           <left>10</left>
-          <top>5</top>
-          <width>204</width>
-          <height>288</height>
+          <top>8</top>
+          <width>235</width>
+          <height>340</height>
           <aspectratio>scale</aspectratio>
-          <texture background="true">$INFO[ListItem.Art(poster)]</texture>
+          <texture background="true" diffuse="rd-mask.png">$INFO[ListItem.Art(poster)]</texture>
         </control>
       </focusedlayout>
-    </control>
-    <control type="label">
-      <left>72</left>
-      <top>1033</top>
-      <width>1770</width>
-      <height>40</height>
-      <font>font12</font>
-      <textcolor>FFAAB6CB</textcolor>
-      <label>Left / Right    Browse          Up / Down    Collections          OK    Select          Back    Exit</label>
-      <aligny>center</aligny>
-      <align>center</align>
     </control>
   </controls>
 </window>

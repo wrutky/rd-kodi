@@ -3,8 +3,9 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException
 import json
+import os
 import re
-from urllib.request import urlopen
+from transport import open_url as urlopen
 
 import xbmc
 
@@ -59,8 +60,37 @@ def public_catalog(kind):
                 continue
             items.append(metadata_card(row))
         return items
-    except (OSError, HTTPException, KeyError, TypeError, AttributeError, ValueError):
+    except (OSError, HTTPException, KeyError, TypeError, AttributeError, ValueError) as err:
+        xbmc.log('RD catalog ' + kind + ' failed: ' + str(err)[:160], xbmc.LOGWARNING)
         return []
+
+
+def catalog_rows(kind, warnings):
+    """Persist only public metadata; never store the user's matches or play links."""
+    rows = public_catalog(kind)
+    try:
+        import xbmcvfs
+        folder = xbmcvfs.translatePath('special://profile/addon_data/plugin.video.rdsearch/')
+        path = os.path.join(folder, 'chart-' + kind + '.json')
+        if rows:
+            os.makedirs(folder, exist_ok=True)
+            with open(path + '.tmp', 'w', encoding='utf-8') as file:
+                json.dump(rows, file, default=list)
+            os.replace(path + '.tmp', path)
+        else:
+            with open(path, encoding='utf-8') as file:
+                rows = [card(**{k: row[k] for k in ('kind', 'name', 'year', 'poster', 'background',
+                                                   'plot', 'genres', 'rating')}) for row in json.load(file)]
+            if rows:
+                warnings.append('Using saved charts')
+    except (ImportError, OSError, TypeError, KeyError, ValueError):
+        pass
+    if not rows:
+        warnings.append('Using offline picks')
+        with open(os.path.join(os.path.dirname(__file__), 'resources', 'picks.json'), encoding='utf-8') as file:
+            rows = [metadata_card(row) for row in json.load(file)[kind]]
+        return ('Movie picks' if kind == 'movie' else 'TV picks'), rows
+    return ('Popular movies' if kind == 'movie' else 'Popular TV shows'), rows
 
 
 def local_catalog(kind):
@@ -174,24 +204,26 @@ def shelves(token, discover, online, family=None):
         cards = []
         index = index_cards(library)
         with ThreadPoolExecutor(max_workers=2) as pool:
-            for kind, results in zip(('movie', 'series'), pool.map(public_catalog, ('movie', 'series'))):
-                if not results:
-                    warnings.append('Cinemeta ' + kind + ' catalog unavailable')
+            charts = [pool.submit(catalog_rows, kind, warnings) for kind in ('movie', 'series')]
+            for future in charts:
+                heading, results = future.result()
                 for entry in results:
-                    match = find(index, kind, entry['name'], entry['year'])
+                    match = find(index, entry['kind'], entry['name'], entry['year'])
                     if match:
                         entry['sources'] = match['sources']
                         entry['qualities'] = match['qualities']
                         enrich(entry, match)
-                groups.append(('Popular movies' if kind == 'movie' else 'Popular TV shows', results))
+                        enrich(match, entry)
+                groups.append((heading, results))
                 cards.extend(results)
         groups.append(('Also in my library', [c for c in cards if c['sources']]))
         groups.append(('Rated 8 and above', [c for c in cards if re.fullmatch(r'(?:[89]|10)(?:\.\d+)?', c['rating'])]))
-    else:
-        cards = library
+    if not discover or discover == 'home':
+        if not discover:
+            cards = library
         if online:
             # Limit private title searches to recent items without local art.
-            missing = [c for c in recent if not c['poster']][:16]
+            missing = [c for c in recent if not c['poster']][:4 if discover else 16]
             queries = [(c['kind'], c['name'], c['year']) for c in missing]
             with ThreadPoolExecutor(max_workers=4) as pool:
                 for entry, result in zip(missing, pool.map(online_metadata, queries)):
@@ -199,9 +231,12 @@ def shelves(token, discover, online, family=None):
                         enrich(entry, metadata_card(result))
         if not family:
             groups.append(('Recently added on Real-Debrid', recent[:40]))
-        groups.append(('My movies', [c for c in cards if c['kind'] == 'movie']))
-        groups.append(('My TV shows', [c for c in cards if c['kind'] == 'series']))
-        groups.append(('4K & above', [c for c in cards if c['qualities'] & {'2160p', '4320p'}]))
+        groups.append(('My movies', [c for c in library if c['kind'] == 'movie']))
+        groups.append(('My TV shows', [c for c in library if c['kind'] == 'series']))
+        groups.append(('4K & above', [c for c in library if c['qualities'] & {'2160p', '4320p'}]))
+    if discover == 'home':
+        matched = {id(c['sources']) for c in cards if c['sources']}
+        cards.extend(c for c in library if id(c['sources']) not in matched)
     for heading, tags in GENRES:
         groups.append((heading, [c for c in cards if tags.intersection(g.casefold() for g in c['genres'])]))
-    return [(heading, items) for heading, items in groups if items], warnings
+    return [(heading, items) for heading, items in groups if items], list(dict.fromkeys(warnings))

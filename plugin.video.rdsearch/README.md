@@ -1,15 +1,15 @@
-# RD Library Search 1.5.0
+# RD Library Search 1.6.0
 
 Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open it under **Video add-ons**. This build targets Kodi 19 and later with the default Estuary fonts. Other skins may render text differently.
 
 ## Browse
 
-* **My Library** combines Kodi library movies and TV shows with completed Real-Debrid torrents and download history. Use **Sign in to Real-Debrid** and follow the device code instructions to include your account. Real-Debrid is optional for local titles.
-* **Discover** loads Cinemeta's public movie and series charts. It compares title, type and year with your library on your device. A title marked **Catalog only** opens its description. A match opens available playback choices. Matching depends on filenames and tags and can be inaccurate. Availability of a download link can change.
-* Press **Left / Right** to browse the current row, **Up / Down** to change rows, **OK** to choose, and **Back** to exit. You can also use Kodi's playback menu for subtitles and audio.
+* **Library** combines Kodi library movies and TV shows with completed Real-Debrid torrents and download history. Use **Settings → Sign in to Real-Debrid** and follow the device code instructions to include your account. Real-Debrid is optional for local titles.
+* **Home** loads Cinemeta's public movie and series charts alongside library rows. If a chart is unavailable, the add-on uses the last saved public chart or a small bundled selection. Remote artwork may be unavailable offline. It compares title, type and year with your library on your device. A title marked **Catalog only** opens its description. A match opens available playback choices. Matching depends on filenames and tags and can be inaccurate. Availability of a download link can change.
+* Press **Up** on the first row for the navigation bar. Press **Left / Right** to browse the current row, **Up / Down** to change rows, **OK** to choose, and **Back** to exit. You can also use Kodi's playback menu for subtitles and audio.
 * Only nonempty collections appear. Genre rows depend on metadata. The 4K row uses resolution tags on Real-Debrid filenames. The **Rated 8 and above** collection uses IMDb scores for popularity browsing, with no role in parental controls.
-* **Online posters** is optional. When enabled the add-on sends titles inferred from filenames to Cinemeta. Kodi loads remote artwork from MetaHub or TMDB. The library view requests missing metadata for up to 16 recent items per visit. Searches use 24 results per page with online posters enabled. Library files with no artwork show text in the poster browser.
-* **Search completed torrents** and **Search download history** retain the resolution and size filters. Torrent sizes cover the entire torrent. Download sizes refer to individual files.
+* **Online posters** is optional. When enabled the add-on sends titles inferred from filenames to Cinemeta. Kodi loads remote artwork from MetaHub or TMDB. Home requests missing metadata for up to four recent items per visit. The separate library view in the file browser can request up to 16. Public chart artwork is independent of that setting. Searches use 24 results per page with online posters enabled. Library files with no artwork show text in the poster browser.
+* **Search** finds titles in the displayed collections. For file filters, open **Settings → File browser**. **Search completed torrents** and **Search download history** retain the resolution and size filters. Torrent sizes cover the entire torrent. Download sizes refer to individual files.
 
 ## Seasons and episodes
 
@@ -21,9 +21,9 @@ Real-Debrid searches sort matching episodes within each show before pagination. 
 
 ## Set up Adults and Kids
 
-1. Open **Set up Adults and Kids profiles**. Enter and confirm a 4–8 digit PIN, then select the child's age. Protect the PIN and the Kodi profile directory. There is one shared Kids profile and one Adults profile.
-2. In **Adults**, search your Real-Debrid downloads or open a torrent and highlight a playable file. Long-press **OK**, press **C** or right-click. Choose **Set Kids age for this file**. Check the actual content before approving it. Set the minimum age or confirm the OMDb title and rating. Each approval covers just that individual file. Use **Manage profiles** to remove approvals or change the age later.
-3. Choose **Lock and switch profiles** before handing over the remote. Entering Kids or returning to the profile picker clears the adult session. Adult links require another PIN after 10 minutes. This expiry does not close an already open screen or stop playback.
+1. Open **Settings → Set up Adults and Kids profiles**. Enter and confirm a 4–8 digit PIN, then select the child's age. Protect the PIN and the Kodi profile directory. There is one shared Kids profile and one Adults profile.
+2. In **Adults → Settings → File browser**, search your Real-Debrid downloads or open a torrent and highlight a playable file. Long-press **OK**, press **C** or right-click. Choose **Set Kids age for this file**. Check the actual content before approving it. Set the minimum age or confirm the OMDb title and rating. Each approval covers just that individual file. Use **Manage profiles** to remove approvals or change the age later.
+3. Choose **Profiles** on the home screen or **Lock and switch profiles** in the file browser before handing over the remote. Entering Kids or returning to the profile picker clears the adult session. Adult links require another PIN after 10 minutes. This expiry does not close an already open screen or stop playback.
 4. Kids shows Kodi titles with supported US content ratings and individually approved files at or below the selected age. Unrecognized or missing Kodi ratings are hidden. For TV shows, Kodi's series rating applies to all episodes. The add-on relies on the accuracy of the Kodi library's metadata and your file approvals.
 5. The PIN only covers this add-on. Use Kodi profiles and Kodi's master lock to restrict other menus, settings, files and add-ons. Kodi settings hold API credentials locally. The add-on saves the PIN as a salted hash. Protect your device and backups.
 
@@ -39,4 +39,4 @@ Real-Debrid searches sort matching episodes within each show before pagination. 
 
 These thresholds are app defaults. The age of 10 for PG and TV-PG is a household guidance choice. More restrictive and unknown certifications do not qualify automatically. An adult can assign an individual file a minimum age after reviewing it.
 
-**Optional public lookup.** Get an API key from https://www.omdbapi.com/apikey.aspx and enter it under **Adults → Manage profiles → OMDb rating key**. When approving a file, confirm that you want to send the inferred title, type and year to OMDb. Check the returned title before approving. No Real-Debrid credentials are sent to OMDb or Cinemeta. Kodi's own rating metadata and manual parent ratings work without an OMDb key.
+**Optional public lookup.** Get an API key from https://www.omdbapi.com/apikey.aspx and enter it under **Adults → Settings → Manage profiles → OMDb rating key**. When approving a file, confirm that you want to send the inferred title, type and year to OMDb. Check the returned title before approving. No Real-Debrid credentials are sent to OMDb or Cinemeta. Kodi's own rating metadata and manual parent ratings work without an OMDb key.

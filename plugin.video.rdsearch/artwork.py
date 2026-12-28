@@ -5,7 +5,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException
 from urllib.parse import quote
-from urllib.request import urlopen
+from transport import open_url as urlopen
 
 import xbmc
 

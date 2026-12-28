@@ -1,5 +1,8 @@
 """Remote-friendly Kodi dialog for the library and discovery shelves."""
 import xbmc
+from television import TVDialog
+import profiles
+from artwork import key
 import xbmcgui
 
 from catalog import rpc, shelves
@@ -20,31 +23,128 @@ def details(entry):
 
 def poster_item(entry):
     item = xbmcgui.ListItem(label=entry['name'])
-    item.setArt({'poster': entry['poster'], 'fanart': entry['background'] or entry['poster']})
+    item.setArt({'poster': entry['poster'], 'fanart': entry['background']})
     item.setProperty('details', details(entry))
-    item.setProperty('synopsis', entry['plot'][:225])
-    item.setProperty('availability', 'IN MY LIBRARY' if entry['sources'] else 'CATALOG ONLY')
+    plot = entry['plot'] or ('Choose this title to see available files.' if entry['sources'] else
+                            'No matching copy in your library. Select for details.')
+    if len(plot) > 132:
+        plot = plot[:129].rsplit(' ', 1)[0].rstrip('.,') + '…'
+    item.setProperty('synopsis', plot)
+    item.setProperty('availability', 'IN MY LIBRARY' if entry['sources'] else 'DISCOVER   /   CATALOG ONLY')
+    item.setProperty('cta', ('Episodes' if entry['kind'] == 'series' else 'Watch') if entry['sources'] else 'More info')
     return item
 
 
+class Picker(xbmcgui.WindowXMLDialog):
+    selected = None
+
+    def onInit(self):
+        self.setProperty('RD.Age', 'Age ' + str(self.age))
+        self.setFocusId(501)
+
+    def onClick(self, control_id):
+        if control_id in (501, 502):
+            self.selected = 'kids' if control_id == 501 else 'adults'
+            self.close()
+
+    def onAction(self, action):
+        if action.getId() in (10, 92, 110):
+            self.close()
+
+
+def pick_profile(addon, family):
+    profiles.lock()
+    window = Picker('RDProfiles.xml', addon.getAddonInfo('path'), 'Default', '1080i')
+    window.age = family['age']
+    window.doModal()
+    result = window.selected
+    del window
+    return result
+
+
+def filtered(groups, kind):
+    result = []
+    for heading, items in groups:
+        rows = [c for c in items if c['kind'] == kind]
+        if rows:
+            result.append((heading, rows))
+    return result
+
+
+def search_titles(groups, query):
+    seen, hits = set(), []
+    for _, entries in groups:
+        for entry in entries:
+            identity = (entry['kind'], key(entry['name']), entry['year'])
+            if identity not in seen and key(query) in identity[1]:
+                seen.add(identity)
+                hits.append(entry)
+    return hits
+
+
 class Home(xbmcgui.WindowXMLDialog):
+    kids = False
+    status = ''
+    menu = None
+    chosen = None
+    tab = 0
+
     def onInit(self):
         self.row = 0
         self.positions = {}
         self.chosen = None
-        self.getControl(10).setLabel('RD    /    ' + self.heading)
+        self.all_groups = self.groups
+        self.tabs = ['Home', 'Movies', 'TV shows', 'Library', 'Search', 'Settings', 'Profiles']
+        if self.kids:
+            self.tabs = ['Home', 'Movies', 'TV shows', 'Search', 'Profiles']
+        nav = self.getControl(300)
+        nav.reset()
+        nav.addItems([xbmcgui.ListItem(label=name) for name in self.tabs])
+        self.setProperty('RD.Status', self.status)
+        self.getControl(10).setLabel(self.heading)
+        self.render()
+
+    def navigate(self):
+        dialog = xbmcgui.Dialog()
+        index = self.getControl(300).getSelectedPosition()
+        if index < 0:
+            return
+        tab = self.tabs[index]
+        groups = self.all_groups
+        if tab in ('Settings', 'Profiles'):
+            self.menu = tab
+            self.close()
+            return
+        if tab in ('Movies', 'TV shows'):
+            groups = filtered(groups, 'movie' if tab == 'Movies' else 'series')
+        if tab == 'Library':
+            groups = [(h, rows) for h, rows in groups if h.startswith(('My ', 'Recently ', '4K'))]
+        if tab == 'Search':
+            query = dialog.input('Search titles in your library and featured rows').strip()
+            if not query:
+                return
+            hits = search_titles(groups, query)
+            groups = [('Results for “' + query + '”', hits)] if hits else []
+        if not groups:
+            dialog.notification('RD Stream', 'No matching titles' if tab != 'Library' else
+                                'Library empty. Connect Real-Debrid in Settings or add Kodi titles.')
+            return
+        self.tab = index
+        self.groups = groups
+        self.row = 0
+        self.positions = {}
         self.render()
 
     def render(self):
         heading, cards = self.groups[self.row]
-        self.getControl(11).setLabel('{}   ·   {} / {}'.format(heading, self.row + 1, len(self.groups)))
+        self.getControl(11).setLabel('[B]' + heading + '[/B]')
         self.fill(100, cards, self.positions.get(self.row, 0))
         more = self.row + 1 < len(self.groups)
         self.getControl(112).setVisible(more)
         self.getControl(200).setVisible(more)
         if more:
             heading, cards = self.groups[self.row + 1]
-            self.getControl(112).setLabel(heading)
+            self.getControl(112).setLabel('[B]' + heading + '[/B]')
             self.fill(200, cards, self.positions.get(self.row + 1, 0))
         self.setFocusId(100)
 
@@ -63,16 +163,36 @@ class Home(xbmcgui.WindowXMLDialog):
 
     def onAction(self, action):
         button = action.getId()
-        if button in (10, 92, 110):  # previous menu, back, right-click
-            self.close()
-        elif button in (3, 104):  # up, mouse wheel up
-            self.move(-1)
+        navigation = self.getFocusId() == 300
+        if button in (10, 92, 110):
+            if navigation:
+                self.getControl(300).selectItem(self.tab)
+                self.setFocusId(100)
+            elif self.tab or self.row:
+                self.getControl(300).selectItem(0)
+                self.tab, self.row, self.positions = 0, 0, {}
+                self.groups = self.all_groups
+                self.render()
+            else:
+                self.close()
+        elif button in (3, 104) and not navigation:
+            if self.row == 0:
+                self.setFocusId(300)
+            else:
+                self.move(-1)
         elif button in (4, 105):
-            self.move(1)
+            if navigation:
+                self.getControl(300).selectItem(self.tab)
+                self.setFocusId(100)
+            else:
+                self.move(1)
         elif button in (5, 6):
             self.move(-2 if button == 5 else 2)
 
     def onClick(self, control_id):
+        if control_id == 300:
+            self.navigate()
+            return
         if control_id not in (100, 200):
             return
         index = self.getControl(control_id).getSelectedPosition()
@@ -81,8 +201,8 @@ class Home(xbmcgui.WindowXMLDialog):
             return
         entry = self.groups[row][1][index]
         if not entry['sources']:
-            xbmcgui.Dialog().ok(entry['name'], (entry['plot'] or details(entry)) +
-                                '[CR][CR]No matching title found in Kodi or Real-Debrid.')
+            TVDialog(entry['poster']).select(entry['name'], ['Back to browsing'], details(entry),
+                (entry['plot'][:530] or '') + '[CR][CR]Catalog only. No matching copy in Kodi or Real-Debrid.')
             return
         try:
             selection = self.choose(entry)
@@ -143,7 +263,7 @@ class Home(xbmcgui.WindowXMLDialog):
             return {'play': identifier, 'file': str(files[index]['id'])}
 
     def choose(self, entry):
-        dialog = xbmcgui.Dialog()
+        dialog = TVDialog(entry['poster'])
         if entry['kind'] == 'series':
             return self.series(entry, dialog)
         choices = entry['sources']
@@ -164,24 +284,25 @@ def open_home(addon, token, discover, online, get_files, resolve, family=None):
     groups, warnings = shelves(token, discover, online, family)
     dialog = xbmcgui.Dialog()
     if not groups and family:
-        dialog.ok('Kids', 'No titles available for this age. An adult can approve individual files from search results.')
-        return
+        TVDialog().ok('Kids', 'No titles available for this age. An adult can approve individual files in the File browser under Settings.')
+        return 'Profiles'
     if not groups:
         dialog.ok('RD Library Search', '[CR]'.join(warnings) or
                   'Sign in to Real-Debrid or add movies and shows to Kodi. You can also open Discover.')
         return
-    if warnings:
-        dialog.notification('RD Library Search', ' · '.join(warnings))
     window = Home('RDHome.xml', addon.getAddonInfo('path'), 'Default', '1080i')
     window.groups = groups
-    window.heading = ('KIDS   •   AGE ' + str(family['age']) if family else
-                      'DISCOVER' if discover else 'MY LIBRARY')
+    window.heading = ('Kids   /   Age ' + str(family['age']) if family else
+                      'My account' if token else 'Guest')
+    window.kids = bool(family)
+    window.status = '   ·   '.join(warnings) if warnings else ''
     window.get_files = get_files
     window.doModal()
-    chosen = window.chosen
+    chosen, menu = window.chosen, window.menu
     del window
     if chosen:
         if 'play' in chosen:
             xbmc.Player().play(resolve(chosen))
         else:
             rpc('Player.Open', item=chosen)
+    return menu

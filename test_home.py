@@ -16,7 +16,7 @@ import profiles
 import library
 
 skin = ET.parse('plugin.video.rdsearch/resources/skins/Default/1080i/RDHome.xml')
-assert {int(node.get('id')) for node in skin.findall('.//control[@id]')} == {10,11,112,100,200}
+assert {int(node.get('id')) for node in skin.findall('.//control[@id]')} == {10,11,112,100,200,300}
 dialog = gui.Dialog.return_value
 addon = addon_module.Addon.return_value
 prefs = {'token':'test'}
@@ -81,9 +81,10 @@ with patch.object(catalog,'rpc',side_effect=local), patch.object(catalog,'record
     panel=home.Home()
     panel.heading='KIDS'
     panel.groups=kids
-    controls={n:MagicMock() for n in (10,11,112,100,200)}
+    controls={n:MagicMock() for n in (10,11,112,100,200,300)}
     panel.getControl=controls.__getitem__
     panel.setFocusId=MagicMock()
+    panel.setProperty=MagicMock()
     panel.close=MagicMock()
     controls[100].getSelectedPosition.return_value=0
     panel.onInit()
@@ -103,8 +104,9 @@ def run(query):
 
 dialog.input.side_effect = ['0000','0000','0000']
 with patch.object(library,'api',side_effect=AssertionError), patch.object(home,'open_home') as opened:
-    run('')
-    assert plugin.addDirectoryItem.call_count == 2
+    with patch.object(home,'pick_profile',return_value=None):
+        run('')
+    assert plugin.addDirectoryItem.call_count == 0
     for query in ['?play=A&file=3','?home=kids&source=downloads','?source=torrents']:
         assert not run(query)['success']
     opened.assert_not_called()
@@ -118,3 +120,26 @@ with patch.object(library,'api',return_value=[dict(id='D',filename='Other.mkv',d
     except RuntimeError:
         pass
 print('Protected direct routes, Kids routing and changed-file rejection passed')
+
+# Public charts survive an outage and never persist library matches.
+import tempfile
+with tempfile.TemporaryDirectory() as folder, patch.dict(sys.modules, xbmcvfs=MagicMock()):
+    sys.modules['xbmcvfs'].translatePath.return_value = folder
+    with patch.object(catalog, 'urlopen', side_effect=OSError('offline')):
+        warnings = []
+        heading, picks = catalog.catalog_rows('movie', warnings)
+        assert picks and heading == 'Movie picks' and warnings == ['Using offline picks']
+    with patch.object(catalog, 'rpc', side_effect=local), patch.object(catalog,'public_catalog',
+            side_effect=lambda kind: [catalog.card(kind, 'Pip', '2020')]):
+        groups, warnings = catalog.shelves(None, 'home', False)
+        assert dict(groups)['Popular movies'][0]['sources'] and not warnings
+    with patch.object(catalog, 'public_catalog', return_value=[]):
+        heading, cached = catalog.catalog_rows('movie', warnings)
+        assert warnings == ['Using saved charts'] and cached[0]['name'] == 'Pip'
+        assert cached[0]['sources'] == [] and isinstance(cached[0]['qualities'], set)
+        with open(folder + '/chart-series.json', 'w') as f:
+            f.write('{')
+        warnings = []
+        heading, picks = catalog.catalog_rows('series', warnings)
+        assert picks and heading == 'TV picks' and warnings == ['Using offline picks']
+print('Offline picks, damaged cache recovery and private source isolation passed')

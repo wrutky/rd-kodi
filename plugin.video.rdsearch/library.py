@@ -1,7 +1,8 @@
 import json
 import re
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from transport import open_url as urlopen
 from urllib.error import HTTPError
 
 LEVELS = ['Any', '2160p', '1080p', '720p', '480p', '576p', '4320p', 'Unknown']

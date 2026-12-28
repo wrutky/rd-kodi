@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window>
+  <defaultcontrol always="true">710</defaultcontrol>
+  <controls>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <aspectratio>scale</aspectratio>
+      <texture background="false">rd-hero.png</texture>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <aspectratio>stretch</aspectratio>
+      <colordiffuse>85070B15</colordiffuse>
+      <texture background="false">rd-solid.png</texture>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <aspectratio>stretch</aspectratio>
+      <texture background="false">rd-left.png</texture>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>555</top>
+      <width>1920</width>
+      <height>525</height>
+      <aspectratio>stretch</aspectratio>
+      <texture background="false">rd-fade.png</texture>
+    </control>
+    <control type="label">
+      <left>78</left>
+      <top>26</top>
+      <width>125</width>
+      <height>70</height>
+      <font>font60</font>
+      <textcolor>FFFF5148</textcolor>
+      <label>[B]RD[/B]</label>
+      <aligny>center</aligny>
+    </control>
+    <control type="label">
+      <left>183</left>
+      <top>34</top>
+      <width>170</width>
+      <height>57</height>
+      <font>font13</font>
+      <textcolor>FFF8FAFF</textcolor>
+      <label>[B]STREAM[/B]</label>
+      <aligny>center</aligny>
+    </control>
+    <control type="label">
+      <left>80</left>
+      <top>150</top>
+      <width>1150</width>
+      <height>80</height>
+      <font>font45</font>
+      <textcolor>FFF8FAFF</textcolor>
+      <label>[B]$INFO[Window.Property(RD.Caption)][/B]</label>
+      <aligny>center</aligny>
+      <scroll>true</scroll>
+    </control>
+    <control type="label">
+      <left>80</left>
+      <top>238</top>
+      <width>910</width>
+      <height>45</height>
+      <font>font27</font>
+      <textcolor>FFFF5148</textcolor>
+      <label>[B]$INFO[Window.Property(RD.Meta)][/B]</label>
+      <aligny>center</aligny>
+    </control>
+    <control type="textbox">
+      <left>80</left>
+      <top>312</top>
+      <width>802</width>
+      <height>535</height>
+      <font>font13</font>
+      <textcolor>FFF8FAFF</textcolor>
+      <label>$INFO[Window.Property(RD.Description)]</label>
+    </control>
+    <control type="image">
+      <left>1080</left>
+      <top>120</top>
+      <width>560</width>
+      <height>810</height>
+      <aspectratio>keep</aspectratio>
+      <texture background="true">$INFO[Window.Property(RD.Poster)]</texture>
+    </control>
+    <control type="list" id="710">
+      <left>80</left>
+      <top>290</top>
+      <width>880</width>
+      <height>640</height>
+      <orientation>vertical</orientation>
+      <onup>710</onup>
+      <ondown>710</ondown>
+      <scrolltime>110</scrolltime>
+      <itemlayout width="880" height="80">
+        <control type="image">
+          <left>0</left>
+          <top>1</top>
+          <width>878</width>
+          <height>70</height>
+          <aspectratio>stretch</aspectratio>
+          <colordiffuse>DD19202E</colordiffuse>
+          <texture background="false">rd-border.png</texture>
+        </control>
+        <control type="label">
+          <left>30</left>
+          <top>1</top>
+          <width>817</width>
+          <height>70</height>
+          <font>font13</font>
+          <textcolor>FFF8FAFF</textcolor>
+          <label>$INFO[ListItem.Label]</label>
+          <aligny>center</aligny>
+          <scroll>false</scroll>
+        </control>
+      </itemlayout>
+      <focusedlayout width="880" height="80">
+        <control type="image">
+          <left>0</left>
+          <top>1</top>
+          <width>878</width>
+          <height>70</height>
+          <aspectratio>stretch</aspectratio>
+          <colordiffuse>FFF5F6F9</colordiffuse>
+          <texture background="false">rd-border.png</texture>
+        </control>
+        <control type="label">
+          <left>30</left>
+          <top>1</top>
+          <width>817</width>
+          <height>70</height>
+          <font>font13</font>
+          <textcolor>FF0A0E16</textcolor>
+          <label>$INFO[ListItem.Label]</label>
+          <aligny>center</aligny>
+          <scroll>true</scroll>
+        </control>
+      </focusedlayout>
+    </control>
+    <control type="label">
+      <left>80</left>
+      <top>967</top>
+      <width>1020</width>
+      <height>48</height>
+      <font>font12</font>
+      <textcolor>FFD0D5E0</textcolor>
+      <label>OK   Select       /       Back   Return</label>
+      <aligny>center</aligny>
+    </control>
+  </controls>
+</window>

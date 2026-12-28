@@ -38,6 +38,7 @@ assert sorted(['extra10.mkv','extra2.mkv'],key=order)==['extra2.mkv','extra10.mk
 print('Filenames, ranges, path context and specials passed')
 
 dialog=gui.Dialog.return_value
+home.TVDialog=MagicMock(return_value=dialog)
 panel=home.Home()
 show=catalog.card('series','Lake')
 show['sources']=[

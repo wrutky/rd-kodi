@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window>
+  <defaultcontrol always="true">501</defaultcontrol>
+  <controls>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <aspectratio>scale</aspectratio>
+      <texture background="false">rd-hero.png</texture>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <aspectratio>stretch</aspectratio>
+      <colordiffuse>AD070B15</colordiffuse>
+      <texture background="false">rd-solid.png</texture>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>384</top>
+      <width>1920</width>
+      <height>696</height>
+      <aspectratio>stretch</aspectratio>
+      <texture background="false">rd-fade.png</texture>
+    </control>
+    <control type="label">
+      <left>78</left>
+      <top>26</top>
+      <width>125</width>
+      <height>70</height>
+      <font>font60</font>
+      <textcolor>FFFF5148</textcolor>
+      <label>[B]RD[/B]</label>
+      <aligny>center</aligny>
+    </control>
+    <control type="label">
+      <left>183</left>
+      <top>34</top>
+      <width>170</width>
+      <height>57</height>
+      <font>font13</font>
+      <textcolor>FFF8FAFF</textcolor>
+      <label>[B]STREAM[/B]</label>
+      <aligny>center</aligny>
+    </control>
+    <control type="label">
+      <left>0</left>
+      <top>244</top>
+      <width>1920</width>
+      <height>100</height>
+      <font>font60</font>
+      <textcolor>FFF8FAFF</textcolor>
+      <label>[B]Who's watching?[/B]</label>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="image">
+      <left>596</left>
+      <top>426</top>
+      <width>298</width>
+      <height>298</height>
+      <aspectratio>stretch</aspectratio>
+      <visible>Control.HasFocus(501)</visible>
+      <colordiffuse>FFF8FAFF</colordiffuse>
+      <texture background="false">rd-border.png</texture>
+    </control>
+    <control type="image">
+      <left>605</left>
+      <top>435</top>
+      <width>280</width>
+      <height>280</height>
+      <aspectratio>stretch</aspectratio>
+      <colordiffuse>FF0B0E16</colordiffuse>
+      <texture background="false">rd-border.png</texture>
+    </control>
+    <control type="image">
+      <left>605</left>
+      <top>435</top>
+      <width>280</width>
+      <height>280</height>
+      <aspectratio>stretch</aspectratio>
+      <texture background="false">rd-kids.png</texture>
+    </control>
+    <control type="label">
+      <left>580</left>
+      <top>734</top>
+      <width>330</width>
+      <height>64</height>
+      <font>font37</font>
+      <textcolor>FFF8FAFF</textcolor>
+      <label>[B]Kids[/B]</label>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="label">
+      <left>570</left>
+      <top>799</top>
+      <width>350</width>
+      <height>48</height>
+      <font>font27</font>
+      <textcolor>FFD0D5E0</textcolor>
+      <label>$INFO[Window.Property(RD.Age)]</label>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="button" id="501">
+      <left>605</left>
+      <top>435</top>
+      <width>280</width>
+      <height>280</height>
+      <texturefocus>-</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onleft>502</onleft>
+      <onright>502</onright>
+      <label> </label>
+    </control>
+    <control type="image">
+      <left>1026</left>
+      <top>426</top>
+      <width>298</width>
+      <height>298</height>
+      <aspectratio>stretch</aspectratio>
+      <visible>Control.HasFocus(502)</visible>
+      <colordiffuse>FFF8FAFF</colordiffuse>
+      <texture background="false">rd-border.png</texture>
+    </control>
+    <control type="image">
+      <left>1035</left>
+      <top>435</top>
+      <width>280</width>
+      <height>280</height>
+      <aspectratio>stretch</aspectratio>
+      <colordiffuse>FF0B0E16</colordiffuse>
+      <texture background="false">rd-border.png</texture>
+    </control>
+    <control type="image">
+      <left>1035</left>
+      <top>435</top>
+      <width>280</width>
+      <height>280</height>
+      <aspectratio>stretch</aspectratio>
+      <texture background="false">rd-adults.png</texture>
+    </control>
+    <control type="label">
+      <left>1010</left>
+      <top>734</top>
+      <width>330</width>
+      <height>64</height>
+      <font>font37</font>
+      <textcolor>FFF8FAFF</textcolor>
+      <label>[B]Adults[/B]</label>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="label">
+      <left>1000</left>
+      <top>799</top>
+      <width>350</width>
+      <height>48</height>
+      <font>font27</font>
+      <textcolor>FFD0D5E0</textcolor>
+      <label>PIN required</label>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="button" id="502">
+      <left>1035</left>
+      <top>435</top>
+      <width>280</width>
+      <height>280</height>
+      <texturefocus>-</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onleft>501</onleft>
+      <onright>501</onright>
+      <label> </label>
+    </control>
+  </controls>
+</window>

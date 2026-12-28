@@ -1,0 +1,375 @@
+{
+  "movie": [
+    {
+      "name": "Ray Gunn",
+      "type": "movie",
+      "poster": "https://images.metahub.space/poster/small/tt18270542/img",
+      "background": "https://images.metahub.space/background/medium/tt18270542/img",
+      "genres": [
+        "Animation",
+        "Action",
+        "Adventure"
+      ],
+      "releaseInfo": "2026"
+    },
+    {
+      "type": "movie",
+      "name": "Dune",
+      "poster": "https://images.metahub.space/poster/small/tt1160419/img",
+      "background": "https://images.metahub.space/background/medium/tt1160419/img",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "releaseInfo": "2021"
+    },
+    {
+      "name": "En nombre de otro",
+      "type": "movie",
+      "poster": "https://images.metahub.space/poster/small/tt38973703/img",
+      "background": "https://images.metahub.space/background/medium/tt38973703/img",
+      "genres": [
+        "Thriller"
+      ],
+      "releaseInfo": "2026"
+    },
+    {
+      "name": "Dune: Part Two",
+      "type": "movie",
+      "poster": "https://images.metahub.space/poster/small/tt15239678/img",
+      "background": "https://images.metahub.space/background/medium/tt15239678/img",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "releaseInfo": "2024"
+    },
+    {
+      "name": "You Can See Everything",
+      "type": "movie",
+      "poster": "https://images.metahub.space/poster/small/tt45368240/img",
+      "background": "https://images.metahub.space/background/medium/tt45368240/img",
+      "genres": [
+        "Documentary",
+        "Biography"
+      ],
+      "releaseInfo": "2026"
+    },
+    {
+      "name": "I Play Rocky",
+      "type": "movie",
+      "poster": "https://images.metahub.space/poster/small/tt11995650/img",
+      "background": "https://images.metahub.space/background/medium/tt11995650/img",
+      "genres": [
+        "Biography",
+        "Drama"
+      ],
+      "releaseInfo": "2026"
+    },
+    {
+      "name": "The Odyssey",
+      "type": "movie",
+      "poster": "https://images.metahub.space/poster/small/tt33764258/img",
+      "background": "https://images.metahub.space/background/medium/tt33764258/img",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "releaseInfo": "2026"
+    },
+    {
+      "name": "Avengers: Endgame",
+      "type": "movie",
+      "background": "https://images.metahub.space/background/medium/tt4154796/img",
+      "poster": "https://images.metahub.space/poster/small/tt4154796/img",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "releaseInfo": "2019"
+    },
+    {
+      "name": "Home Alone",
+      "poster": "https://images.metahub.space/poster/small/tt0099785/img",
+      "type": "movie",
+      "background": "https://images.metahub.space/background/medium/tt0099785/img",
+      "genres": [
+        "Comedy",
+        "Family"
+      ],
+      "releaseInfo": "1990"
+    },
+    {
+      "name": "Spider-Man: Brand New Day",
+      "type": "movie",
+      "poster": "https://images.metahub.space/poster/small/tt22084616/img",
+      "background": "https://images.metahub.space/background/medium/tt22084616/img",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "releaseInfo": "2026"
+    },
+    {
+      "name": "Love Actually",
+      "poster": "https://images.metahub.space/poster/small/tt0314331/img",
+      "type": "movie",
+      "background": "https://images.metahub.space/background/medium/tt0314331/img",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "releaseInfo": "2003"
+    },
+    {
+      "name": "National Lampoon's Christmas Vacation",
+      "poster": "https://images.metahub.space/poster/small/tt0097958/img",
+      "type": "movie",
+      "background": "https://images.metahub.space/background/medium/tt0097958/img",
+      "genres": [
+        "Comedy"
+      ],
+      "releaseInfo": "1989"
+    },
+    {
+      "name": "Paper Tiger",
+      "type": "movie",
+      "poster": "https://images.metahub.space/poster/small/tt34385689/img",
+      "background": "https://images.metahub.space/background/medium/tt34385689/img",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "releaseInfo": "2026"
+    },
+    {
+      "name": "'Tis So Sweet",
+      "type": "movie",
+      "poster": "https://images.metahub.space/poster/small/tt38884617/img",
+      "background": "https://images.metahub.space/background/medium/tt38884617/img",
+      "genres": [
+        "Drama"
+      ],
+      "releaseInfo": "2026"
+    },
+    {
+      "name": "Elf",
+      "poster": "https://images.metahub.space/poster/small/tt0319343/img",
+      "type": "movie",
+      "background": "https://images.metahub.space/background/medium/tt0319343/img",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Family"
+      ],
+      "releaseInfo": "2003"
+    },
+    {
+      "name": "Clayface",
+      "type": "movie",
+      "poster": "https://images.metahub.space/poster/small/tt34890576/img",
+      "background": "https://images.metahub.space/background/medium/tt34890576/img",
+      "genres": [
+        "Horror",
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "releaseInfo": "2026"
+    }
+  ],
+  "series": [
+    {
+      "name": "Dexter: Resurrection",
+      "type": "series",
+      "poster": "https://images.metahub.space/poster/small/tt33043892/img",
+      "background": "https://images.metahub.space/background/medium/tt33043892/img",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Mystery"
+      ],
+      "releaseInfo": "2025–"
+    },
+    {
+      "name": "The Murder of JonBenét Ramsey",
+      "type": "series",
+      "poster": "https://images.metahub.space/poster/small/tt31614143/img",
+      "background": "https://images.metahub.space/background/medium/tt31614143/img",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Mystery"
+      ],
+      "releaseInfo": "2026–"
+    },
+    {
+      "type": "series",
+      "name": "Black Clover",
+      "poster": "https://images.metahub.space/poster/small/tt7441658/img",
+      "background": "https://images.metahub.space/background/medium/tt7441658/img",
+      "genres": [
+        "Animation",
+        "Action",
+        "Adventure"
+      ],
+      "releaseInfo": "2017–2026"
+    },
+    {
+      "name": "Frisco King",
+      "type": "series",
+      "poster": "https://images.metahub.space/poster/small/tt37196475/img",
+      "background": "https://images.metahub.space/background/medium/tt37196475/img",
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "releaseInfo": "2027–"
+    },
+    {
+      "name": "Nocturne",
+      "type": "series",
+      "poster": "https://images.metahub.space/poster/small/tt26598805/img",
+      "background": "https://images.metahub.space/background/medium/tt26598805/img",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "releaseInfo": "2026–"
+    },
+    {
+      "name": "Only Murders in the Building",
+      "type": "series",
+      "poster": "https://images.metahub.space/poster/small/tt11691774/img",
+      "background": "https://images.metahub.space/background/medium/tt11691774/img",
+      "genres": [
+        "Comedy",
+        "Crime",
+        "Drama"
+      ],
+      "releaseInfo": "2021–"
+    },
+    {
+      "name": "From",
+      "type": "series",
+      "poster": "https://images.metahub.space/poster/small/tt9813792/img",
+      "background": "https://images.metahub.space/background/medium/tt9813792/img",
+      "genres": [
+        "Drama",
+        "Fantasy",
+        "Horror"
+      ],
+      "releaseInfo": "2022–"
+    },
+    {
+      "name": "Pride and Prejudice",
+      "type": "series",
+      "poster": "https://images.metahub.space/poster/small/tt36475261/img",
+      "background": "https://images.metahub.space/background/medium/tt36475261/img",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "releaseInfo": "2026–"
+    },
+    {
+      "name": "Tulsa King",
+      "type": "series",
+      "poster": "https://images.metahub.space/poster/small/tt16358384/img",
+      "background": "https://images.metahub.space/background/medium/tt16358384/img",
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "releaseInfo": "2022–"
+    },
+    {
+      "name": "The Body",
+      "type": "series",
+      "poster": "https://images.metahub.space/poster/small/tt8014982/img",
+      "background": "https://images.metahub.space/background/medium/tt8014982/img",
+      "genres": [
+        "Drama",
+        "Horror",
+        "Thriller"
+      ],
+      "releaseInfo": "2026–"
+    },
+    {
+      "name": "The Hunting Wives",
+      "type": "series",
+      "poster": "https://images.metahub.space/poster/small/tt31038430/img",
+      "background": "https://images.metahub.space/background/medium/tt31038430/img",
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Thriller"
+      ],
+      "releaseInfo": "2025–"
+    },
+    {
+      "name": "The Gilded Age",
+      "type": "series",
+      "background": "https://images.metahub.space/background/medium/tt4406178/img",
+      "poster": "https://images.metahub.space/poster/small/tt4406178/img",
+      "genres": [
+        "Drama"
+      ],
+      "releaseInfo": "2022–"
+    },
+    {
+      "name": "MobLand",
+      "type": "series",
+      "poster": "https://images.metahub.space/poster/small/tt31510819/img",
+      "background": "https://images.metahub.space/background/medium/tt31510819/img",
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "releaseInfo": "2025–"
+    },
+    {
+      "type": "series",
+      "name": "C.B. Strike",
+      "poster": "https://images.metahub.space/poster/small/tt4276618/img",
+      "background": "https://images.metahub.space/background/medium/tt4276618/img",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Mystery"
+      ],
+      "releaseInfo": "2017–"
+    },
+    {
+      "name": "The Lord of the Rings: The Rings of Power",
+      "poster": "https://images.metahub.space/poster/small/tt7631058/img",
+      "type": "series",
+      "background": "https://images.metahub.space/background/medium/tt7631058/img",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "releaseInfo": "2022–"
+    },
+    {
+      "name": "Bad Monkey",
+      "type": "series",
+      "poster": "https://images.metahub.space/poster/small/tt15203646/img",
+      "background": "https://images.metahub.space/background/medium/tt15203646/img",
+      "genres": [
+        "Comedy",
+        "Crime",
+        "Drama"
+      ],
+      "releaseInfo": "2024–"
+    }
+  ]
+}

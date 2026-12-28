@@ -2,7 +2,7 @@ import json
 import time
 from urllib.error import HTTPError
 from urllib.parse import urlencode
-from urllib.request import urlopen
+from transport import open_url as urlopen
 
 import xbmc
 import xbmcgui
