@@ -9,6 +9,7 @@ from transport import open_url as urlopen
 
 import xbmc
 
+from dmm_bridge import imdb_id
 from artwork import identify, identify_path, key, image, online_metadata
 from library import records, resolution
 from episodes import SIDE_FILE
@@ -36,17 +37,17 @@ def rpc(method, **params):
     return response['result']
 
 
-def card(kind, name, year='', poster='', background='', plot='', genres=None, rating=''):
+def card(kind, name, year='', poster='', background='', plot='', genres=None, rating='', imdb=''):
     year = str(year or '')[:4]
     return dict(kind=kind, name=name, year=year if year.isdigit() else '',
                 poster=poster, background=background, plot=plot or '', genres=genres or [],
-                rating=str(rating or ''), sources=[], qualities=set())
+                rating=str(rating or ''), imdb=imdb_id(imdb, poster), sources=[], qualities=set())
 
 
 def metadata_card(row):
     return card(row['type'], row['name'], row.get('releaseInfo') or row.get('year'),
                 image(row, 'poster'), image(row, 'background'), row.get('description'),
-                row.get('genres') or row.get('genre'), row.get('imdbRating'))
+                row.get('genres') or row.get('genre'), row.get('imdbRating'), row.get('imdb_id') or row.get('id'))
 
 
 def public_catalog(kind):
@@ -79,7 +80,7 @@ def catalog_rows(kind, warnings):
             os.replace(path + '.tmp', path)
         else:
             with open(path, encoding='utf-8') as file:
-                rows = [card(**{k: row[k] for k in ('kind', 'name', 'year', 'poster', 'background',
+                rows = [card(imdb=row.get('imdb'), **{k: row[k] for k in ('kind', 'name', 'year', 'poster', 'background',
                                                    'plot', 'genres', 'rating')}) for row in json.load(file)]
             if rows:
                 warnings.append('Using saved charts')
@@ -162,7 +163,7 @@ def add_debrid(cards, token, warnings):
 
 
 def enrich(entry, other):
-    for field in ('poster', 'background', 'plot', 'genres', 'rating'):
+    for field in ('imdb', 'poster', 'background', 'plot', 'genres', 'rating'):
         if not entry[field]:
             entry[field] = other[field]
 

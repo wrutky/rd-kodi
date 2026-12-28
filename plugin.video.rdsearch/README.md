@@ -1,15 +1,24 @@
-# RD Library Search 1.6.1
+# RD Library Search 1.7.0
 
 Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open it under **Video add-ons**. This build targets Kodi 19 and later with the default Estuary fonts. Other skins may render text differently.
 
 ## Browse
 
 * **Library** combines Kodi library movies and TV shows with completed Real-Debrid torrents and download history. Use **Settings → Sign in to Real-Debrid** and follow the device code instructions to include your account. Real-Debrid is optional for local titles.
-* **Home** loads Cinemeta's public movie and series charts alongside library rows. If a chart is unavailable, the add-on uses the last saved public chart or a small bundled selection. Remote artwork may be unavailable offline. It compares title, type and year with your library on your device. A title marked **Catalog only** opens its description. A match opens available playback choices. Matching depends on filenames and tags and can be inaccurate. Availability of a download link can change.
+* **Home** loads Cinemeta's public movie and series charts alongside library rows. If a chart is unavailable, the add-on uses the last saved public chart or a small bundled selection. Remote artwork may be unavailable offline. It compares title, type and year with your library on your device. A title marked **Catalog only** opens its description. Titles with IMDb IDs offer DMM outside Kids. A match also offers library playback. Matching depends on filenames and tags and can be inaccurate. Availability of a download link can change.
 * Press **Up** on the first row for the navigation bar. Press **Left / Right** to browse the current row, **Up / Down** to change rows, **OK** to choose, and **Back** to exit. You can also use Kodi's playback menu for subtitles and audio.
 * Only nonempty collections appear. Genre rows depend on metadata. The 4K row uses resolution tags on Real-Debrid filenames. The **Rated 8 and above** collection uses IMDb scores for popularity browsing, with no role in parental controls.
 * **Online posters** is optional. When enabled the add-on sends titles inferred from filenames to Cinemeta. Kodi loads remote artwork from MetaHub or TMDB. Home requests missing metadata for up to four recent items per visit. The separate library view in the file browser can request up to 16. Public chart artwork is independent of that setting. Searches use 24 results per page with online posters enabled. Library files with no artwork show text in the poster browser.
 * **Search** finds titles in the displayed collections. For file filters, open **Settings → File browser**. **Search completed torrents** and **Search download history** retain the resolution and size filters. Torrent sizes cover the entire torrent. Download sizes refer to individual files.
+
+## Find sources with Debrid Media Manager
+
+1. In Kodi File manager, add `https://debridmediamanager.com/repo/` as **DMM**.
+2. Choose **Install from zip file → DMM → repository.dmm-1.0.0.zip**. Then select **Install from repository → DMM Repository → Video add-ons → Debrid Media Manager → Install**. Restore Unknown sources to off.
+3. In RD Library Search select a movie, or a show followed by a season and episode. If a library copy exists, select **Find sources with DMM**. Accept **Link now** in DMM and follow the phone pairing instructions. Sign in to Real-Debrid on DMM and link only accounts you want to use. DMM handles pairing separately from RD Library Search.
+4. Choose a source in DMM. DMM controls availability, source details, audio preferences and playback. RD Library Search's size and resolution filters apply only to its own file browser. A catalog listing does not guarantee a stream.
+
+The integration passes an IMDb ID and, for episodes, the season and episode numbers to the official Kodi add-on. It does not pass an RD token. Series lists use Cinemeta. DMM is optional and is hidden in Kids. The Kids PIN cannot restrict a separate add-on launched from Kodi. Use Kodi's own access controls for that.
 
 ## Seasons and episodes
 

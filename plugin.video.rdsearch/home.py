@@ -2,6 +2,7 @@
 import xbmc
 from television import TVDialog
 import profiles
+import dmm_bridge
 from artwork import key
 import xbmcgui
 
@@ -21,7 +22,7 @@ def details(entry):
     return '   •   '.join(value for value in values if value)
 
 
-def poster_item(entry):
+def poster_item(entry, kids=False):
     item = xbmcgui.ListItem(label=entry['name'])
     item.setArt({'poster': entry['poster'], 'fanart': entry['background']})
     item.setProperty('details', details(entry))
@@ -32,6 +33,11 @@ def poster_item(entry):
     item.setProperty('synopsis', plot)
     item.setProperty('availability', 'IN MY LIBRARY' if entry['sources'] else 'DISCOVER   /   CATALOG ONLY')
     item.setProperty('cta', ('Episodes' if entry['kind'] == 'series' else 'Watch') if entry['sources'] else 'More info')
+    if not kids and entry.get('imdb') and not entry['sources']:
+        item.setProperty('availability', 'DISCOVER   /   DEBRID MEDIA MANAGER')
+        item.setProperty('cta', 'Episodes' if entry['kind'] == 'series' else 'Find sources')
+        if not entry['plot']:
+            item.setProperty('synopsis', 'Check Debrid Media Manager for available sources.')
     return item
 
 
@@ -151,7 +157,7 @@ class Home(xbmcgui.WindowXMLDialog):
     def fill(self, control_id, cards, position):
         control = self.getControl(control_id)
         control.reset()
-        control.addItems([poster_item(entry) for entry in cards])
+        control.addItems([poster_item(entry, self.kids) for entry in cards])
         control.selectItem(position)
 
     def move(self, delta):
@@ -200,6 +206,15 @@ class Home(xbmcgui.WindowXMLDialog):
         if index < 0 or row >= len(self.groups):
             return
         entry = self.groups[row][1][index]
+        if not self.kids and entry.get('imdb'):
+            dialog = TVDialog(entry['poster'])
+            if entry['sources']:
+                index = dialog.select(entry['name'], ['My library', 'Find sources with DMM'])
+                if index < 0:
+                    return
+            if not entry['sources'] or index == 1:
+                dmm_bridge.search(entry, dialog, self.kids)
+                return
         if not entry['sources']:
             TVDialog(entry['poster']).select(entry['name'], ['Back to browsing'], details(entry),
                 (entry['plot'][:530] or '') + '[CR][CR]Catalog only. No matching copy in Kodi or Real-Debrid.')

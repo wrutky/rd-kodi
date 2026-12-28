@@ -143,3 +143,29 @@ with tempfile.TemporaryDirectory() as folder, patch.dict(sys.modules, xbmcvfs=Ma
         heading, picks = catalog.catalog_rows('series', warnings)
         assert picks and heading == 'TV picks' and warnings == ['Using offline picks']
 print('Offline picks, damaged cache recovery and private source isolation passed')
+
+import dmm_bridge as dmm
+movie = catalog.metadata_card(dict(id='tt1234567', name='Example', type='movie'))
+assert movie['imdb']=='tt1234567'
+assert dmm.imdb_id(None, 'https://images.metahub.space/poster/small/tt1234567/img')=='tt1234567'
+chooser = MagicMock()
+with patch.object(dmm, 'installed', return_value=True), patch.object(xbmc,'executebuiltin') as run_plugin:
+    dmm.search(movie, chooser, True)
+    dmm.search(dict(movie, imdb='tt1234567&other=1'), chooser, False)
+    run_plugin.assert_not_called()
+    dmm.search(movie, chooser, False)
+    run_plugin.assert_called_once_with('RunPlugin(plugin://plugin.video.dmm/?action=play&kind=movie&id=tt1234567&choose=1)')
+    run_plugin.reset_mock()
+    videos = [dict(season=s,episode=n) for s,n in [(10,1),(2,10),(2,2),(2,2)]]
+    with patch.object(dmm,'open_url',return_value=io.BytesIO(json.dumps(dict(meta=dict(videos=videos))).encode())):
+        chooser.select.side_effect=[0,1]
+        dmm.search(dict(movie,kind='series'),chooser,False)
+        assert chooser.select.call_args_list[0].args[1]==['Season 2','Season 10']
+        assert chooser.select.call_args_list[1].args[1]==['S02E02','S02E10']
+        assert 'kind=series&id=tt1234567&choose=1&season=2&episode=10' in run_plugin.call_args.args[0]
+    run_plugin.reset_mock()
+    with patch.object(dmm,'installed',return_value=False):
+        dmm.search(movie,chooser,False)
+        chooser.ok.assert_called_once()
+        run_plugin.assert_not_called()
+print('DMM routes, episode order, setup, invalid IDs and Kids isolation passed')
