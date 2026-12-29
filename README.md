@@ -1,16 +1,18 @@
 # RD Library Search for Kodi
 
-[Download the installable ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.14.0.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
+[Install the update repository](https://wrutky.github.io/rd-kodi/repository.rdstream-1.0.0.zip) · [Manual ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.14.1.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
 
 Browse your own Real-Debrid account and Kodi library, filter by resolution and file size, and find episodes by season. Use the poster browser to explore public Cinemeta catalogs and open matching local or account files.
 
 ## Install or update on TV
 
-1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **plugin.video.rdsearch-1.14.0.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
+1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **repository.rdstream-1.0.0.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
 2. In Kodi 19 or later, open **Settings → System → Add-ons** and temporarily enable **Unknown sources** if required.
-3. Choose **Add-ons → Install from zip file → RD** and select **plugin.video.rdsearch-1.14.0.zip**. Turn Unknown sources off again after installation.
-4. Open **Video add-ons → RD Library Search**. Version 1.14.0 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
-5. For your account choose **Settings → Sign in to Real-Debrid** and follow the device prompts. Open **Settings → File browser** for resolution, size and Kids approvals. For titles outside your library, set up DMM below. This add-on cannot search all files cached by Real-Debrid.
+3. Choose **Add-ons → Install from zip file → RD → repository.rdstream-1.0.0.zip**. Turn Unknown sources off again after installation.
+4. Choose **Install from repository → RD Stream Repository → Video add-ons → RD Library Search**. Choose **Install** or, for an existing installation, **Versions → 1.14.1 (RD Stream Repository)**. If Kodi asks to replace the manually installed add-on, choose **Yes**. When asked to remove all related data, choose **No** to keep your settings, profiles and history.
+5. Enable **Auto-update** on the add-on information screen. Under **Settings → System → Add-ons → Updates**, choose **Install updates automatically** if desired. This setting applies to all eligible add-ons. Kodi checks periodically. Use **Check for updates** in the add-on browser side menu to check now.
+6. Open **Video add-ons → RD Library Search**. Version 1.14.1 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
+7. For your account choose **Settings → Sign in to Real-Debrid** and follow the device prompts. Open **Settings → File browser** for resolution, size and Kids approvals. For titles outside your library, set up DMM below. This add-on cannot search all files cached by Real-Debrid.
 
 ## Browse by genre and find similar titles
 
@@ -104,3 +106,5 @@ python3 -B test_episodes.py
 If Kodi reports an invalid structure, check the exact filename displayed above. Download that ZIP to the device or transfer it by USB, then select the local file under **Install from zip file**. An update can be installed over the existing add-on.
 
 Run `python3 package.py` with ImageMagick installed to build a fresh versioned ZIP and its compatibility copy, `rd-kodi.zip`. The build encodes the full-size background as JPEG and updates the skin references inside the ZIP. Each new release needs a corresponding versioned filename in `index.html`.
+
+For each release bump the plugin version in its addon.xml, update the version in the guides and index.html, then run the build. Publish the entire generated repo/ changeset including addons.xml, checksums and versioned packages together with the root ZIPs and source. Keep old package URLs intact. The repository version changes only when its own manifest changes. Kodi follows the installed repository origin, so use Versions to switch from a manual ZIP.

@@ -1,6 +1,12 @@
-# RD Library Search 1.14.0
+# RD Library Search 1.14.1
 
-Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open it under **Video add-ons**. This build targets Kodi 19 and later with the default Estuary fonts. Other skins may render text differently.
+For automatic updates add https://wrutky.github.io/rd-kodi/ as **RD** in Kodi File manager.
+
+1. Choose **Add-ons → Install from zip file → RD → repository.rdstream-1.0.0.zip**. Turn Unknown sources off again after installation.
+2. Choose **Install from repository → RD Stream Repository → Video add-ons → RD Library Search**. Choose **Install** or, for an existing installation, **Versions → 1.14.1 (RD Stream Repository)**. If Kodi asks to replace the manually installed add-on, choose **Yes**. When asked to remove all related data, choose **No** to keep your settings, profiles and history.
+3. Enable **Auto-update** on the add-on information screen. Under **Settings → System → Add-ons → Updates**, choose **Install updates automatically** if desired. This setting applies to all eligible add-ons. Kodi checks periodically. Use **Check for updates** in the add-on browser side menu to check now.
+
+Open RD Library Search under **Video add-ons**. This build targets Kodi 19 and later with the default Estuary fonts. Other skins may render text differently.
 
 ## Browse
 

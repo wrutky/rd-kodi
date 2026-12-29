@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<addons><addon id="plugin.video.rdsearch" name="RD Library Search" version="1.14.1" provider-name="RD Library Search">
+  <requires><import addon="xbmc.python" version="3.0.0" /></requires>
+  <extension point="xbmc.python.pluginsource" library="main.py"><provides>video</provides></extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Search your Real-Debrid library</summary>
+    <description lang="en_GB">Choose Adults, age-filtered Kids or Czech audio. Browse Kodi and Real-Debrid shelves or discover movies and TV with Cinemeta. Filter completed torrents and download history by name, resolution and size. Show Kodi artwork or opt into online posters. Switch audio and subtitles during playback.</description>
+    <platform>all</platform>
+  </extension>
+</addon><addon id="repository.rdstream" name="RD Stream Repository" version="1.0.0" provider-name="wrutky">
+  <extension point="xbmc.addon.repository" name="RD Stream Repository">
+    <dir>
+      <info compressed="false">https://wrutky.github.io/rd-kodi/repo/addons.xml</info>
+      <checksum verify="sha256">https://wrutky.github.io/rd-kodi/repo/addons.xml.sha256</checksum>
+      <datadir zip="true">https://wrutky.github.io/rd-kodi/repo/</datadir>
+      <hashes>sha256</hashes>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Install and update RD Library Search</summary>
+    <description lang="en_GB">Get RD Stream releases from wrutky/rd-kodi through Kodi's add-on manager.</description>
+    <platform>all</platform>
+  </extension>
+</addon></addons>
