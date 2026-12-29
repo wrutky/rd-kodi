@@ -213,6 +213,14 @@ def tv_settings(token, family):
     return 'home'
 
 
+def release_directory():
+    # Finish the plugin request before video starts so Kodi cannot reload it on Stop.
+    global handle
+    if handle >= 0:
+        xbmcplugin.endOfDirectory(handle, succeeded=False, cacheToDisc=False)
+        handle = -1
+
+
 def television():
     from home import open_home, pick_profile
     while True:
@@ -232,7 +240,7 @@ def television():
                 dialog.notification(title, 'Real-Debrid unavailable. Try signing in again.')
             result = open_home(addon, token, 'home', addon.getSetting('online_posters') == 'true',
                                lambda identifier: files(token, identifier),
-                               lambda selection: resolve(token, selection), family if kids else None, cz=selection == "czech")
+                               lambda selection: resolve(token, selection), family if kids else None, cz=selection == "czech", before_play=release_directory)
             if result == 'Profiles':
                 if not family:
                     profiles.configure(addon, dialog, None)
@@ -241,6 +249,9 @@ def television():
                 return False
             next_view = tv_settings(token, family)
             if next_view == 'files':
+                if handle < 0:
+                    xbmc.executebuiltin('ActivateWindow(Videos,plugin://plugin.video.rdsearch/?adults=1,return)')
+                    return False
                 return True
             if next_view == 'switch':
                 break
@@ -299,7 +310,7 @@ def browse():
             dialog.notification(title, 'Real-Debrid unavailable. Try signing in again.')
         open_home(addon, token, args['home'] == 'discover', online,
                   lambda identifier: files(token, identifier),
-                  lambda selection: resolve(token, selection), family if kids else None)
+                  lambda selection: resolve(token, selection), family if kids else None, before_play=release_directory)
         return False
     action = args.get('account')
     if action == 'logout':

@@ -1,4 +1,4 @@
-# RD Library Search 1.13.2
+# RD Library Search 1.14.0
 
 Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open it under **Video add-ons**. This build targets Kodi 19 and later with the default Estuary fonts. Other skins may render text differently.
 
@@ -10,6 +10,14 @@ Install the intact ZIP from Kodi's **Add-ons → Install from zip file**. Open i
 * Only nonempty collections appear. Genre rows depend on metadata. The 4K row uses resolution tags on Real-Debrid filenames. The **Rated 8 and above** collection uses IMDb scores for popularity browsing, with no role in parental controls.
 * **Online posters** is optional. When enabled the add-on sends titles inferred from filenames to Cinemeta. Kodi loads remote artwork from MetaHub or TMDB. Home requests missing metadata for up to four recent items per visit. The separate library view in the file browser can request up to 16. Public chart artwork is independent of that setting. Searches use 24 results per page with online posters enabled. Library files with no artwork show text in the poster browser.
 * **Search** finds titles in the displayed collections. For file filters, open **Settings → File browser**. **Search completed torrents** and **Search download history** retain the resolution and size filters. Torrent sizes cover the entire torrent. Download sizes refer to individual files.
+
+## Browse by genre and find similar titles
+
+Press **Up** from the first row and choose **Genres → Movies** or **TV shows**. Pick a category such as **Comedy**. Select **Load more** at the end of the row while more titles are available. From the first poster, press **Left** to jump to the end.
+
+Open a catalog title and choose **Find similar** for other movies or shows with matching genres. Titles sharing more genres appear first within each batch. Press **Back** to return to the previous poster. Stopping or finishing a video also returns to your selection while RD Stream is running.
+
+The Czech profile starts with local and curated picks, then offers online discovery with Czech audio prioritized and English as a fallback. Check the selected file for audio availability. Kids browsing and similar titles stay within the profile’s age-filtered recommendations and library.
 
 ## Combine sources in one list
 
@@ -74,7 +82,7 @@ For Kodi library movies and episodes, the add-on shows audio languages from Kodi
 
 Kids starts at age 12. Existing profiles retain their selected age. Change it under **Adults → Settings → Manage profiles → Change Kids age**. Switching to Adults requires no PIN. Anyone with the remote can switch profiles and change the age. This update removes old profile PINs and preserves ages and file approvals.
 
-Kids includes 38 family picks plus age-eligible anime. The add-on checks US certificates before displaying recommendations and prioritizes titles for the selected age. TV-Y7 starts at 7, PG and TV-PG at 10. The files in this release include title metadata from Cinemeta and US certificates with source links from Rotten Tomatoes in `resources/kids.json`. These are fixed recommendations, independent of watch history.
+Kids includes 97 family picks plus age-eligible anime. The add-on checks US certificates before displaying recommendations and prioritizes titles for the selected age. TV-Y7 starts at 7, PG and TV-PG at 10. The files in this release include title metadata from Cinemeta and US certificates with source links from Rotten Tomatoes in `resources/kids.json`. These are fixed recommendations, independent of watch history.
 
 Select a recommended movie or episode to open DMM. A series rating covers all episodes and specials. Availability and the actual files returned depend on DMM. File approvals grant access only to the approved file. DMM pairing, casting and the separate DMM add-on are outside this profile filter.
 

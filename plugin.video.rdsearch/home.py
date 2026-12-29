@@ -2,6 +2,7 @@
 import xbmc
 from television import TVDialog
 import dmm_bridge
+import discover
 import search_history
 import czech
 from artwork import key
@@ -116,20 +117,29 @@ class Home(xbmcgui.WindowXMLDialog):
     menu = None
     chosen = None
     tab = 0
+    resume = None
+    browser = None
 
     def onInit(self):
         self.row = 0
         self.positions = {}
         self.chosen = None
         self.all_groups = self.groups
+        self.history = []
+        if self.resume:
+            self.history, state = self.resume
+            self.groups, self.row, self.positions, self.tab, self.browser = state
+            self.resume = None
         self.tabs = ['Home', 'Movies', 'TV shows', 'Anime', 'Library', 'Search', 'Settings', 'Profiles']
         if self.kids:
             self.tabs = ['Home', 'Movies', 'TV shows', 'Anime', 'Search', 'Profiles']
         if self.cz:
             self.tabs = ['Home', 'Movies', 'TV shows', 'Search', 'Profiles']
+        self.tabs.insert(3, 'Genres')
         nav = self.getControl(300)
         nav.reset()
         nav.addItems([xbmcgui.ListItem(label=name) for name in self.tabs])
+        nav.selectItem(self.tab)
         self.setProperty('RD.Status', self.status)
         self.getControl(10).setLabel(self.heading)
         self.render()
@@ -141,6 +151,9 @@ class Home(xbmcgui.WindowXMLDialog):
             return
         tab = self.tabs[index]
         groups = self.all_groups
+        if tab == 'Genres':
+            self.genres()
+            return
         if tab in ('Settings', 'Profiles'):
             self.menu = tab
             self.close()
@@ -174,11 +187,77 @@ class Home(xbmcgui.WindowXMLDialog):
             dialog.notification('RD Stream', 'No matching titles' if tab != 'Library' else
                                 'Library empty. Connect Real-Debrid in Settings or add Kodi titles.')
             return
+        self.history = []
+        self.browser = None
         self.tab = index
         self.groups = groups
         self.row = 0
         self.positions = {}
         self.render()
+
+    def state(self):
+        self.positions[self.row] = max(0, self.getControl(100).getSelectedPosition())
+        return self.groups, self.row, self.positions.copy(), self.tab, self.browser
+
+    def genres(self, kind=None):
+        dialog = TVDialog()
+        if not kind:
+            index = dialog.select('Browse genres', ['Movies', 'TV shows'])
+            if index < 0:
+                return
+            kind = ('movie', 'series')[index]
+        names = discover.GENRES
+        if self.kids:
+            available = {g for c in discover.pool(self.all_groups, kind).values() for g in discover.tags(c)}
+            names = [g for g in names if g.casefold() in available]
+        index = dialog.select('Movies' if kind == 'movie' else 'TV shows', ['All genres'] + list(names))
+        if index >= 0:
+            self.explore(kind, names[index-1] if index else '')
+
+    def explore(self, kind, genre='', seed=None, exclude=()):
+        browser = discover.Browse(self.all_groups, kind, genre, seed, self.kids, self.cz)
+        if exclude:
+            previous = {discover.identity(c) for c in exclude}
+            browser.seen.update(previous)
+            browser.pending = [c for c in browser.pending if discover.identity(c) not in previous]
+        batch = self.batch(browser)
+        if not batch:
+            return
+        self.history.append(self.state())
+        self.history = self.history[-8:]
+        self.browser = browser
+        self.groups = [(browser.heading, batch)]
+        self.row, self.positions = 0, {}
+        self.tab = self.tabs.index('Genres')
+        self.getControl(300).selectItem(self.tab)
+        self.render()
+
+    def batch(self, browser):
+        batch = browser.take()
+        if not batch:
+            message = ('Catalog unavailable. Try again.' if browser.failed else
+                       'No more matches. Try another genre.')
+            xbmcgui.Dialog().notification('RD Stream', message)
+        return batch
+
+    def more(self, row):
+        heading, cards = self.groups[row]
+        if self.browser:
+            batch = self.batch(self.browser)
+            if batch:
+                self.positions[row] = len(cards)
+                cards.extend(batch)
+                self.render()
+            elif not self.browser.more():
+                self.positions[row] = len(cards) - 1
+                self.render()
+            return
+        kinds = {c['kind'] for c in cards}
+        kind = next(iter(kinds)) if len(kinds) == 1 else None
+        if not self.kids and kind and (heading.startswith('Popular ') or heading in discover.GENRES):
+            self.explore(kind, heading if heading in discover.GENRES else '', exclude=cards)
+        else:
+            self.genres(kind)
 
     def render(self):
         heading, cards = self.groups[self.row]
@@ -197,6 +276,16 @@ class Home(xbmcgui.WindowXMLDialog):
         control = self.getControl(control_id)
         control.reset()
         control.addItems([poster_item(entry, self.kids) for entry in cards])
+        if not self.browser or self.browser.more():
+            heading = self.groups[self.row + int(control_id == 200)][0]
+            direct = self.browser or (not self.kids and (heading.startswith('Popular ') or
+                     heading in discover.GENRES) and len({c['kind'] for c in cards}) == 1)
+            label = 'Load more' if direct else 'More genres'
+            tile = xbmcgui.ListItem(label=label)
+            tile.setProperty('availability', 'EXPLORE')
+            tile.setProperty('cta', label)
+            tile.setProperty('synopsis', 'Continue this list.' if direct else 'Choose a genre to keep browsing.')
+            control.addItem(tile)
         control.selectItem(position)
 
     def move(self, delta):
@@ -213,7 +302,12 @@ class Home(xbmcgui.WindowXMLDialog):
             if navigation:
                 self.getControl(300).selectItem(self.tab)
                 self.setFocusId(100)
+            elif self.history:
+                self.groups, self.row, self.positions, self.tab, self.browser = self.history.pop()
+                self.getControl(300).selectItem(self.tab)
+                self.render()
             elif self.tab or self.row:
+                self.browser = None
                 self.getControl(300).selectItem(0)
                 self.tab, self.row, self.positions = 0, 0, {}
                 self.groups = self.all_groups
@@ -244,14 +338,25 @@ class Home(xbmcgui.WindowXMLDialog):
         row = self.row + int(control_id == 200)
         if index < 0 or row >= len(self.groups):
             return
+        if index == len(self.groups[row][1]):
+            self.more(row)
+            return
         entry = self.groups[row][1][index]
-        if entry.get('imdb') and (not self.kids or entry.get('kids_dmm')):
+        self.positions[row] = index
+        lookup = entry.get('imdb') and (not self.kids or entry.get('kids_dmm'))
+        if lookup or entry.get('genres'):
             dialog = TVDialog(entry['poster'])
-            if entry['sources']:
-                index = dialog.select(entry['name'], ['My library', 'Find sources'])
-                if index < 0:
-                    return
-            if not entry['sources'] or index == 1:
+            actions = ['My library'] if entry['sources'] else []
+            if lookup:
+                actions.append('Find sources' if entry['kind'] == 'movie' else 'Episodes')
+            actions.append('Find similar')
+            choice = dialog.select(entry['name'], actions, details(entry))
+            if choice < 0:
+                return
+            if actions[choice] == 'Find similar':
+                self.explore(entry['kind'], seed=entry)
+                return
+            if actions[choice] != 'My library':
                 selection = dmm_bridge.search(entry, dialog, self.kids, self.kids_age,
                                   addon=self.addon, cz=self.cz)
                 if isinstance(selection, dict) and 'cast' in selection:
@@ -350,14 +455,38 @@ def watch_playback(window):
     class Playback(xbmc.Player):
         def onAVStarted(self):
             if self.isPlayingVideo():
-                window.video_started = True
-                window.close()
+                if not window.video_started:
+                    window.video_started = True
+                    window.close()
                 xbmc.executebuiltin('ActivateWindow(fullscreenvideo)')
+
+        def onPlayBackStopped(self):
+            self.finished = True
+
+        onPlayBackEnded = onPlayBackStopped
+        onPlayBackError = onPlayBackStopped
+        finished = False
 
     return Playback()
 
 
-def open_home(addon, token, discover, online, get_files, resolve, family=None, cz=False):
+def wait_for_video(player, cz):
+    monitor = xbmc.Monitor()
+    for _ in range(150):
+        if player.finished or player.isPlayingVideo():
+            break
+        if monitor.waitForAbort(0.2):
+            return False
+    if not player.finished and player.isPlayingVideo():
+        if cz:
+            czech.select_audio()
+        while player.isPlayingVideo() and not player.finished:
+            if monitor.waitForAbort(0.25):
+                return False
+    return not monitor.waitForAbort(0.4)
+
+
+def open_home(addon, token, discover, online, get_files, resolve, family=None, cz=False, before_play=None):
     groups, warnings = czech.shelves(token, online) if cz else shelves(token, discover, online, family)
     dialog = xbmcgui.Dialog()
     if not groups and family:
@@ -367,32 +496,38 @@ def open_home(addon, token, discover, online, get_files, resolve, family=None, c
         dialog.ok('RD Library Search', '[CR]'.join(warnings) or
                   'Sign in to Real-Debrid or add movies and shows to Kodi. You can also open Discover.')
         return
-    window = Home('RDHome.xml', addon.getAddonInfo('path'), 'Default', '1080i')
-    window.addon = addon
-    window.groups = groups
-    window.heading = ('Kids   /   Age ' + str(family['age']) if family else
-                      'My account' if token else 'Guest')
-    window.cz = cz
-    if cz:
-        window.heading = 'Czech'
-    window.kids = bool(family)
-    window.kids_age = family['age'] if family else None
-    window.status = '   ·   '.join(warnings) if warnings else ''
-    window.get_files = get_files
-    window.video_started = False
-    watcher = watch_playback(window)
-    window.doModal()
-    del watcher
-    chosen, menu, started = window.chosen, window.menu, window.video_started
-    del window
-    if chosen:
-        if 'cast' in chosen:
-            url = chosen['cast']
-            xbmc.Player().play(url, xbmcgui.ListItem(label=chosen['title'], path=url))
-        elif 'play' in chosen:
-            xbmc.Player().play(resolve(chosen))
-        else:
-            rpc('Player.Open', item=chosen)
-    if cz and (chosen or started):
-        czech.select_audio()
-    return menu
+    resume = None
+    while True:
+        window = Home('RDHome.xml', addon.getAddonInfo('path'), 'Default', '1080i')
+        window.addon = addon
+        window.groups = groups
+        window.heading = ('Kids   /   Age ' + str(family['age']) if family else
+                          'My account' if token else 'Guest')
+        window.cz = cz
+        if cz:
+            window.heading = 'Czech'
+        window.kids = bool(family)
+        window.kids_age = family['age'] if family else None
+        window.status = '   ·   '.join(warnings) if warnings else ''
+        window.get_files = get_files
+        window.video_started = False
+        watcher = watch_playback(window)
+        window.resume = resume
+        window.doModal()
+        chosen = window.chosen
+        if not chosen and not window.video_started:
+            return window.menu
+        resume = (window.history, (window.groups, window.row, window.positions, window.tab, window.browser))
+        if before_play:
+            before_play()
+        if chosen:
+            if 'cast' in chosen:
+                url = chosen['cast']
+                xbmc.Player().play(url, xbmcgui.ListItem(label=chosen['title'], path=url))
+            elif 'play' in chosen:
+                xbmc.Player().play(resolve(chosen))
+            else:
+                rpc('Player.Open', item=chosen)
+        if not wait_for_video(watcher, cz):
+            return
+        del watcher, window

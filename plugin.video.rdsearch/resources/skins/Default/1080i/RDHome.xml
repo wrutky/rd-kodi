@@ -113,7 +113,7 @@
     <control type="list" id="300">
       <left>351</left>
       <top>33</top>
-      <width>1248</width>
+      <width>1251</width>
       <height>57</height>
       <orientation>horizontal</orientation>
       <scrolltime>120</scrolltime>
@@ -121,11 +121,11 @@
       <ondown>300</ondown>
       <onleft>300</onleft>
       <onright>300</onright>
-      <itemlayout width="156" height="57">
+      <itemlayout width="139" height="57">
         <control type="label">
           <left>5</left>
           <top>0</top>
-          <width>146</width>
+          <width>129</width>
           <height>53</height>
           <font>font27</font>
           <textcolor>FFD0D5E0</textcolor>
@@ -134,18 +134,18 @@
           <align>center</align>
         </control>
       </itemlayout>
-      <focusedlayout width="156" height="57">
+      <focusedlayout width="139" height="57">
         <control type="image">
           <left>9</left>
           <top>0</top>
-          <width>138</width>
+          <width>121</width>
           <height>54</height>
           <aspectratio>stretch</aspectratio>
           <visible>Control.HasFocus(300)</visible>
           <texture background="false">rd-tab.png</texture>
         </control>
         <control type="image">
-          <left>55</left>
+          <left>46</left>
           <top>50</top>
           <width>46</width>
           <height>5</height>
@@ -157,7 +157,7 @@
         <control type="label">
           <left>5</left>
           <top>0</top>
-          <width>146</width>
+          <width>129</width>
           <height>53</height>
           <font>font27</font>
           <textcolor>FFF8FAFF</textcolor>
@@ -168,7 +168,7 @@
         <control type="label">
           <left>5</left>
           <top>0</top>
-          <width>146</width>
+          <width>129</width>
           <height>53</height>
           <font>font27</font>
           <textcolor>FF080A10</textcolor>

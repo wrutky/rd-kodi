@@ -1,16 +1,24 @@
 # RD Library Search for Kodi
 
-[Download the installable ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.13.2.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
+[Download the installable ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.14.0.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
 
 Browse your own Real-Debrid account and Kodi library, filter by resolution and file size, and find episodes by season. Use the poster browser to explore public Cinemeta catalogs and open matching local or account files.
 
 ## Install or update on TV
 
-1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **plugin.video.rdsearch-1.13.2.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
+1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **plugin.video.rdsearch-1.14.0.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
 2. In Kodi 19 or later, open **Settings → System → Add-ons** and temporarily enable **Unknown sources** if required.
-3. Choose **Add-ons → Install from zip file → RD** and select **plugin.video.rdsearch-1.13.2.zip**. Turn Unknown sources off again after installation.
-4. Open **Video add-ons → RD Library Search**. Version 1.13.2 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
+3. Choose **Add-ons → Install from zip file → RD** and select **plugin.video.rdsearch-1.14.0.zip**. Turn Unknown sources off again after installation.
+4. Open **Video add-ons → RD Library Search**. Version 1.14.0 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
 5. For your account choose **Settings → Sign in to Real-Debrid** and follow the device prompts. Open **Settings → File browser** for resolution, size and Kids approvals. For titles outside your library, set up DMM below. This add-on cannot search all files cached by Real-Debrid.
+
+## Browse by genre and find similar titles
+
+Press **Up** from the first row and choose **Genres → Movies** or **TV shows**. Pick a category such as **Comedy**. Select **Load more** at the end of the row while more titles are available. From the first poster, press **Left** to jump to the end.
+
+Open a catalog title and choose **Find similar** for other movies or shows with matching genres. Titles sharing more genres appear first within each batch. Press **Back** to return to the previous poster. Stopping or finishing a video also returns to your selection while RD Stream is running.
+
+The Czech profile starts with local and curated picks, then offers online discovery with Czech audio prioritized and English as a fallback. Check the selected file for audio availability. Kids browsing and similar titles stay within the profile’s age-filtered recommendations and library.
 
 ## Combine sources in one list
 
@@ -75,7 +83,7 @@ For Kodi library movies and episodes, the add-on shows audio languages from Kodi
 
 Kids starts at age 12. Existing profiles retain their selected age. Change it under **Adults → Settings → Manage profiles → Change Kids age**. Switching to Adults requires no PIN. Anyone with the remote can switch profiles and change the age. This update removes old profile PINs and preserves ages and file approvals.
 
-Kids includes 38 family picks plus age-eligible anime. The add-on checks US certificates before displaying recommendations and prioritizes titles for the selected age. TV-Y7 starts at 7, PG and TV-PG at 10. The files in this release include title metadata from Cinemeta and US certificates with source links from Rotten Tomatoes in `resources/kids.json`. These are fixed recommendations, independent of watch history.
+Kids includes 97 family picks plus age-eligible anime. The add-on checks US certificates before displaying recommendations and prioritizes titles for the selected age. TV-Y7 starts at 7, PG and TV-PG at 10. The files in this release include title metadata from Cinemeta and US certificates with source links from Rotten Tomatoes in `resources/kids.json`. These are fixed recommendations, independent of watch history.
 
 Select a recommended movie or episode to open DMM. A series rating covers all episodes and specials. Availability and the actual files returned depend on DMM. File approvals grant access only to the approved file. DMM pairing, casting and the separate DMM add-on are outside this profile filter.
 

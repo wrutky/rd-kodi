@@ -91,10 +91,12 @@ with patch.object(catalog,'rpc',side_effect=local), patch.object(catalog,'record
     panel.move(1)
     assert panel.row==1
     panel.move(-1)
-    panel.onClick(100)
+    with patch.object(home.TVDialog,'select',return_value=0):
+        panel.onClick(100)
     assert panel.chosen=={'movieid':1}
     controls[100].getSelectedPosition.return_value=1
-    panel.onClick(100)
+    with patch.object(home.TVDialog,'select',return_value=0):
+        panel.onClick(100)
     assert panel.chosen==dict(play='A',file='3',approved_name='Clip.1080p.mkv')
 print('Shelves, source matching, Kids isolation, navigation and playback selection passed')
 
@@ -247,7 +249,7 @@ with patch.object(catalog,'rpc',side_effect=cz_rpc),patch.object(czech,'rpc',sid
     panel.kids=False
     panel.groups=groups
     panel.onInit()
-    assert panel.tabs==['Home','Movies','TV shows','Search','Profiles']
+    assert panel.tabs==['Home','Movies','TV shows','Genres','Search','Profiles']
     with patch.object(home,'rpc',side_effect=cz_rpc):
         chooser=MagicMock()
         chooser.select.side_effect=[0,0]
@@ -262,6 +264,7 @@ class TestPlayer:
 
 with patch.object(xbmc, 'Player', TestPlayer), patch.object(xbmc, 'executebuiltin') as command:
     window = MagicMock()
+    window.video_started = False
     watcher = home.watch_playback(window)
     window.close.assert_not_called()
     watcher.video = False
@@ -494,3 +497,36 @@ with patch.object(gui.Dialog.return_value,'yesno',return_value=True), \
     providers.configure(addon,settings_dialog)
     assert providers.configured(addon)['MediaFusion']==mf
 print('MediaFusion phone pairing, temporary key, pending status and manifest fallback passed')
+
+import discover
+def comedy(n,kind='movie'):
+    return catalog.card(kind, 'Test '+str(n), genres=['Comedy'], imdb='tt%07d'%n)
+with patch.object(discover,'page',side_effect=[([comedy(i) for i in range(50)],50),OSError(),
+                                              ([comedy(49),comedy(50)],2)]) as fetch:
+    genre=discover.Browse([], 'movie', 'Comedy', cz=True)
+    visible=genre.take()+genre.take()+genre.take()
+    assert len(visible)==50 and all(c['cz_pick'] for c in visible)
+    assert not genre.take() and genre.failed and genre.more()
+    assert [c['name'] for c in genre.take()]==['Test 50'] and not genre.more()
+    assert [call.args[2] for call in fetch.call_args_list]==[0,50,50]
+with patch.object(discover,'open_url',side_effect=AssertionError), patch.object(discover,'page',side_effect=AssertionError):
+    for age in (0,7,12,17):
+        for kind in ('movie','series'):
+            kids=discover.Browse(catalog.kids_picks(age),kind,kids=True)
+            rows=[]
+            while kids.more():
+                rows.extend(kids.take())
+            assert rows and all(c['kind']==kind and profiles.permitted(c['certificate'],age) for c in rows)
+            related=discover.Browse(catalog.kids_picks(age),kind,seed=rows[0],kids=True).take()
+            assert all(c['imdb']!=rows[0]['imdb'] and discover.tags(rows[0]) & discover.tags(c)
+                       and profiles.permitted(c['certificate'],age) for c in related)
+seed,other,closest=comedy(1),comedy(2),comedy(3)
+seed['genres'].append('Action')
+closest['genres'].append('Action')
+assert discover.Browse([('Test',[seed,other,closest,comedy(4,'series')])],'movie',seed=seed).take()==[closest,other]
+with patch.object(discover,'open_url',return_value=io.BytesIO(json.dumps(dict(metas=[
+        dict(type='series',id='tt1234567',name='Test',genres=['Comedy']),
+        dict(type='series',id='tt1234568',name='Wrong',genres=['Drama'])])).encode())) as fetch:
+    page,count=discover.page('series','Comedy',50)
+    assert len(page)==1 and count==2 and '/series/top/genre=Comedy&skip=50.json' in fetch.call_args.args[0]
+print('Genre pages, retry, deduplication, similarity, Czech priority and offline Kids restrictions passed')

@@ -27,6 +27,8 @@ def picks():
     with open(os.path.join(os.path.dirname(__file__), 'resources', 'czech.json'), encoding='utf-8') as file:
         data = json.load(file)
     groups = []
+    with open(os.path.join(os.path.dirname(__file__), 'resources', 'cz_genres.json'), encoding='utf-8') as file:
+        genres = json.load(file)
     for label in ('České filmy', 'České seriály', 'České pohádky', 'Rodinné filmy',
                   'Světové seriály', 'Filmové hity'):
         cards = []
@@ -34,7 +36,7 @@ def picks():
             item = metadata_card(dict(type=kind, name=name, year=year, id=imdb,
                     poster='https://images.metahub.space/poster/small/' + imdb + '/img',
                     background='https://images.metahub.space/background/medium/' + imdb + '/img'))
-            item.update(alias=alias, cz_pick=True)
+            item.update(alias=alias, cz_pick=True, genres=genres.get(imdb, []))
             cards.append(item)
         groups.append((label, cards))
     return groups
@@ -133,7 +135,9 @@ def shelves(token, online):
         entry['czech'] = True
     groups = [('Movies with Czech audio', [c for c in cards if c['kind'] == 'movie']),
               ('TV shows with Czech audio', [c for c in cards if c['kind'] == 'series'])]
-    groups.extend(picks())
+    curated = picks()
+    groups.extend(curated)
+    cards = cards + [entry for _, row in curated for entry in row]
     for heading, tags in GENRES:
         groups.append((heading, [c for c in cards if tags.intersection(g.casefold() for g in c['genres'])]))
     return [(h, items) for h, items in groups if items], warnings
