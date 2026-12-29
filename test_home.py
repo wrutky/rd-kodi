@@ -262,7 +262,7 @@ class TestPlayer:
     def isPlayingVideo(self):
         return self.video
 
-with patch.object(xbmc, 'Player', TestPlayer), patch.object(xbmc, 'executebuiltin') as command:
+with patch.object(xbmc, 'getCondVisibility', return_value=False), patch.object(xbmc, 'Player', TestPlayer), patch.object(xbmc, 'executebuiltin') as command:
     window = MagicMock()
     window.video_started = False
     watcher = home.watch_playback(window)
@@ -530,3 +530,26 @@ with patch.object(discover,'open_url',return_value=io.BytesIO(json.dumps(dict(me
     page,count=discover.page('series','Comedy',50)
     assert len(page)==1 and count==2 and '/series/top/genre=Comedy&skip=50.json' in fetch.call_args.args[0]
 print('Genre pages, retry, deduplication, similarity, Czech priority and offline Kids restrictions passed')
+
+def startup(times, paused=False, answer=False, prompt=False):
+    player = MagicMock(finished=False, ready=False)
+    player.getTime.side_effect = times
+    player.isPlayingVideo.side_effect = [True] * (len(times) + int(answer)) + [False]
+    with patch.object(xbmc, 'getCondVisibility', side_effect=lambda name: paused and name == 'Player.Paused'), \
+         patch.object(home.time, 'monotonic', side_effect=[0, 40, 80]), \
+         patch.object(xbmc, 'Monitor') as monitor, patch.object(gui, 'Dialog') as recovery:
+        monitor.return_value.waitForAbort.return_value = False
+        recovery.return_value.yesno.return_value = answer
+        assert home.wait_for_video(player, False)
+        assert recovery.return_value.yesno.call_count == int(prompt)
+        assert player.stop.call_count == int(answer)
+
+startup([0, 0], answer=True, prompt=True)
+startup([RuntimeError(), RuntimeError()], prompt=True)
+startup([0, 0], paused=True)
+startup([30, 34])
+formats = [(0, label, '') for label in ('4K HDR', '1080p x265', '1080p x264 2 GB',
+                                        '720p H.264 900 MB', 'unknown', '1080p AVC 10bit')]
+assert cz_sources.ordered(formats, 'TV compatibility', 0, 0)[:2] == [formats[3], formats[2]]
+assert cz_sources.compatibility((0, 'Dolby Vision 2160p', '')) < cz_sources.compatibility((1, '720p AVC', ''))
+print('Stalled startup, wait, pause, clock progress and TV compatibility sorting passed')

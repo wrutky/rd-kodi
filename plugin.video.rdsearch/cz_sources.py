@@ -86,9 +86,28 @@ def resolution(option):
     return int(match[1] or 2160) if match else 0
 
 
+def compatibility(option):
+    # Provider labels are hints. Keep untagged and demanding sources available.
+    label = option[1].upper()
+    height = resolution(option)
+    demanding = re.search(r'(?<![A-Z0-9])(?:HEVC|[HX][ ._-]?265|AV1|DV|DOVI|DOLBY[ ._-]?VISION|HDR|10[ ._-]?BIT|HI10P)', label)
+    avc = re.search(r'(?<![A-Z0-9])(?:AVC|[HX][ ._-]?264)', label)
+    if demanding or height > 1080:
+        tier = 3
+    elif avc and height:
+        tier = 0
+    elif avc or height:
+        tier = 1
+    else:
+        tier = 2
+    return option[0], tier, file_size(option)
+
+
 def ordered(options, order, maximum, height):
     visible = [o for o in options if (not maximum or file_size(o) <= maximum)
                and (not height or resolution(o) == height)]
+    if order == 'TV compatibility':
+        return sorted(visible, key=compatibility)
     if order == 'Small files':
         return sorted(visible, key=lambda o: (o[0], file_size(o)))
     if order == 'Best resolution':
@@ -175,7 +194,7 @@ def linked_endpoint_if_allowed(addon, cz):
 
 def filters(dialog, settings, defaults):
     fields = ['Sort', 'Audio priority', 'Maximum size', 'Resolution']
-    values = [['Provider order', 'Small files', 'Best resolution'], ['Any', 'Czech', 'English'],
+    values = [['Provider order', 'Small files', 'Best resolution', 'TV compatibility'], ['Any', 'Czech', 'English'],
               [0, 1, 2, 5, 10, 20, 50], [0, 2160, 1440, 1080, 720, 480]]
     def label(i, value):
         return str(value) + ['', '', ' GB', 'p'][i] if value else 'Any'

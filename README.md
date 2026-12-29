@@ -1,6 +1,6 @@
 # RD Library Search for Kodi
 
-[Install the update repository](https://wrutky.github.io/rd-kodi/repository.rdstream-1.0.0.zip) · [Manual ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.14.1.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
+[Install the update repository](https://wrutky.github.io/rd-kodi/repository.rdstream-1.0.0.zip) · [Manual ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.14.2.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
 
 Browse your own Real-Debrid account and Kodi library, filter by resolution and file size, and find episodes by season. Use the poster browser to explore public Cinemeta catalogs and open matching local or account files.
 
@@ -9,9 +9,9 @@ Browse your own Real-Debrid account and Kodi library, filter by resolution and f
 1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **repository.rdstream-1.0.0.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
 2. In Kodi 19 or later, open **Settings → System → Add-ons** and temporarily enable **Unknown sources** if required.
 3. Choose **Add-ons → Install from zip file → RD → repository.rdstream-1.0.0.zip**. Turn Unknown sources off again after installation.
-4. Choose **Install from repository → RD Stream Repository → Video add-ons → RD Library Search**. Choose **Install** or, for an existing installation, **Versions → 1.14.1 (RD Stream Repository)**. If Kodi asks to replace the manually installed add-on, choose **Yes**. When asked to remove all related data, choose **No** to keep your settings, profiles and history.
+4. Choose **Install from repository → RD Stream Repository → Video add-ons → RD Library Search**. Choose **Install** or, for an existing installation, **Versions → 1.14.2 (RD Stream Repository)**. If Kodi asks to replace the manually installed add-on, choose **Yes**. When asked to remove all related data, choose **No** to keep your settings, profiles and history.
 5. Enable **Auto-update** on the add-on information screen. Under **Settings → System → Add-ons → Updates**, choose **Install updates automatically** if desired. This setting applies to all eligible add-ons. Kodi checks periodically. Use **Check for updates** in the add-on browser side menu to check now.
-6. Open **Video add-ons → RD Library Search**. Version 1.14.1 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
+6. Open **Video add-ons → RD Library Search**. Version 1.14.2 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
 7. For your account choose **Settings → Sign in to Real-Debrid** and follow the device prompts. Open **Settings → File browser** for resolution, size and Kids approvals. For titles outside your library, set up DMM below. This add-on cannot search all files cached by Real-Debrid.
 
 ## Browse by genre and find similar titles
@@ -44,6 +44,10 @@ Private URLs can grant account access. Manually entered configurations are store
 2. Choose **Install from zip file → DMM → repository.dmm-1.0.0.zip**. Then select **Install from repository → DMM Repository → Video add-ons → Debrid Media Manager → Install**. Restore Unknown sources to off.
 3. In RD Library Search select a movie, or a show followed by a season and episode. If a library copy exists, select **Find sources**. Accept **Link now** in DMM and follow the phone pairing instructions. Sign in to Real-Debrid on DMM and link only accounts you want to use. DMM handles pairing separately from RD Library Search.
 4. In Adults or Czech, choose **Yes** when prompted to use your linked DMM Real-Debrid Cast connection. RD Stream sends the IMDb ID and episode numbers to DMM. It remembers consent separately for each profile. Disable the corresponding setting in RD Library Search to be asked again. Decline for the standard DMM picker. Kids retains the standard picker for approved titles.
+
+If a source freezes at startup or shows broken blocks, try **Sort and filter → Sort → TV compatibility → Show results** in the combined source list. This favors H.264/AVC up to 1080p and smaller files within each audio priority, using provider labels. Tags can be wrong. The sort keeps other formats available. Kodi decoder settings stay unchanged.
+
+When Kodi reports video but its clock has not advanced three seconds after 35 seconds of startup, RD Stream offers **Stop video** or **Keep waiting**. The prompt closes after 15 seconds and leaves the player running. Stop returns to the poster so you can select another file. If audio and the clock advance while the picture is frozen, stop manually and try a different encode.
 
 **Sort and filter** offers small files first, highest resolution first, optional Czech or English source priority, maximum size and exact resolution. Unknown values are excluded when a matching filter is active. Reset filters restores the profile defaults. These preferences last for the current search. Audio priority sorts sources. Only Czech automatically attempts track switching.
 

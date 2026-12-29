@@ -1,4 +1,5 @@
 """Remote-friendly Kodi dialog for the library and discovery shelves."""
+import time
 import xbmc
 from television import TVDialog
 import dmm_bridge
@@ -450,24 +451,39 @@ class Home(xbmcgui.WindowXMLDialog):
 
 
 def watch_playback(window):
-    # DMM runs asynchronously. Keep browsing on cancellation, but release our
-    # modal dialog as soon as Kodi has video frames ready for playback.
+    # External pickers can start video while our modal dialog is still open.
     class Playback(xbmc.Player):
-        def onAVStarted(self):
+        finished = False
+        ready = False
+
+        def onPlayBackStarted(self):
             if self.isPlayingVideo():
+                self.finished = False
                 if not window.video_started:
                     window.video_started = True
                     window.close()
-                xbmc.executebuiltin('ActivateWindow(fullscreenvideo)')
+
+        def onAVStarted(self):
+            self.onPlayBackStarted()
+            if self.isPlayingVideo() and not self.ready:
+                self.ready = True
+                if not xbmc.getCondVisibility('Window.IsActive(fullscreenvideo)'):
+                    xbmc.executebuiltin('ActivateWindow(fullscreenvideo)')
 
         def onPlayBackStopped(self):
             self.finished = True
 
         onPlayBackEnded = onPlayBackStopped
         onPlayBackError = onPlayBackStopped
-        finished = False
 
     return Playback()
+
+
+def position(player):
+    try:
+        return player.getTime()
+    except RuntimeError:
+        return None
 
 
 def wait_for_video(player, cz):
@@ -477,12 +493,33 @@ def wait_for_video(player, cz):
             break
         if monitor.waitForAbort(0.2):
             return False
-    if not player.finished and player.isPlayingVideo():
-        if cz:
+    # Kodi can report video during prebuffering, before the clock advances.
+    # Monitor only startup. Never interrupt a film for a later pause or seek.
+    initial = position(player)
+    since = time.monotonic()
+    checking = True
+    while not player.finished and player.isPlayingVideo():
+        if cz and player.ready:
             czech.select_audio()
-        while player.isPlayingVideo() and not player.finished:
-            if monitor.waitForAbort(0.25):
-                return False
+            cz = False
+        if checking:
+            current = position(player)
+            if initial is None:
+                initial = current
+            if xbmc.getCondVisibility('Player.Paused') and not xbmc.getCondVisibility('Player.Caching'):
+                since = time.monotonic()
+                initial = current
+            elif current is not None and current >= initial + 3:
+                checking = False
+            elif time.monotonic() - since >= 35:
+                checking = False
+                stop = xbmcgui.Dialog().yesno(
+                    'Video slow to start', 'Stop and try another source? Look for 720p or 1080p H.264.',
+                    nolabel='Keep waiting', yeslabel='Stop video', autoclose=15000)
+                if stop and not player.finished and player.isPlayingVideo():
+                    player.stop()
+        if monitor.waitForAbort(0.25):
+            return False
     return not monitor.waitForAbort(0.4)
 
 
@@ -521,6 +558,8 @@ def open_home(addon, token, discover, online, get_files, resolve, family=None, c
         if before_play:
             before_play()
         if chosen:
+            # The selection already closed the dialog. Do not close it again over video.
+            window.video_started = True
             if 'cast' in chosen:
                 url = chosen['cast']
                 xbmc.Player().play(url, xbmcgui.ListItem(label=chosen['title'], path=url))
