@@ -553,3 +553,26 @@ formats = [(0, label, '') for label in ('4K HDR', '1080p x265', '1080p x264 2 GB
 assert cz_sources.ordered(formats, 'TV compatibility', 0, 0)[:2] == [formats[3], formats[2]]
 assert cz_sources.compatibility((0, 'Dolby Vision 2160p', '')) < cz_sources.compatibility((1, '720p AVC', ''))
 print('Stalled startup, wait, pause, clock progress and TV compatibility sorting passed')
+
+ranked = [(0, label, '') for label in ('1080p 20 GB', '2160p', '4K 2 GB', '1080p 800 MiB',
+                                       '2160p 12 GiB', '720p 40 GB', '90 GB', '1080p', '4K 2 GB copy')]
+ranked.append((1, '2160p 100 GB', ''))
+sorter = MagicMock()
+sorter.select.side_effect = [0, 4, 5]
+defaults = ['Provider order', 'Any', 0, 0]
+settings = cz_sources.filters(sorter, defaults[:], defaults)
+assert settings[0] == cz_sources.QUALITY_SIZE
+assert cz_sources.ordered(ranked, settings[0], 0, 0) == [ranked[i] for i in [4,2,8,1,0,3,7,5,6,9]]
+assert cz_sources.ordered(ranked, settings[0], 10, 2160) == [ranked[2], ranked[8]]
+print('Descending resolution and size, missing labels, stable ties, filters and language priority passed')
+
+for language in ('Any', 'Czech'):
+    menu = MagicMock()
+    menu.select.side_effect = [1, -1, 5]
+    defaults = ['Provider order', language, 0, 0]
+    cz_sources.filters(menu, defaults[:], defaults)
+    assert ('Czech' in menu.select.call_args_list[1].args[1]) == (language == 'Czech')
+    sources = cz_sources.choices(base, sample, language)
+    first = cz_sources.ordered(sources, cz_sources.QUALITY_SIZE, 0, 0)[0]
+    assert first[2] == items[3 if language == 'Czech' else 0][2]
+print('Czech priority restricted to the Czech profile passed')

@@ -103,9 +103,20 @@ def compatibility(option):
     return option[0], tier, file_size(option)
 
 
+QUALITY_SIZE = 'Resolution then size (high to low)'
+
+
+def quality_size_key(option):
+    size = file_size(option)
+    # file_size returns infinity for missing metadata, which must stay last.
+    return option[0], -resolution(option), -size if size != float('inf') else 0
+
+
 def ordered(options, order, maximum, height):
     visible = [o for o in options if (not maximum or file_size(o) <= maximum)
                and (not height or resolution(o) == height)]
+    if order == QUALITY_SIZE:
+        return sorted(visible, key=quality_size_key)
     if order == 'TV compatibility':
         return sorted(visible, key=compatibility)
     if order == 'Small files':
@@ -194,7 +205,8 @@ def linked_endpoint_if_allowed(addon, cz):
 
 def filters(dialog, settings, defaults):
     fields = ['Sort', 'Audio priority', 'Maximum size', 'Resolution']
-    values = [['Provider order', 'Small files', 'Best resolution', 'TV compatibility'], ['Any', 'Czech', 'English'],
+    languages = ['Any', 'Czech', 'English'] if defaults[1] == 'Czech' else ['Any', 'English']
+    values = [['Provider order', 'Small files', 'Best resolution', 'TV compatibility', QUALITY_SIZE], languages,
               [0, 1, 2, 5, 10, 20, 50], [0, 2160, 1440, 1080, 720, 480]]
     def label(i, value):
         return str(value) + ['', '', ' GB', 'p'][i] if value else 'Any'

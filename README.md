@@ -1,6 +1,6 @@
 # RD Library Search for Kodi
 
-[Install the update repository](https://wrutky.github.io/rd-kodi/repository.rdstream-1.0.0.zip) · [Manual ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.14.2.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
+[Install the update repository](https://wrutky.github.io/rd-kodi/repository.rdstream-1.0.0.zip) · [Manual ZIP](https://raw.githubusercontent.com/wrutky/rd-kodi/main/plugin.video.rdsearch-1.14.3.zip) · [Full setup guide](plugin.video.rdsearch/README.md)
 
 Browse your own Real-Debrid account and Kodi library, filter by resolution and file size, and find episodes by season. Use the poster browser to explore public Cinemeta catalogs and open matching local or account files.
 
@@ -9,9 +9,9 @@ Browse your own Real-Debrid account and Kodi library, filter by resolution and f
 1. In Kodi, open **Settings → File manager → Add source**. Enter `https://wrutky.github.io/rd-kodi/` and name it **RD**. You can also download **repository.rdstream-1.0.0.zip** separately and transfer it by USB. Leave it zipped. GitHub's source archive includes development files and cannot be installed in Kodi.
 2. In Kodi 19 or later, open **Settings → System → Add-ons** and temporarily enable **Unknown sources** if required.
 3. Choose **Add-ons → Install from zip file → RD → repository.rdstream-1.0.0.zip**. Turn Unknown sources off again after installation.
-4. Choose **Install from repository → RD Stream Repository → Video add-ons → RD Library Search**. Choose **Install** or, for an existing installation, **Versions → 1.14.2 (RD Stream Repository)**. If Kodi asks to replace the manually installed add-on, choose **Yes**. When asked to remove all related data, choose **No** to keep your settings, profiles and history.
+4. Choose **Install from repository → RD Stream Repository → Video add-ons → RD Library Search**. Choose **Install** or, for an existing installation, **Versions → 1.14.3 (RD Stream Repository)**. If Kodi asks to replace the manually installed add-on, choose **Yes**. When asked to remove all related data, choose **No** to keep your settings, profiles and history.
 5. Enable **Auto-update** on the add-on information screen. Under **Settings → System → Add-ons → Updates**, choose **Install updates automatically** if desired. This setting applies to all eligible add-ons. Kodi checks periodically. Use **Check for updates** in the add-on browser side menu to check now.
-6. Open **Video add-ons → RD Library Search**. Version 1.14.2 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
+6. Open **Video add-ons → RD Library Search**. Version 1.14.3 opens the profile picker by default. Press **Up** from the first poster row to reach the navigation bar.
 7. For your account choose **Settings → Sign in to Real-Debrid** and follow the device prompts. Open **Settings → File browser** for resolution, size and Kids approvals. For titles outside your library, set up DMM below. This add-on cannot search all files cached by Real-Debrid.
 
 ## Browse by genre and find similar titles
@@ -48,6 +48,8 @@ Private URLs can grant account access. Manually entered configurations are store
 If a source freezes at startup or shows broken blocks, try **Sort and filter → Sort → TV compatibility → Show results** in the combined source list. This favors H.264/AVC up to 1080p and smaller files within each audio priority, using provider labels. Tags can be wrong. The sort keeps other formats available. Kodi decoder settings stay unchanged.
 
 When Kodi reports video but its clock has not advanced three seconds after 35 seconds of startup, RD Stream offers **Stop video** or **Keep waiting**. The prompt closes after 15 seconds and leaves the player running. Stop returns to the poster so you can select another file. If audio and the clock advance while the picture is frozen, stop manually and try a different encode.
+
+Choose **Sort and filter → Sort → Resolution then size (high to low) → Show results** for 4K first, then 1440p, 1080p and lower resolutions. Within each resolution, larger files appear first. Unknown values come last. Only the Czech profile prioritizes Czech audio. Adults start with all languages together. For a single ranking across languages, set **Audio priority → Any**. Resolution and size are based on provider labels and cannot guarantee picture quality.
 
 **Sort and filter** offers small files first, highest resolution first, optional Czech or English source priority, maximum size and exact resolution. Unknown values are excluded when a matching filter is active. Reset filters restores the profile defaults. These preferences last for the current search. Audio priority sorts sources. Only Czech automatically attempts track switching.
 
